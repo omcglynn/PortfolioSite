@@ -26,6 +26,15 @@ export function gridSize(width: number, height: number) {
   };
 }
 
+const PROJECT_ROWS = 6;
+/** Desktop order of projects (owen's pick). Projects not listed follow, newest first. */
+const PROJECT_ORDER = ['betabreak', 'storme', 'neuralnet', 'cyberpaper', 'ontrack', 'chatgraph', 'storytolds'];
+const projectRank = (s: Shortcut) => {
+  const id = 'args' in s ? s.args?.project : undefined;
+  const i = id ? PROJECT_ORDER.indexOf(id) : -1;
+  return i < 0 ? PROJECT_ORDER.length : i;
+};
+
 const key = (c: Cell) => `${c.col},${c.row}`;
 
 /**
@@ -52,7 +61,8 @@ export function layoutIcons(
   }
 
   // Fill a group down each column, starting a new column per group.
-  const place = (items: Shortcut[], startCol: number, step: 1 | -1) => {
+  const place = (items: Shortcut[], startCol: number, maxRows = rows) => {
+    const step = 1;
     let col = startCol;
     let row = 0;
     let placed = false;
@@ -61,7 +71,7 @@ export function layoutIcons(
       placed = true;
       while (taken.has(key({ col, row })) && col >= 0 && col < cols) {
         row++;
-        if (row >= rows) {
+        if (row >= Math.min(maxRows, rows)) {
           row = 0;
           col += step;
         }
@@ -74,8 +84,10 @@ export function layoutIcons(
   };
 
   const by = (g: ReturnType<typeof iconGroup>) => shortcuts.filter((s) => iconGroup(s) === g);
-  const afterSystem = place(by('system'), 0, 1);
-  const afterPrograms = place(by('programs'), afterSystem, 1);
-  place(by('projects'), afterPrograms, 1);
+  // owen's chosen layout: oldest projects first, six to a column.
+  const projects = by('projects').sort((a, b) => projectRank(a) - projectRank(b));
+  const afterSystem = place(by('system'), 0);
+  const afterPrograms = place(by('programs'), afterSystem);
+  place(projects, afterPrograms, PROJECT_ROWS);
   return cells;
 }
