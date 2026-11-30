@@ -2,6 +2,10 @@ import { useEffect, useState } from 'react';
 import { useWindows } from '../store/windows';
 import { launch } from '../lib/launch';
 import { apps } from '../apps/registry';
+import { desktopShortcuts } from '../content/shortcuts';
+import { CELL_W, PAD_X, gridSize, layoutIcons } from '../lib/desktopLayout';
+import { useIcons } from '../store/icons';
+import { TASKBAR_HEIGHT } from '../store/windows';
 import { Window } from './Window';
 import { DesktopIcons } from './DesktopIcons';
 import { Taskbar } from './Taskbar';
@@ -27,11 +31,20 @@ export function Desktop() {
       launch('about');
       return;
     }
-    ['quest', 'contact', 'about'].forEach((id, i) => {
-      const width = Math.min(apps[id]?.width ?? 400, window.innerWidth - 16);
-      const x = Math.max(0, window.innerWidth - width - 16 - i * 28);
-      launch(id, undefined, { x, y: 16 + i * 28 });
+    // Spread out like the original site: the quest just right of the icons, About in
+    // the middle and the contact form against the right edge, on top.
+    const vw = window.innerWidth;
+    const { cols, rows } = gridSize(vw, window.innerHeight - TASKBAR_HEIGHT);
+    const cells = [...layoutIcons(desktopShortcuts, useIcons.getState().moved, cols, rows).values()];
+    const iconsRight = PAD_X + (Math.max(-1, ...cells.map((c) => c.col)) + 1) * CELL_W + 12;
+    const w = (id: string) => Math.min(apps[id]?.width ?? 400, vw - 16);
+    const clampX = (x: number, id: string) => Math.max(0, Math.min(x, vw - w(id) - 4));
+    launch('quest', undefined, { x: clampX(iconsRight, 'quest'), y: 16 });
+    launch('about', undefined, {
+      x: clampX(iconsRight + 170, 'about'),
+      y: 80,
     });
+    launch('contact', undefined, { x: clampX(vw - w('contact') - 4, 'contact'), y: 50 });
   }, []);
 
   return (
