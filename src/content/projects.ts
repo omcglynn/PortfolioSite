@@ -2,6 +2,8 @@ export interface Project {
   id: string;
   name: string;
   title: string;
+  /** Shown as "Type of project" in the Properties dialog. */
+  type: string;
   icon: string;
   summary: string;
   story?: { text: string; link?: { label: string; href: string } };
@@ -19,6 +21,7 @@ export const projects: Project[] = [
     id: 'betabreak',
     name: 'BetaBreak',
     title: 'BetaBreak - Climbing Route Optimizer',
+    type: 'Web Application (research project)',
     icon: '/assets/images/icons/betabreak-ico.png',
     summary:
       'An advanced climbing route optimization web application that uses A* pathfinding algorithms and biomechanical models to deliver real-time, personalized climbing recommendations.',
@@ -41,6 +44,7 @@ export const projects: Project[] = [
     id: 'storme',
     name: 'StorMe',
     title: 'StorMe - Student Storage Platform',
+    type: 'Web Application',
     icon: '/assets/images/icons/storme-ico.png',
     summary:
       'A comprehensive web platform that enables students to rent local storage spaces during academic breaks. Built with modern full-stack technologies for scalability and security.',
@@ -59,6 +63,7 @@ export const projects: Project[] = [
     id: 'neuralnet',
     name: 'Neural Text Gen',
     title: 'Neural Text Generation with Character-Level RNN',
+    type: 'Machine Learning Model',
     icon: '/assets/images/icons/ai-ico.png',
     summary:
       'A deep learning project implementing a character-level Recurrent Neural Network for creative text generation, featuring manual hidden state propagation and advanced sampling techniques.',
@@ -77,6 +82,7 @@ export const projects: Project[] = [
     id: 'cyberpaper',
     name: 'Cyber Research',
     title: 'Quantum Cryptography Research Paper',
+    type: 'Research Paper (PDF)',
     icon: '/assets/images/icons/cyberpaper.png',
     summary:
       'Quantum Computing and its Effect on Cryptography examines how emerging quantum technologies threaten current encryption systems.',
