@@ -1,0 +1,95 @@
+/* Minesweeper: classic grey board with 3D bevels (values from winXP). */
+.minesweeper {
+  display: flex;
+  flex-direction: column;
+  min-width: 100%;
+  min-height: 100%;
+  background: #c0c0c0;
+  user-select: none;
+  cursor: default;
+}
+.mine-frame {
+  align-self: center;
+  padding: 6px;
+  border-left: 3px solid #f5f5f5;
+  border-top: 3px solid #f5f5f5;
+  background: #c0c0c0;
+}
+.mine-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 34px;
+  padding: 0 4px;
+  margin-bottom: 6px;
+  border: 2px solid;
+  border-color: #808080 #f5f5f5 #f5f5f5 #808080;
+}
+.mine-led {
+  display: flex;
+  height: 25px;
+  border: 1px solid;
+  border-color: #808080 #fff #fff #808080;
+  background: #000;
+}
+.mine-led img {
+  display: block;
+  width: 13px;
+  height: 23px;
+}
+.mine-face,
+.mine-face:not(:disabled):hover,
+.mine-face:not(:disabled):active,
+.mine-face:focus {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid #808080;
+  border-radius: 0;
+  background: #c0c0c0;
+  box-shadow: inset 2px 2px #f5f5f5, inset -2px -2px #808080;
+  outline: none;
+}
+.mine-face.is-pressed,
+.mine-face.is-pressed:not(:disabled):hover {
+  box-shadow: inset 1px 1px #808080;
+}
+.mine-face.is-pressed img {
+  margin: 1px 0 0 1px;
+}
+.mine-board {
+  display: grid;
+  border: 3px solid;
+  border-color: #808080 #f5f5f5 #f5f5f5 #808080;
+}
+.mine-cell {
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border: 2px solid;
+  border-color: #f5f5f5 #808080 #808080 #f5f5f5;
+  background: #c0c0c0;
+}
+.mine-cell img {
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin: -2px;
+}
+.mine-cell.is-open {
+  border-width: 1px 0 0 1px;
+  border-color: #808080;
+}
+.mine-cell.is-open img {
+  margin: -1px 0 0 -1px;
+}
+.mine-flagmode {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 8px auto;
+}
