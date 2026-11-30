@@ -33,10 +33,11 @@ export const projects: Project[] = [
     title: 'Storytolds - Production Collective Website',
     type: 'Website (client work)',
     icon: '/assets/images/icons/storytolds-ico.png',
-    tagline: 'A cinematic home for a film and production collective',
+    tagline: 'A cinematic home for a directors\' collective in LA, Tokyo and NYC',
     summary:
-      'The website for Storytolds, a film and production collective. Visitors browse directors, their work and the team, with a full-screen hero video and GIF previews that play when you hover over a piece. Content is managed in Sanity so the collective can publish new work without touching code.',
+      'The website for Storytolds, a directors\' collective working out of LA, Tokyo and New York. I built the whole site, partnering with a designer. Visitors browse directors, their work and the team, with a full-screen hero video and GIF previews that play when you hover over a piece. Content is managed in Sanity so the collective can publish new work without touching code.',
     highlights: [
+      'Built the whole site end to end, partnering with a designer',
       'Next.js 16 front end backed by Sanity CMS, deployed on Vercel',
       'Hover-to-play GIF previews and a background hero video',
       'Directors, work and staff pages, plus a mobile layout built from Figma designs',
@@ -49,10 +50,11 @@ export const projects: Project[] = [
       'Continuous deploys on Vercel',
     ],
     stack: ['Next.js 16', 'React', 'TypeScript', 'Sanity CMS', 'Vercel', 'Figma'],
-    screenshots: [],
+    screenshots: shots('storytolds', ['home.webp', 'directors-hover.webp', 'work.webp']),
+    live: 'https://storytolds.co',
     codeNote: 'Client project, source is private',
     year: '2026',
-    role: 'Developer',
+    role: 'Sole developer, with a designer',
     kind: 'featured',
   },
   {
