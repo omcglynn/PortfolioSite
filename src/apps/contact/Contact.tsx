@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
-import { profile } from '../content/profile';
-import { showDialog } from '../store/dialog';
+import { profile } from '../../content/profile';
+import { showDialog } from '../../store/dialog';
 
 const FORM_ENDPOINT = 'https://formspree.io/f/movldvvk';
 

@@ -33,6 +33,9 @@ export interface OpenRequest {
 interface WindowStore {
   windows: WindowState[];
   nextZ: number;
+  /** True after a click on the empty desktop: XP then shows every window as inactive. */
+  desktopFocused: boolean;
+  deactivateAll: () => void;
   open: (req: OpenRequest) => void;
   close: (id: string) => void;
   focus: (id: string) => void;
@@ -46,8 +49,9 @@ interface WindowStore {
   reorder: (id: string, beforeId: string) => void;
 }
 
-/** The focused window is the top-most one that isn't minimized. */
-export function activeWindowId(windows: WindowState[]): string | undefined {
+/** The focused window is the top-most one that isn't minimized, unless the desktop has focus. */
+export function activeWindowId(windows: WindowState[], desktopFocused = false): string | undefined {
+  if (desktopFocused) return undefined;
   let top: WindowState | undefined;
   for (const w of windows) if (!w.minimized && (!top || w.z > top.z)) top = w;
   return top?.id;
@@ -70,11 +74,14 @@ export const useWindows = create<WindowStore>()(
     (set, get) => ({
       windows: [],
       nextZ: 1,
+      desktopFocused: false,
+      deactivateAll: () => set({ desktopFocused: true }),
 
       open: (req) => {
         const existing = get().windows.find((w) => w.id === req.id);
         if (existing) {
           set((s) => ({
+            desktopFocused: false,
             nextZ: s.nextZ + 1,
             windows: s.windows.map((w) =>
               w.id === req.id ? { ...w, args: req.args ?? w.args, minimized: false, z: s.nextZ } : w,
@@ -83,6 +90,7 @@ export const useWindows = create<WindowStore>()(
           return;
         }
         set((s) => ({
+          desktopFocused: false,
           nextZ: s.nextZ + 1,
           windows: [
             ...s.windows,
@@ -104,9 +112,10 @@ export const useWindows = create<WindowStore>()(
       close: (id) => set((s) => ({ windows: s.windows.filter((w) => w.id !== id) })),
 
       focus: (id) => {
-        const { windows } = get();
-        if (activeWindowId(windows) === id) return;
+        const { windows, desktopFocused } = get();
+        if (activeWindowId(windows, desktopFocused) === id) return;
         set((s) => ({
+          desktopFocused: false,
           nextZ: s.nextZ + 1,
           windows: s.windows.map((w) => (w.id === id ? { ...w, minimized: false, z: s.nextZ } : w)),
         }));
@@ -119,8 +128,8 @@ export const useWindows = create<WindowStore>()(
         set((s) => ({ windows: s.windows.map((w) => (w.id === id ? { ...w, maximized: !w.maximized } : w)) })),
 
       toggleFromTaskbar: (id) => {
-        const { windows, minimize, focus } = get();
-        if (activeWindowId(windows) === id) minimize(id);
+        const { windows, desktopFocused, minimize, focus } = get();
+        if (activeWindowId(windows, desktopFocused) === id) minimize(id);
         else focus(id);
       },
 

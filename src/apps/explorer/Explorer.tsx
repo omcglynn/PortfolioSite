@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import type { AppProps } from './types';
+import type { AppProps } from '../types';
 import {
   driveRoot,
   recycleBinRoot,
@@ -10,10 +10,10 @@ import {
   IMAGE_EXTS,
   type FolderNode,
   type FsNode,
-} from '../lib/fileSystem';
-import { launch, openFile } from '../lib/launch';
-import { useWindows } from '../store/windows';
-import { useIsMobile } from '../lib/useIsMobile';
+} from '../../lib/fileSystem';
+import { launch, openFile } from '../../lib/launch';
+import { useWindows } from '../../store/windows';
+import { useIsMobile } from '../../lib/useIsMobile';
 
 const USER_HOME = 'C:\\Documents and Settings\\Owen';
 
