@@ -116,6 +116,8 @@ async function main() {
   };
   await writeFile(OUT, JSON.stringify(data, null, 2) + '\n');
   console.log(`[spotify] Saved ${playlists.length} playlists to src/content/spotify.json`);
+  // Public data only; lets a dev copy CI's snapshot into the repo.
+  if (process.env.CI) console.log(`[spotify] snapshot ${JSON.stringify(data)}`);
 }
 
 main().catch((e) => {
