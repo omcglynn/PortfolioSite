@@ -165,14 +165,14 @@ const wallpaperDocs = () =>
       _type: 'wallpaper',
       name: w.name,
       image: await image(fromPublic(w.url)),
-      fit: 'fill',
+      slug: {_type: 'slug', current: w.id},
       hidden: false,
       orderRank: rank(i),
     })),
   )
 
 function playlists(): Doc[] {
-  const urls: string[] = JSON.parse(readFileSync(path.join(REPO, 'src/content/spotify-playlists.json'), 'utf8'))
+  const urls: string[] = JSON.parse(readFileSync(path.join(REPO, 'src/content/cms.json'), 'utf8')).playlists
   const scraped: {playlists: {id: string; name: string}[]} = JSON.parse(
     readFileSync(path.join(REPO, 'src/content/spotify.json'), 'utf8'),
   )
@@ -214,7 +214,6 @@ const linkDocs = (): Doc[] =>
 const projectDocs = () =>
   Promise.all(
     projects.map(async (p, i) => {
-      const docLinks = [p.story?.link?.href].filter((h): h is string => !!h?.startsWith('/assets/documents/'))
       return {
         _id: `project-${p.id}`,
         _type: 'project',
@@ -238,12 +237,14 @@ const projectDocs = () =>
         }),
         icon: await image(fromPublic(p.icon)),
         gallery: await Promise.all(
-          p.screenshots.map((s) => imageItem(fromPublic(s), `${p.name} screenshot: ${path.parse(s).name}`)),
+          // Today's screenshots are all images; videos only come from the Studio.
+          p.screenshots
+            .filter((s): s is string => typeof s === 'string')
+            .map((s) => imageItem(fromPublic(s), `${p.name} screenshot: ${path.parse(s).name}`)),
         ),
         live: p.live,
         code: p.code,
         codeNote: p.codeNote,
-        ...(docLinks.length && {documents: keyed(docLinks.map((h) => ref(docId(path.basename(h)))), (r) => r._ref)}),
         showOnDesktop: true,
         hidden: false,
         orderRank: rank(i),
@@ -368,7 +369,7 @@ async function singletons(): Promise<Doc[]> {
         {label: 'GitHub', href: profile.links.github},
         {label: 'LinkedIn', href: profile.links.linkedin},
         {label: 'Spotify', href: profile.links.spotify},
-      ].map((l) => ({_type: 'contactLink', _key: slugify(l.label), ...l})),
+      ].map((l) => ({_type: 'contactLink', _key: slugify(l.label), kind: slugify(l.label), ...l})),
     },
     {
       _id: 'resume',

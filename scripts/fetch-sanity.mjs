@@ -24,19 +24,19 @@ const list = (type, projection) => `*[_type == "${type}" && hidden != true] | or
 
 const QUERY = `{
   "settings": *[_id == "siteSettings"][0]{title, description, "shareImage": shareImage{${IMG}},
-    "defaultWallpaper": defaultWallpaper._ref, balloon, eggs},
+    "defaultWallpaper": defaultWallpaper->slug.current, balloon, eggs},
   "profile": *[_id == "profile"][0]{name, shortName, "photo": photo{${IMG}}, headline, tagline, intro,
     stats[]{value, label}, hobbies, leadership},
   "education": *[_id == "education"][0]{school, degree, graduation, gpa, summary, coursework, honors,
     "certifications": certifications[]->{title, ${FILE}}},
   "skills": *[_id == "skills"][0].groups[]{title, items},
-  "contact": *[_id == "contact"][0]{email, phone, homeLocale, schoolLocale, links[]{label, href}},
+  "contact": *[_id == "contact"][0]{email, phone, homeLocale, schoolLocale, links[]{label, href, kind}},
   "resume": *[_id == "resume"][0].file.asset->url,
   "jobs": ${list('job', '{company, role, team, start, end, outcome, summary, bullets}')},
   "projects": ${list('project', `{"id": slug.current, name, title, kind, type, year, role, tagline, summary,
     highlights, features, stack, story, "icon": icon{${IMG}}, "gallery": gallery[]{${MEDIA}},
     live, code, codeNote, showOnDesktop}`)},
-  "wallpapers": ${list('wallpaper', `{_id, name, "image": image{${IMG}}}`)},
+  "wallpapers": ${list('wallpaper', `{"id": coalesce(slug.current, _id), name, "image": image{${IMG}}}`)},
   "playlists": ${list('playlist', '{url}')},
   "favorites": ${list('favorite', '{label, url, archived}')},
   "links": ${list('link', `{label, url, place, "icon": icon{${IMG}}}`)},
@@ -94,7 +94,7 @@ const clean = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !=
 function profileOf(d, old) {
   const { profile: p, education: e, skills, contact, jobs } = d;
   if (!p) return null;
-  const links = Object.fromEntries((contact?.links ?? []).map((l) => [l.label.toLowerCase().replace(/\W/g, ''), l.href]));
+  const links = Object.fromEntries((contact?.links ?? []).map((l) => [l.kind || l.label.toLowerCase().replace(/\W/g, ''), l.href]));
   return clean({
     ...p,
     photo: imageUrl(p.photo, 400) ?? old?.photo,
@@ -155,7 +155,7 @@ function shape(d, old) {
       title: s.title,
       description: s.description,
       ...(s.shareImage?.url ? { shareImage: imageUrl(s.shareImage, 1200) } : {}),
-      defaultWallpaper: s.defaultWallpaper ?? d.wallpapers[0]?._id,
+      defaultWallpaper: s.defaultWallpaper ?? d.wallpapers[0]?.id,
       balloon: s.balloon?.title || s.balloon?.body ? { title: s.balloon.title ?? '', body: s.balloon.body ?? '' } : null,
       eggs: { ...old.settings?.eggs, ...s.eggs },
     },
@@ -163,7 +163,7 @@ function shape(d, old) {
     projects: d.projects.filter((p) => p.id).map(projectOf),
     wallpapers: d.wallpapers
       .filter((w) => w.image?.url)
-      .map((w) => ({ id: w._id, name: w.name, url: imageUrl(w.image, 2560), thumb: thumbUrl(w.image) })),
+      .map((w) => ({ id: w.id, name: w.name, url: imageUrl(w.image, 2560), thumb: thumbUrl(w.image) })),
     favorites: d.favorites.map(clean),
     playlists: d.playlists.map((p) => p.url).filter(Boolean),
     links: d.links.map((l) => ({
@@ -204,11 +204,16 @@ async function main() {
   const files = [...result.documents, ...(result.education?.certifications ?? [])].filter((f) => f?.src && f.name);
   if (result.resume) files.push({ src: result.resume, name: 'resume.pdf' });
   for (const f of new Map(files.map((f) => [f.name, f])).values()) {
-    await download(f.src, f.name).catch((e) => console.warn(`[cms] Download skipped: ${e.message}`));
+    await download(f.src, f.name);
   }
 
   await writeFile(OUT, JSON.stringify(next, null, 2) + '\n');
   console.log(`[cms] Saved src/content/cms.json${kept.length ? ` (kept committed: ${kept.join(', ')})` : ''}; fetched ${files.length} files.`);
 }
 
-main().catch((e) => console.warn(`[cms] Fetch failed, keeping the committed cms.json: ${e.message}`));
+// Locally a failed fetch just keeps the snapshot. In CI it fails the deploy instead, so the live
+// site (which may already serve newer content and PDFs) is never replaced by an older build.
+main().catch((e) => {
+  console.warn(`[cms] Fetch failed, keeping the committed cms.json: ${e.message}`);
+  if (process.env.CI) process.exitCode = 1;
+});

@@ -1,4 +1,4 @@
-import {defineArrayMember, defineField, defineType} from 'sanity'
+import {defineField, defineType} from 'sanity'
 import {ProjectsIcon} from '@sanity/icons/Projects'
 import {orderRankField} from '@sanity/orderable-document-list'
 import {mediaField} from '../objects/media'
@@ -60,14 +60,7 @@ export const project = defineType({
     defineField({name: 'live', title: 'Live site or demo', type: 'url', group: 'links'}),
     defineField({name: 'code', title: 'Source code', type: 'url', group: 'links'}),
     defineField({name: 'codeNote', title: 'Note when there is no code link', type: 'string', group: 'links'}),
-    defineField({
-      name: 'documents',
-      title: 'Related documents',
-      type: 'array',
-      group: 'links',
-      of: [defineArrayMember({type: 'reference', to: [{type: 'fileDocument'}]})],
-    }),
-    defineField({name: 'showOnDesktop', title: 'Show on desktop', type: 'boolean', initialValue: false, group: 'settings'}),
+    defineField({name: 'showOnDesktop', title: 'Show on desktop', type: 'boolean', initialValue: true, group: 'settings'}),
     {...tagsField, group: 'settings'},
     {...hiddenField, group: 'settings'},
     orderRankField({type: 'project', hidden: true}),

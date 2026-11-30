@@ -137,7 +137,23 @@ export const contact = defineType({
       name: 'links',
       type: 'array',
       description: 'GitHub, LinkedIn, Spotify and so on.',
-      of: [defineArrayMember({...linkObject, name: 'contactLink', type: 'object'})],
+      of: [
+        defineArrayMember({
+          name: 'contactLink',
+          type: 'object',
+          fields: [
+            defineField({
+              name: 'kind',
+              type: 'string',
+              description: 'The site finds GitHub, LinkedIn and Spotify by this, not by the label.',
+              options: {list: ['github', 'linkedin', 'spotify', 'other'], layout: 'radio', direction: 'horizontal'},
+              initialValue: 'other',
+            }),
+            ...(linkObject as unknown as {fields: ReturnType<typeof defineField>[]}).fields,
+          ],
+          preview: {select: {title: 'label', subtitle: 'href'}},
+        }),
+      ],
     }),
   ],
   preview: {prepare: () => ({title: 'Contact'})},
