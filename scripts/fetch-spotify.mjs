@@ -24,6 +24,39 @@ if (!id || !secret) {
   process.exit(0);
 }
 
+/** Find the first array named `key` anywhere inside `obj`. */
+function findArray(obj, key) {
+  if (!obj || typeof obj !== 'object') return null;
+  if (Array.isArray(obj[key])) return obj[key];
+  for (const v of Object.values(obj)) {
+    const found = findArray(v, key);
+    if (found) return found;
+  }
+  return null;
+}
+
+async function embedTracks(id) {
+  const r = await fetch(`https://open.spotify.com/embed/playlist/${id}`, {
+    headers: { 'User-Agent': 'Mozilla/5.0 (portfolio build)', 'Accept-Language': 'en' },
+  });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  const html = await r.text();
+  const m = html.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
+  if (!m) throw new Error('no __NEXT_DATA__');
+  const list = findArray(JSON.parse(m[1]), 'trackList');
+  if (!list) throw new Error('no trackList');
+  return list
+    .map((t) => ({
+      id: String(t.uri ?? '').split(':').pop(),
+      name: t.title ?? '',
+      artists: t.subtitle ?? '',
+      album: '',
+      art: null,
+      ms: t.duration ?? 0,
+    }))
+    .filter((t) => t.id && t.name);
+}
+
 async function main() {
   const tokenRes = await fetch('https://accounts.spotify.com/api/token', {
     method: 'POST',
@@ -90,7 +123,13 @@ async function main() {
         }));
     } catch (e) {
       // Some playlists (e.g. Spotify-made ones) can't be read with app credentials; list them without tracks.
-      console.warn(`[spotify] tracks for "${p.name}" skipped: ${e.message}`);
+      // The Web API refuses playlist contents to app credentials, but the public embed page
+      // (the same one the site's player loads) carries the track list. Fall back to it.
+      tracks = await embedTracks(p.id).catch((e2) => {
+        console.warn(`[spotify] tracks for "${p.name}" skipped: ${e.message}; embed: ${e2.message}`);
+        return [];
+      });
+      if (tracks.length) console.log(`[spotify] "${p.name.trim()}": ${tracks.length} tracks from the embed page`);
     }
     playlists.push({
       id: p.id,
@@ -98,7 +137,7 @@ async function main() {
       description: (p.description ?? '').replace(/<[^>]+>/g, ''),
       owner: p.owner?.display_name ?? '',
       image: p.images?.[0]?.url ?? null,
-      total: p.tracks?.total ?? p.items?.total ?? tracks.length,
+      total: p.tracks?.total || p.items?.total || tracks.length,
       tracks,
     });
   }
