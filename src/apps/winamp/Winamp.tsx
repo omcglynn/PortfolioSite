@@ -7,7 +7,6 @@ import { netBlocTracks } from './tracks';
 import './winamp.css';
 
 const AUDIO_EXTS = ['mp3', 'ogg', 'wav', 'm4a'];
-const DEFAULT_VOLUME = 75;
 
 /** MP3s in My Music, so Owen can add his own by dropping files into public/assets/My Music. */
 function myMusic() {
@@ -46,17 +45,21 @@ export default function Winamp({ windowId }: AppProps) {
       instance.onClose(() => close(windowId));
       instance.onMinimize(() => minimize(windowId));
 
-      // Respect the tray mute: pause and silence while muted.
-      const applyMute = (muted: boolean, wasMuted?: boolean) => {
-        if (muted) {
-          instance.pause();
-          instance.setVolume(0);
-        } else if (wasMuted) instance.setVolume(DEFAULT_VOLUME);
+      // Follow the tray: volume slider sets Winamp's volume, mute pauses and silences it.
+      const applyTray = (muted: boolean, volume: number, justMuted = false) => {
+        if (justMuted) instance.pause();
+        instance.setVolume(muted ? 0 : volume);
       };
-      unsubscribe = useSettings.subscribe((s, prev) => s.muted !== prev.muted && applyMute(s.muted, prev.muted));
+      unsubscribe = useSettings.subscribe((s, prev) => {
+        if (s.muted !== prev.muted || s.volume !== prev.volume) applyTray(s.muted, s.volume, s.muted && !prev.muted);
+      });
 
       // Contained mode: Webamp renders inside our host, which stacks with the other windows.
-      instance.renderInto(target).then(() => !disposed && applyMute(useSettings.getState().muted));
+      instance.renderInto(target).then(() => {
+        if (disposed) return;
+        const { muted, volume } = useSettings.getState();
+        applyTray(muted, volume);
+      });
     });
 
     return () => {
