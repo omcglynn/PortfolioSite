@@ -4,19 +4,22 @@
 /* ---------- Shared: menu bar and tabs ---------- */
 
 .explorer-menubar {
+  flex: none;
   display: flex;
-  gap: 2px;
-  padding: 2px 4px;
-  background: var(--xp-face);
-  border-bottom: 1px solid #d8d2bd;
+  height: 21px;
+  line-height: 21px;
+  padding-left: 2px;
+  background: var(--xp-toolbar);
+  border-bottom: 1px solid #fff;
+  box-shadow: 0 1px #d8d2bd;
 }
 
 .explorer-menubar span {
-  padding: 1px 6px;
+  padding: 0 7px;
 }
 
 .explorer-menubar span:hover {
-  background: var(--xp-select);
+  background: var(--xp-selection);
   color: #fff;
 }
 
@@ -88,9 +91,11 @@
 
 .explorer-toolbar,
 .docviewer-toolbar {
+  flex: none;
   display: flex;
   gap: 4px;
   padding: 3px 4px;
+  background: var(--xp-toolbar);
   border-bottom: 1px solid #d8d2bd;
 }
 
@@ -188,26 +193,33 @@ button:disabled .nav-up {
 }
 
 .explorer-tasks {
-  width: 180px;
+  width: 190px;
   flex-shrink: 0;
-  padding: 10px;
+  padding: 12px;
   overflow-y: auto;
-  background: linear-gradient(180deg, #7ba2e7, #6375d6);
+  background: var(--xp-pane);
 }
 
 .explorer-tasks section {
   margin-bottom: 12px;
   border-radius: 3px 3px 0 0;
   overflow: hidden;
-  background: #d6dff7;
+  background: var(--xp-pane-body);
 }
 
 .explorer-tasks h3 {
   margin: 0;
-  padding: 5px 10px;
+  height: 25px;
+  line-height: 25px;
+  padding: 0 12px;
   font-size: 11px;
-  color: #215dc6;
-  background: linear-gradient(90deg, #fff, #c6d3f7);
+  color: var(--xp-pane-title);
+  background: var(--xp-pane-header);
+}
+
+.explorer-tasks section {
+  border: 1px solid #fff;
+  border-top: 0;
 }
 
 .explorer-tasks ul {
@@ -231,15 +243,16 @@ button:disabled .nav-up {
   border: none;
   background: none;
   box-shadow: none;
-  color: #215dc6;
-  font-family: var(--ui-font);
+  color: var(--xp-link-pane);
+  font-family: var(--xp-font-ui);
   font-size: 11px;
   text-align: left;
+  cursor: pointer;
 }
 
 .explorer-tasks li button:hover {
   text-decoration: underline;
-  color: #428eff;
+  color: var(--xp-link-pane-hover);
 }
 
 .explorer-grid {
@@ -277,7 +290,7 @@ button:disabled .nav-up {
   background: none;
   box-shadow: none;
   border-radius: 0;
-  font-family: var(--ui-font);
+  font-family: var(--xp-font-ui);
   cursor: default;
 }
 
@@ -309,7 +322,7 @@ button:disabled .nav-up {
 }
 
 .explorer-item.is-selected span {
-  background: var(--xp-select);
+  background: var(--xp-selection);
   color: #fff;
 }
 
@@ -404,7 +417,7 @@ button:disabled .nav-up {
 .contact-form input,
 .contact-form textarea {
   width: 100%;
-  font-family: var(--ui-font);
+  font-family: var(--xp-font-ui);
   font-size: 12px;
 }
 
@@ -486,7 +499,7 @@ button:disabled .nav-up {
   color: #0000aa;
   font-family: inherit;
   font-size: 15px;
-  cursor: pointer;
+  cursor: default;
 }
 
 .bsod-button:hover {
@@ -503,4 +516,22 @@ button:disabled .nav-up {
   .explorer-grid {
     grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
   }
+}
+
+/* ---------- Simple document page (Quest) ---------- */
+
+.doc {
+  min-height: 100%;
+  padding: 12px;
+  background: #fff;
+}
+
+.doc h1 {
+  margin: 0 0 6px;
+  font: bold 14px var(--xp-font-title);
+  color: #0a246a;
+}
+
+.doc p {
+  margin: 0 0 8px;
 }

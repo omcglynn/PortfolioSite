@@ -1,0 +1,181 @@
+/* Shared program building blocks: menu bar, tabs, status bar, dialog buttons,
+   property rows. Any app can use these classes. */
+
+.xp-menubar {
+  flex: none;
+  display: flex;
+  height: 21px;
+  line-height: 21px;
+  padding-left: 2px;
+  background: var(--xp-toolbar);
+  border-bottom: 1px solid #fff;
+  box-shadow: 0 1px #d8d2bd;
+}
+
+.xp-menubar-item {
+  padding: 0 7px;
+  cursor: default;
+}
+
+.xp-menubar-item:hover {
+  background: var(--xp-selection);
+  color: #fff;
+}
+
+/* Dialog: face-coloured page with 8px margins */
+.xp-dialog {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  gap: 8px;
+  background: var(--xp-face);
+}
+
+.xp-tabs {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.xp-tabs menu[role='tablist'] {
+  margin: 0;
+  flex: none;
+}
+
+.xp-tabs menu[role='tablist'] {
+  padding: 0 0 0 3px;
+}
+
+.xp-tabs menu[role='tablist'] button {
+  cursor: default;
+}
+
+.xp-tab-panel {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px;
+  background: #fcfcfe;
+  border: 1px solid #919b9c;
+  box-shadow: 1px 2px 2px rgba(208, 206, 191, 0.75);
+}
+
+.xp-dialog-buttons {
+  flex: none;
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.xp-dialog-buttons button {
+  min-width: 75px;
+  min-height: 23px;
+}
+
+/* Group boxes inside a property page sit on the page colour */
+.xp-tab-panel fieldset,
+.xp-dialog fieldset {
+  margin: 0 0 10px;
+  padding: 8px 10px 10px;
+  background: transparent;
+  border: 1px solid var(--xp-border-group);
+  border-radius: 4px;
+}
+
+.xp-tab-panel legend,
+.xp-dialog legend {
+  padding: 0 3px;
+  color: var(--xp-legend);
+}
+
+.xp-tab-panel p,
+.xp-dialog p {
+  margin: 0 0 8px;
+  line-height: 14px;
+}
+
+.xp-tab-panel p:last-child,
+.xp-dialog p:last-child {
+  margin-bottom: 0;
+}
+
+/* "Type of file:   PDF Document" rows */
+.xp-props {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 7px 8px;
+  margin: 0;
+}
+
+.xp-props dt {
+  margin: 0;
+}
+
+.xp-props dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Etched 2px separator used between property groups */
+.xp-sep {
+  height: 0;
+  margin: 10px 0;
+  border: none;
+  border-top: 1px solid #aca899;
+  border-bottom: 1px solid #fff;
+}
+
+/* The big icon + name row at the top of a General tab */
+.xp-prop-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.xp-prop-head img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.xp-prop-head input {
+  flex: 1;
+}
+
+/* White list box (features, certifications) */
+.xp-listbox {
+  margin: 0;
+  padding: 2px;
+  list-style: none;
+  background: #fff;
+  border: 1px solid var(--xp-border-field);
+}
+
+.xp-listbox li {
+  padding: 2px 4px;
+  line-height: 14px;
+}
+
+.xp-listbox li:nth-child(odd) {
+  background: #f7f7f2;
+}
+
+.status-bar {
+  flex: none;
+  margin: 0;
+}
+
+/* Small XP link buttons (task-pane style links inside dialogs) */
+.xp-link {
+  color: var(--xp-link-pane);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.xp-link:hover {
+  color: var(--xp-link-pane-hover);
+  text-decoration: underline;
+}
