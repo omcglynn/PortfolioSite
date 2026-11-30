@@ -1,6 +1,6 @@
 # CMD, mini Claude CLI, and new easter eggs — design
 
-Date: 2026-11-30 · Status: awaiting owen's approval
+Date: 2026-11-30 · Status: approved by owen 2026-11-30 (quest layout pending)
 
 ## Intent
 Add more things to do and find on the XP desktop without the site becoming "too much".
@@ -9,7 +9,7 @@ accident. Every egg is either listed (CMD `help`) or pointed to (the quest check
 
 ## Goals
 - A CMD app that feels like real XP `cmd.exe` and drives the rest of the desktop.
-- A `claude` command inside CMD that opens a tiny, scripted Claude Code-style CLI.
+- A `clause` command inside CMD that opens a tiny, scripted parody of the Claude Code CLI.
 - Five small eggs, each tied into the "Explore My Computer" quest.
 
 ## Non-goals / anti-goals
@@ -30,7 +30,7 @@ My Computer, the second needs a paid, abusable backend.
 - Classic black console window, `C:\Documents and Settings\Owen>` prompt, blinking caret,
   up/down history, `cls`, `exit` closes the window.
 - **`help` lists every command**, formatted like real cmd (`NAME    description`),
-  including `claude`. Nothing is hidden.
+  including `clause`. Nothing is hidden.
 - File commands over the same virtual disk as My Computer: `dir`, `cd`, `tree`, `type`
   (prints text files; for PDFs/images it opens the matching viewer).
 - `start <app>` opens real windows (`start minesweeper`, `start about`, `start ie`...).
@@ -39,15 +39,21 @@ My Computer, the second needs a paid, abusable backend.
   `shutdown` (XP shutdown screen), `format c:` / `del system32` (existing BSOD).
 - Unknown command: the real XP "is not recognized as an internal or external command" line.
 
-## Mini Claude CLI (`claude`)
-- Switches the CMD window into a Claude Code-style prompt; `/exit` returns to cmd.
-- Fully scripted: intent matching on keywords (projects, resume, contact, skills,
-  experience, about, hire, help...). Each reply shows a short "thinking" spinner, then
-  one or two fake tool lines (e.g. `Read(projects/storme.md)`), then a canned answer,
-  and where it fits actually opens the window (projects -> My Projects, resume -> PDF).
-- Off-topic or unrecognized input gets a friendly "that's outside what I can do here"
-  plus a list of things it can do. `/help` lists them too.
-- Visual style is its own: no Anthropic logo or brand art; it reads as a homage.
+## Clause CLI (`clause`)
+A knock-off of the Claude Code CLI: it mirrors the layout closely enough that anyone who
+has used it gets the joke, but it is its own thing (owen: "a ripoff while clearly hinting
+at it").
+- Command is `clause`. Mascot is a small **red ASCII-art crab** shown in a welcome box
+  ("Welcome to Clause Code" style), followed by the cwd and a `>` input prompt.
+- Switches the CMD window into this mode; `/exit` returns to cmd.
+- Fully scripted: keyword intent matching (projects, resume, contact, skills,
+  experience, about, hire, help...). Each reply shows a spinner line with a silly
+  rotating verb ("Clawing...", "Scuttling...", "Pinching..."), then one or two tool lines
+  (e.g. `Read(projects/storme.md)`), then a canned answer, and where it fits actually
+  opens the window (projects -> My Projects, resume -> PDF).
+- Off-topic input gets a friendly "that's outside what I can do here" plus what it can do.
+  `/help` lists the same.
+- No Anthropic logo or brand art; the crab and name carry the reference.
 
 ## Easter eggs (all approved)
 1. **Working tray.** Volume icon mutes/unmutes every site sound (remembered per visitor).
@@ -64,6 +70,22 @@ My Computer, the second needs a paid, abusable backend.
 Each new thing adds one item: open CMD, talk to the Claude CLI, change the wallpaper,
 win Minesweeper, mute the PC, find BonziBuddy's walk (the item text hints at the Konami
 code). Completing all still plays the tada.
+
+## Quest checklist layout (proposal, pending owen)
+With ~14 items a flat list gets long. Proposal: restyle it like the blue collapsible task
+panes on the left of XP Explorer. A progress bar on top ("6 of 14 found"), then three
+collapsible groups (Explore, Apps, Secrets), each with its own count. Unfound Secrets
+items show a one-line hint instead of the answer. Ticking an item plays a small click;
+finishing everything plays the tada.
+
+## Efficiency (owen: avoid bloat)
+- No new runtime dependencies for any of this. CMD, Clause, eggs and quest are plain
+  React + the existing stores.
+- Each app (CMD, Minesweeper, Display Properties...) is code-split with `React.lazy`, so
+  first load only ships the desktop shell.
+- Sounds and wallpaper photos load on demand, never up front. Login screen uses the
+  existing profile photo.
+- Clause answers live in one small data file built from `profile.ts`/`projects.ts`.
 
 ## Left to the builder
 Exact command output text, keyword lists and canned answers (pull facts from
