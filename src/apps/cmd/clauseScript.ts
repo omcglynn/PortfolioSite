@@ -34,12 +34,16 @@ export const SPINNER_VERBS = [
   'Beachcombing',
 ];
 
+/** Owen's blocky crab, drawn in half-block characters so each pixel is square. */
 export const CRAB = [
-  "  (\\/)       (\\/)",
-  "   \\ \\ .---. / /",
-  "    \\_( o o )_/",
-  "   =<( '---' )>=",
-  "     /_/   \\_\\",
+  '  ██ ██              ██ ██',
+  ' ███ ███            ███ ███',
+  ' ▀█████▀            ▀█████▀',
+  '   ███   ▄▄▄▄▄▄▄▄▄▄   ███',
+  '   ███▄▄██▀▀████▀▀██▄▄███',
+  '    ▀▀▀▀██▄▄████▄▄██▀▀▀▀',
+  '       ▄█▀█▀█▀▀█▀█▀█▄',
+  '      ▀▀  ▀ ▀  ▀ ▀  ▀▀',
 ];
 
 export const SLASH_COMMANDS: [string, string][] = [

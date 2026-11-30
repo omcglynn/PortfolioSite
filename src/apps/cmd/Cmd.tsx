@@ -27,7 +27,7 @@ function boxed(rows: Line[]): Line[] {
 function clauseWelcome(cwd: string[]): Line[] {
   return [
     L(''),
-    ...CRAB.map((r) => L(r, 'c-crab')),
+    ...CRAB.map((r) => [{ t: r, c: 'c-crab', line: 'clause-art' }]),
     ...boxed([
       [{ t: '✻ ', c: 'c-crab' }, { t: 'Welcome to ', c: '' }, { t: 'Clause Code', c: 'c-bold' }, { t: '!' }],
       L(''),
