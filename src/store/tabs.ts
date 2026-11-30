@@ -12,6 +12,8 @@ interface TabStore {
   active: string | null;
   open: (url: string, name?: string) => boolean;
   activate: (url: string) => void;
+  /** Show another file in the active tab's place (Picture Viewer's previous/next). */
+  replace: (url: string, name: string) => void;
   close: (url: string) => void;
 }
 
@@ -33,6 +35,13 @@ function createTabStore(key: string) {
           return isNew;
         },
         activate: (url) => set({ active: url }),
+        replace: (url, name) =>
+          set((s) => {
+            // Already open elsewhere: just switch to it.
+            if (s.tabs.some((t) => t.url === url)) return { active: url };
+            const tab = { url, name, ext: (name.split('.').pop() ?? '').toLowerCase() };
+            return { tabs: s.tabs.map((t) => (t.url === s.active ? tab : t)), active: url };
+          }),
         close: (url) =>
           set((s) => {
             const i = s.tabs.findIndex((t) => t.url === url);

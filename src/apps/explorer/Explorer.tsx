@@ -10,6 +10,7 @@ import {
   IMAGE_EXTS,
   type FolderNode,
   type FsNode,
+  sortNodes,
 } from '../../lib/fileSystem';
 import { launch, openFile } from '../../lib/launch';
 import { useWindows } from '../../store/windows';
@@ -39,13 +40,6 @@ const CONFIGS: Record<string, ExplorerConfig> = {
     addressPrefix: 'Recycle Bin',
   },
 };
-
-const sortNodes = (nodes: FsNode[]) =>
-  [...nodes].sort(
-    (a, b) =>
-      Number(b.type === 'folder') - Number(a.type === 'folder') ||
-      a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }),
-  );
 
 /** Path relative to the explorer's root, '' for the root itself. */
 function relPath(root: FolderNode, node: FolderNode) {
