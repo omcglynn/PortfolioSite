@@ -137,7 +137,7 @@ async function main() {
       description: (p.description ?? '').replace(/<[^>]+>/g, ''),
       owner: p.owner?.display_name ?? '',
       image: p.images?.[0]?.url ?? null,
-      total: p.tracks?.total ?? p.items?.total ?? tracks.length,
+      total: p.tracks?.total || p.items?.total || tracks.length,
       tracks,
     });
   }
