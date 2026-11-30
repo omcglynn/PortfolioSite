@@ -7,6 +7,9 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # Weekly rebuild so the Media Player picks up new Spotify playlists.
+  schedule:
+    - cron: '0 12 * * 1'
 
 permissions:
   contents: write
@@ -25,6 +28,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Snapshot owen's public Spotify playlists. Skips quietly when the secrets aren't set.
+      - run: npm run spotify
+        env:
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
       - run: npm run build
       - name: Publish to gh-pages
         if: github.event_name != 'pull_request'

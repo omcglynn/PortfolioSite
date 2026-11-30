@@ -1,0 +1,338 @@
+/* Windows Media Player 10 in full mode, inside a normal XP frame. */
+.wmp {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--xp-face);
+  cursor: default;
+}
+.wmp a {
+  color: var(--xp-link, #0000ee);
+  cursor: pointer;
+}
+/* WMP 10's "taskbar" of feature tabs: dark blue band, selected tab lighter. */
+.wmp-taskbar {
+  display: flex;
+  align-items: stretch;
+  flex-shrink: 0;
+  height: 26px;
+  padding: 0 4px;
+  background: linear-gradient(180deg, #0d2a6b 0%, #1b4597 45%, #10316f 100%);
+  border-bottom: 1px solid #08183f;
+}
+.wmp-tab,
+.wmp-tab:not(:disabled):hover,
+.wmp-tab:not(:disabled):active,
+.wmp-tab:focus {
+  min-width: 0;
+  min-height: 0;
+  margin: 3px 1px 0;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: 3px 3px 0 0;
+  background: none;
+  box-shadow: none;
+  color: #dbe6ff;
+  font-weight: bold;
+  outline: none;
+}
+.wmp-tab:not(:disabled):hover {
+  color: #fff;
+  border-color: #4b74c6;
+}
+.wmp-tab.is-active,
+.wmp-tab.is-active:not(:disabled):hover {
+  background: linear-gradient(180deg, #e8eefc, #c9d7f5);
+  border-color: #6f8fd4;
+  color: #0c2a6b;
+}
+.wmp-brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  color: #a9c1f2;
+  font-style: italic;
+}
+.wmp-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-bottom: 1px solid #7f9db9;
+}
+.wmp-dim {
+  color: #666;
+}
+
+/* Library: tree on the left, details on the right. */
+.wmp-library {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+.wmp-tree {
+  width: 190px;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 4px 0;
+  overflow-y: auto;
+  list-style: none;
+  background: #f3f6fd;
+  border-right: 1px solid #a7b8dc;
+}
+.wmp-tree li {
+  padding: 2px 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wmp-tree-root {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: bold;
+}
+.wmp-tree-group {
+  margin-top: 4px;
+  padding-left: 14px !important;
+  color: #0c2a6b;
+  font-weight: bold;
+}
+.wmp-tree-item {
+  padding-left: 26px !important;
+}
+.wmp-tree-item.is-selected {
+  background: var(--xp-selection);
+  color: #fff;
+}
+.wmp-tree-empty {
+  padding-left: 26px !important;
+  color: #888;
+}
+.wmp-details {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.wmp-list-head {
+  display: flex;
+  gap: 10px;
+  padding: 8px 10px;
+  border-bottom: 1px solid #d5dcea;
+  background: linear-gradient(180deg, #fff, #eef2fb);
+}
+.wmp-list-head h2 {
+  margin: 0 0 2px;
+  font-size: 14px;
+  color: #0c2a6b;
+}
+.wmp-list-head p {
+  margin: 0 0 4px;
+  max-width: 460px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wmp-cover {
+  flex-shrink: 0;
+  object-fit: cover;
+  border: 1px solid #a7b8dc;
+  background: #fff;
+}
+.wmp-cover.is-empty {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #e8eefc, #c9d7f5);
+}
+.wmp-table-wrap {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.wmp-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.wmp-table th {
+  position: sticky;
+  top: 0;
+  height: 19px;
+  padding: 0 6px;
+  text-align: left;
+  font-weight: normal;
+  background: linear-gradient(180deg, #fff, #ebeadb);
+  border-right: 1px solid #c7c5b2;
+  border-bottom: 1px solid #c7c5b2;
+}
+.wmp-table th:nth-child(1) {
+  width: 28px;
+}
+.wmp-table th:nth-child(3) {
+  width: 52px;
+}
+.wmp-table td {
+  height: 17px;
+  padding: 0 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wmp-table tbody tr:nth-child(even) {
+  background: #f5f7fc;
+}
+.wmp-table tr.is-playing td {
+  color: #0c2a6b;
+  font-weight: bold;
+}
+.wmp-table tr.is-selected td {
+  background: var(--xp-selection);
+  color: #fff;
+}
+.wmp-embed-box {
+  flex: 1;
+  min-height: 0;
+  padding: 8px;
+  overflow: auto;
+}
+.wmp-embed {
+  display: block;
+  width: 100%;
+  border: 0;
+}
+.wmp-embed-muted {
+  display: grid;
+  place-items: center;
+  height: 352px;
+  padding: 0 16px;
+  text-align: center;
+  color: #ccd;
+  background: #000;
+}
+.wmp-embed-muted.is-compact {
+  height: 80px;
+}
+
+/* Now Playing: black stage like WMP's visualization area. */
+.wmp-playing {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  overflow: auto;
+  background: #000;
+  color: #dde6ff;
+}
+.wmp-playing-info {
+  width: 180px;
+  flex-shrink: 0;
+}
+.wmp-playing-info h2 {
+  margin: 10px 0 4px;
+  font-size: 14px;
+  color: #fff;
+}
+.wmp-playing-info p {
+  margin: 0 0 2px;
+}
+.wmp-playing-embed {
+  flex: 1;
+  min-width: 0;
+}
+.wmp-idle {
+  margin: auto;
+  text-align: center;
+}
+
+/* Guide: profile and playlist tiles. */
+.wmp-guide {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px;
+  background: linear-gradient(180deg, #eef2fb, #fff 120px);
+}
+.wmp-guide-card {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.wmp-guide-card h2 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  color: #0c2a6b;
+}
+.wmp-guide-card p {
+  margin: 0 0 4px;
+}
+.wmp-guide-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wmp-guide-tile,
+.wmp-guide-tile:not(:disabled):hover,
+.wmp-guide-tile:not(:disabled):active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 112px;
+  min-height: 0;
+  padding: 6px;
+  border: 1px solid transparent;
+  background: none;
+  box-shadow: none;
+  text-align: center;
+}
+.wmp-guide-tile:not(:disabled):hover {
+  border-color: #a7b8dc;
+  background: #eef2fb;
+}
+.wmp-empty {
+  padding: 16px;
+  line-height: 1.5;
+}
+
+/* Bottom transport area hosts Spotify's compact player. */
+.wmp-controls {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  min-height: 28px;
+  padding: 4px 8px;
+  background: linear-gradient(180deg, #1b4597, #0d2a6b);
+  color: #dbe6ff;
+}
+.wmp-controls .wmp-dim {
+  color: #a9c1f2;
+}
+.wmp-controls .wmp-embed {
+  border-radius: 12px;
+}
+@media (max-width: 768px) {
+  .wmp-library {
+    flex-direction: column;
+  }
+  .wmp-tree {
+    width: auto;
+    max-height: 120px;
+    border-right: 0;
+    border-bottom: 1px solid #a7b8dc;
+  }
+  .wmp-playing {
+    flex-direction: column;
+  }
+  .wmp-brand {
+    display: none;
+  }
+}
