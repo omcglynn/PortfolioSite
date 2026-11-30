@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: about-me-window
-expected_outcome: |
-  A single-file desktop page where About Me is presented as a believable XP program (e.g. a tabbed System Properties-style dialog, Wordpad, or IE with a period-style page) rather than a modern web layout, with correct XP chrome, fonts and controls.

@@ -2,19 +2,6 @@
 
 Markup and CSS recipes for each piece of the shell. They use plain HTML/CSS with the XP.css class names where XP.css has them (`.window`, `.title-bar`, `.title-bar-text`, `.title-bar-controls`, `.window-body`, `.status-bar`), so they work with or without XP.css. Values reference the variables in `assets/xp-tokens.css`. In React, the structure maps one-to-one onto components; keep state (active, maximized, open menu) in the window manager, not in CSS hover.
 
-## Contents
-1. Window (frame, title bar, caption buttons, active/inactive, maximized)
-2. Desktop icons and selection marquee
-3. Taskbar (Start button, task buttons, tray, clock)
-4. Start menu (+ All Programs cascade)
-5. Menu bar and dropdown menus
-6. Context menu
-7. Explorer window (toolbar rows, address bar, task pane, content, status bar)
-8. Message box / dialog
-9. Tabbed Properties dialog
-10. Tooltip and balloon tip
-11. Log Off / Turn Off screen
-
 ---
 
 ## 1. Window
@@ -177,7 +164,7 @@ Structure (two columns between a header and a footer):
   </footer>
 </div>
 ```
-Key CSS (values in tokens.md):
+Key CSS:
 ```css
 .start-menu { position: absolute; left: 0; bottom: var(--xp-taskbar-h); width: 380px; z-index: 1001;
   display: flex; flex-direction: column; background: var(--xp-start-bg);
@@ -286,7 +273,7 @@ Layout, top to bottom: menu bar row (with the Windows flag tile at the right) �
   <div class="status-bar"><p class="status-bar-field">5 objects</p></div>
 </div>
 ```
-Values for every part are in tokens.md ("Explorer chrome and task pane"). Things that sell it:
+Values: menu row and toolbars use `--xp-toolbar`; toolbar buttons are borderless until hover (`border: 1px solid rgba(0,0,0,.1); border-radius: 3px; box-shadow: inset 0 -1px 1px rgba(0,0,0,.1)`), pressed `#dedede` with contents shifted 1px, disabled `filter: grayscale(1); opacity: .7`; separators `1px rgba(0,0,0,.2)`. Address field `1px solid var(--xp-border-field)` with grey "Address" label and green Go arrow. Task pane `--xp-pane` (180-210px, padding 12px); group header 25px, `--xp-pane-header`, radius 3px top, bold `--xp-pane-title`, round chevron at right; first "special" group uses `--xp-pane-header-special` with white title; group body `--xp-pane-body`, `1px solid #fff` without top, links `--xp-link-pane` (hover `--xp-link-pane-hover`, underline, hand cursor); 12-15px between groups. Right pane white; category headings bold with a `--xp-category-rule` underline. Things that sell it:
 - Task pane groups depend on context: a folder gets "File and Folder Tasks / Other Places / Details"; My Computer gets "System Tasks / Other Places / Details"; My Pictures gets "Picture Tasks". Selecting an item updates Details (name, type, size, date).
 - Item views: Tiles (48px icon, name, grey type/size lines) is XP's default for My Computer; Icons (32px) for folders; Thumbnails for pictures (96px framed squares); Details (list with column headers) for documents.
 - Back/Forward/Up are greyed out when unavailable, and actually navigate when available. The address field updates with paths like `C:\Documents and Settings\Owen\My Documents`.
@@ -339,4 +326,20 @@ Balloon (pointing at a tray icon):
 
 ## 11. Log Off / Turn Off
 
-See tokens.md "Full-screen states". Render it in a portal over everything, block all pointer events to the desktop behind it, and animate the desktop to greyscale. Turn Off → "Turn Off" can lead to a black "It is now safe to turn off your computer" screen or a reboot sequence (boot screen → welcome screen → desktop), which is a good easter egg.
+Dialog: 300x190 at 30vh; header and footer `--xp-logoff-bar`, 42px, title "Log Off Windows" / "Turn off computer" 17px white with the flag at right; body `--xp-logoff-body`; 30-33px round icons (Stand By greyed, Turn Off red, Restart green; or Switch User, Log Off) with bold 11px white labels; Cancel bottom right. Render it in a portal over everything, block all pointer events to the desktop behind it, and animate the desktop to greyscale. Turn Off → "Turn Off" can lead to a black "It is now safe to turn off your computer" screen or a reboot sequence (boot screen → welcome screen → desktop), which is a good easter egg.
+
+Other full-screen states: **BSOD** `--xp-bsod` background, white Lucida Console 14-16px, starting "A problem has been detected and Windows has been shut down to prevent damage to your computer."; **Boot** black, XP logo, three blue blocks marching in a small rounded track; **Welcome** blue (`#5a7edc` with `#00309c` bands), logo and "To begin, click your user name" left, user tiles (48px picture in a white rounded frame, 18px white name) right.
+
+## 12. Controls
+
+Use XP.css for buttons (75x23 min), checkboxes, radios, selects, text fields (`1px solid #7f9db9`), group boxes (`#d0d0bf` border, `#0046d5` legend), tabs, progress bars, sliders, scrollbars and tree views. Their values are accurate; the variables in `xp-tokens.css` mirror them for custom controls. Tooltips: `--xp-tooltip` background, 1px black border, 11px, after ~500ms hover (don't use the native `title` attribute).
+
+## 13. Using XP.css (and its gotchas)
+
+XP.css (npm `xp.css@0.2.6`) styles semantic HTML and the `.window/.title-bar/.window-body/.status-bar` structure, with pixel-exact caption button SVGs. It has no shell, menus, inactive state or maximized state. Gotchas behind most jank:
+1. **Global `button` styles hit shell parts.** Taskbar buttons, Start items and desktop icons made from `<button>` inherit its gradient, border, min sizes and orange hover, and its `:not(:disabled):hover` rules outrank plain classes. Best fix: import it into a cascade layer (`@import url("xp.css/dist/XP.css") layer(xp);`) so your un-layered CSS always wins. Or build shell parts as `div role="button" tabindex="0"`. Leave `.title-bar-controls button` styled.
+2. **Wrong font**: it sets `--sans-serif: "Pixelated MS Sans Serif"` (the Windows 98 font) and `body` to 12px Arial. Override both with the Tahoma stack at 11px, and set `font-family` on `button, input, select, textarea, label` too.
+3. **`.window-body { margin: 8px }`**: reset to 0 for apps; keep only for plain dialogs.
+4. **Frame coverage**: `.window` has `padding: 0 0 3px` and draws the frame with inset shadows, so edge-to-edge content hides the side frame. Pad the window `0 3px 3px`.
+5. **No inactive styles**: when you add them, also change `.title-bar` border colors, or inactive windows keep a dark outline. Its caption buttons have `transition: background 100ms`; remove it.
+6. `fieldset` is white (make it transparent on face-colored dialogs); h1-h4 are huge; `pre` is a black DOS box.

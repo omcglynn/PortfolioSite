@@ -2,22 +2,6 @@
 
 How the shell should *act*. Visitors notice behavior jank as fast as visual jank: a window that stays bright blue after you click away, a taskbar button that does nothing when clicked twice, a hand cursor over a menu.
 
-## Contents
-- Window manager model
-- Focus and activation
-- Taskbar interaction
-- Opening, cascading, closing
-- Drag and resize
-- Maximize, minimize, restore
-- Desktop: selection, marquee, context menu
-- Start menu and menus
-- Keyboard
-- Cursors
-- Animation and timing
-- Sounds
-- Text selection, scrolling, images
-- Mobile and small screens
-
 ## Window manager model
 
 Keep one store (Zustand, a reducer, etc.) with:

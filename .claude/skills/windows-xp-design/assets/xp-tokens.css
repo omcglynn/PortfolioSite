@@ -1,5 +1,9 @@
-/* Windows XP Luna Blue tokens. See references/tokens.md for where each value comes from.
-   Copy into the project and use the variables; keep chrome sizes in px. */
+/* Windows XP Luna Blue tokens, from XP.css (controls, frame) and winXP (shell gradients).
+   Copy into the project and use the variables; keep chrome sizes in px.
+   Sizes: taskbar 30, title bar 28-30, caption buttons 21x21 (2px gap), frame 3px, menu bar 21,
+   popup rows 18, Start submenu rows 25, buttons 75x23, fields 21-23, status bar 20-22.
+   Icons: 16 (title, taskbar, menus), 24 (Start right column), 32 (desktop, Start left), 48 (tiles).
+   Bitmap 8px Tahoma webfonts need size-adjust in @font-face so 11px text has Tahoma's 8px cap height. */
 
 :root {
   /* Type */
@@ -27,6 +31,8 @@
   --xp-border-menu: #aca899;
   --xp-tooltip: #ffffe1;
   --xp-desktop: #004e98;
+  --xp-icon-caption-shadow: 1px 1px 1px #000;  /* desktop icon labels: 11px white, ~75px cells */
+  --xp-caption-inactive-opacity: 0.6;          /* caption buttons on inactive windows */
 
   /* Window frame */
   --xp-frame-active: inset -1px -1px #00138c, inset 1px 1px #0831d9, inset -2px -2px #001ea0,

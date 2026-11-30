@@ -2,14 +2,6 @@
 
 The frame can be pixel-perfect and the illusion still collapses if the window's content looks like a modern web page: a hero photo, a 28px heading in a display font, centered paragraphs, rounded cards, pill tags, a carousel with "< Back  Next >" buttons. In XP every window is a *program* with that program's own chrome and conventions. Pick the program that fits the content, then lay the content out the way that program would.
 
-## Contents
-- The one exception: Internet Explorer
-- Program archetypes (layout recipes)
-- Mapping portfolio content to programs
-- Writing in the XP voice
-- Fake file system
-- Assets
-
 ## The one exception: Internet Explorer
 
 Modern-ish web content is allowed inside an IE 6 window, because there it *is* a web page. Even then, the page reads best styled like 2003-2006: 760px fixed-width layout, Verdana/Arial 11-13px, blue underlined links that turn purple when visited, simple table layouts, a GeoCities or early-blog feel. IE chrome: menu bar (File Edit View Favorites Tools Help) with the Windows flag tile, Standard Buttons (Back, Forward, Stop, Refresh, Home | Search, Favorites, History | Mail, Print), Address bar with the page icon, URL and "Go", and a status bar with "Done" and the Internet zone globe on the right. IE can show an external site in an `<iframe>`; many sites block framing (X-Frame-Options), so plan a fallback page, which can be a faithful IE error page ("The page cannot be displayed").

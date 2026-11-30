@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: start-menu-and-taskbar
-expected_outcome: |
-  A single-file desktop with a faithful XP Start menu (user header, orange divider, white/blue columns, All Programs, Log Off/Turn Off footer), a 30px taskbar with real Start button, task buttons and tray clock, and distinct active vs inactive window states driven by real focus behavior.
