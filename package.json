@@ -6,6 +6,7 @@
   "scripts": {
     "fs": "node scripts/generate-file-system.mjs",
     "photos": "node scripts/optimize-photos.mjs",
+    "spotify": "node scripts/fetch-spotify.mjs",
     "dev": "npm run fs && vite",
     "build": "npm run fs && tsc -b && vite build",
     "preview": "vite preview",
@@ -16,7 +17,6 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-rnd": "^10.5.3",
-    "webamp": "^2.3.1",
     "xp.css": "^0.2.6",
     "zustand": "^5.1.0"
   },

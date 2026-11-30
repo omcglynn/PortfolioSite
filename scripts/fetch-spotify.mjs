@@ -1,0 +1,99 @@
+#!/usr/bin/env node
+/**
+ * Snapshot owen's public Spotify playlists into src/content/spotify.json.
+ *
+ * The site is static, so the Spotify client secret can't ship to browsers. Instead this
+ * runs at build time (GitHub Actions, or locally) with a Spotify app's client credentials,
+ * and the JSON it writes is bundled. Without credentials it leaves the committed snapshot
+ * alone, so builds never fail because of Spotify.
+ *
+ *   SPOTIFY_CLIENT_ID=... SPOTIFY_CLIENT_SECRET=... npm run spotify
+ */
+import { writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+
+const USER = 'owenemcg';
+const OUT = fileURLToPath(new URL('../src/content/spotify.json', import.meta.url));
+const MAX_PLAYLISTS = 30;
+const MAX_TRACKS = 100;
+
+const { SPOTIFY_CLIENT_ID: id, SPOTIFY_CLIENT_SECRET: secret } = process.env;
+if (!id || !secret) {
+  console.log('[spotify] No SPOTIFY_CLIENT_ID/SECRET set; keeping the committed snapshot.');
+  process.exit(0);
+}
+
+async function main() {
+  const tokenRes = await fetch('https://accounts.spotify.com/api/token', {
+    method: 'POST',
+    headers: {
+      Authorization: `Basic ${Buffer.from(`${id}:${secret}`).toString('base64')}`,
+      'Content-Type': 'application/x-www-form-urlencoded',
+    },
+    body: 'grant_type=client_credentials',
+  });
+  if (!tokenRes.ok) throw new Error(`token: HTTP ${tokenRes.status}`);
+  const { access_token } = await tokenRes.json();
+
+  const api = async (url) => {
+    const r = await fetch(url.startsWith('http') ? url : `https://api.spotify.com/v1/${url}`, {
+      headers: { Authorization: `Bearer ${access_token}` },
+    });
+    if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
+    return r.json();
+  };
+
+  const profile = await api(`users/${USER}`);
+  const list = await api(`users/${USER}/playlists?limit=50`);
+  const playlists = [];
+  for (const p of list.items.filter(Boolean).slice(0, MAX_PLAYLISTS)) {
+    let tracks = [];
+    try {
+      const page = await api(
+        `playlists/${p.id}/tracks?limit=${MAX_TRACKS}&fields=items(track(id,name,duration_ms,explicit,artists(name),album(name,images)))`,
+      );
+      tracks = page.items
+        .map((i) => i.track)
+        .filter((t) => t && t.id)
+        .map((t) => ({
+          id: t.id,
+          name: t.name,
+          artists: t.artists.map((a) => a.name).join(', '),
+          album: t.album?.name ?? '',
+          art: t.album?.images?.at(-1)?.url ?? null,
+          ms: t.duration_ms,
+        }));
+    } catch (e) {
+      // Some playlists (e.g. Spotify-made ones) can't be read with app credentials; list them without tracks.
+      console.warn(`[spotify] tracks for "${p.name}" skipped: ${e.message}`);
+    }
+    playlists.push({
+      id: p.id,
+      name: p.name,
+      description: (p.description ?? '').replace(/<[^>]+>/g, ''),
+      owner: p.owner?.display_name ?? '',
+      image: p.images?.[0]?.url ?? null,
+      total: p.tracks?.total ?? tracks.length,
+      tracks,
+    });
+  }
+
+  const data = {
+    fetchedAt: new Date().toISOString(),
+    user: {
+      id: USER,
+      name: profile.display_name ?? USER,
+      image: profile.images?.[0]?.url ?? null,
+      followers: profile.followers?.total ?? 0,
+      url: profile.external_urls?.spotify ?? `https://open.spotify.com/user/${USER}`,
+    },
+    playlists,
+  };
+  await writeFile(OUT, JSON.stringify(data, null, 2) + '\n');
+  console.log(`[spotify] Saved ${playlists.length} playlists to src/content/spotify.json`);
+}
+
+main().catch((e) => {
+  // Never break the build over Spotify: the committed snapshot stays.
+  console.warn(`[spotify] Fetch failed, keeping the committed snapshot: ${e.message}`);
+});
