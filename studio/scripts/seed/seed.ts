@@ -93,12 +93,12 @@ const DOC_META: Record<string, {title: string; folder: string}> = {
   'aCert.pdf': {title: 'CompTIA A+', folder: 'Certifications'},
   'betabreak.pdf': {title: 'BetaBreak Research Paper', folder: 'Papers'},
   'cyberResearchPaper.pdf': {title: 'Quantum Computing and its Effect on Cryptography', folder: 'Papers'},
-  'contactinfo.txt': {title: 'Contact Info', folder: 'Documents'},
 }
 const docId = (fileName: string) => `doc-${slugify(path.parse(fileName).name)}`
 
 async function fileDocuments(): Promise<Doc[]> {
-  const names = readdirSync(DOCUMENTS).filter((n) => n !== 'resume.pdf' && !n.startsWith('.'))
+  // resume.pdf is its own singleton; contactinfo.txt is generated from the Contact singleton.
+  const names = readdirSync(DOCUMENTS).filter((n) => !['resume.pdf', 'contactinfo.txt'].includes(n) && !n.startsWith('.'))
   // Certifications in profile order first, then the rest by name.
   const certs = profile.certifications.map((c) => path.basename(c.file))
   names.sort((a, b) => (certs.indexOf(a) + 1 || 99) - (certs.indexOf(b) + 1 || 99) || byName(a, b))
