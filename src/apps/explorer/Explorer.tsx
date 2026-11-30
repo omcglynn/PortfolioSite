@@ -6,7 +6,7 @@ import {
   findFolder,
   fileIcon,
   fileKind,
-  assetUrl,
+  fileUrl,
   IMAGE_EXTS,
   type FolderNode,
   type FsNode,
@@ -89,7 +89,7 @@ function ExplorerWindow({ windowId, args, config }: AppProps & { config: Explore
 
   const openNode = (node: FsNode) => {
     if (node.type === 'folder') go(relPath(root, node));
-    else openFile(assetUrl(node.path), node.name);
+    else openFile(fileUrl(node), node.name);
   };
 
   const children = sortNodes(folder.children);

@@ -3,6 +3,7 @@ import { useSystem } from '../../store/system';
 import { profile } from '../../content/profile';
 import { playChime } from '../../lib/sound';
 import { isMobileNow } from '../../lib/useIsMobile';
+import { eggOn } from '../../content/settings';
 import '../../styles/eggs.css';
 
 const LOGIN_KEY = 'xp-portfolio:logged-in';
@@ -18,7 +19,7 @@ export default function WelcomeScreen() {
 
   useEffect(() => {
     try {
-      if (sessionStorage.getItem(LOGIN_KEY) || isMobileNow()) return;
+      if (!eggOn('loginScreen') || sessionStorage.getItem(LOGIN_KEY) || isMobileNow()) return;
       sessionStorage.setItem(LOGIN_KEY, '1');
     } catch {
       return; // storage blocked: skip the screen rather than show it on every load

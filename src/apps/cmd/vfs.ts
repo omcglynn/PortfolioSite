@@ -1,4 +1,4 @@
-import { driveRoot, recycleBinRoot, assetUrl, type FsNode } from '../../lib/fileSystem';
+import { driveRoot, recycleBinRoot, fileUrl, type FsNode } from '../../lib/fileSystem';
 import { desktopShortcuts } from '../../content/shortcuts';
 import type { Shortcut } from '../../lib/launch';
 
@@ -47,7 +47,7 @@ const visible = (n: FsNode) => !n.name.startsWith('.');
 
 function fromFs(node: FsNode): VNode {
   if (node.type === 'folder') return dir(node.name, node.children.filter(visible).map(fromFs));
-  return file(node.name, { url: assetUrl(node.path), size: fakeSize(node.name, IMAGE_LIKE.has(node.ext) ? 2_400_000 : 240_000) });
+  return file(node.name, { url: fileUrl(node), size: fakeSize(node.name, IMAGE_LIKE.has(node.ext) ? 2_400_000 : 240_000) });
 }
 const IMAGE_LIKE = new Set(['png', 'jpg', 'jpeg', 'gif', 'webp', 'pdf']);
 

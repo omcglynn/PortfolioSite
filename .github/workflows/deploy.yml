@@ -7,6 +7,9 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # Publishing in the Sanity Studio calls GitHub's dispatch API through a Sanity webhook.
+  repository_dispatch:
+    types: [sanity-publish]
   # Weekly rebuild so the Media Player picks up new Spotify playlists.
   schedule:
     - cron: '0 12 * * 1'
@@ -28,6 +31,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Snapshot the Sanity content into src/content/cms.json. Keeps the committed copy on failure.
+      - run: npm run cms
       # Snapshot owen's public Spotify playlists. Skips quietly when the secrets aren't set.
       - run: npm run spotify
         env:

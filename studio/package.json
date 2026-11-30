@@ -1,0 +1,28 @@
+{
+  "name": "owenmc-studio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "typecheck": "tsc --noEmit",
+    "seed": "sanity exec scripts/seed/seed.ts --with-user-token"
+  },
+  "dependencies": {
+    "@sanity/icons": "^5.4.0",
+    "@sanity/orderable-document-list": "^2.0.31",
+    "@sanity/vision": "^6.25.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^6.25.0",
+    "sanity-plugin-media": "^6.6.6",
+    "styled-components": "^6.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "typescript": "^5.9.3"
+  }
+}

@@ -26,8 +26,8 @@ function createTabStore(key: string) {
         open: (url, name) => {
           const isNew = !get().tabs.some((t) => t.url === url);
           if (isNew) {
-            const file = decodeURIComponent(url.split('/').pop() ?? url);
-            const tab = { url, name: name ?? file, ext: (file.split('.').pop() ?? '').toLowerCase() };
+            const file = name ?? decodeURIComponent(url.split(/[?#]/)[0].split('/').pop() ?? url);
+            const tab = { url, name: file, ext: (file.split('.').pop() ?? '').toLowerCase() };
             set((s) => ({ tabs: [...s.tabs, tab], active: url }));
           } else set({ active: url });
           return isNew;

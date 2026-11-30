@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useDocTabs, type DocTab } from '../../store/tabs';
 import { useQuest } from '../../store/quest';
-import { IMAGE_EXTS } from '../../lib/fileSystem';
+import { IMAGE_EXTS, VIDEO_EXTS } from '../../lib/fileSystem';
 import { playSound, stopSound } from '../../lib/sound';
 import { profile } from '../../content/profile';
 import { useWindows } from '../../store/windows';
@@ -119,7 +119,10 @@ export function DocViewer({ windowId }: AppProps) {
         {tab && IMAGE_EXTS.includes(tab.ext) && (
           <img className="docviewer-image" src={tab.url} alt={tab.name} style={{ transform: `scale(${zoom})` }} />
         )}
-        {tab && tab.ext !== 'pdf' && !IMAGE_EXTS.includes(tab.ext) && (
+        {tab && VIDEO_EXTS.includes(tab.ext) && (
+          <video className="docviewer-image" src={tab.url} aria-label={tab.name} controls autoPlay muted loop playsInline />
+        )}
+        {tab && tab.ext !== 'pdf' && !IMAGE_EXTS.includes(tab.ext) && !VIDEO_EXTS.includes(tab.ext) && (
           <button onClick={download}>Download {tab.name}</button>
         )}
       </div>

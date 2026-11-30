@@ -1,0 +1,38 @@
+name: Deploy Sanity Studio
+
+# Redeploys owenmc.sanity.studio whenever the Studio's code changes on main.
+# Needs the repository secret SANITY_AUTH_TOKEN (a Sanity "Deploy Studio" token).
+on:
+  push:
+    branches: [main]
+    paths: ['studio/**', '.github/workflows/studio.yml']
+  pull_request:
+    paths: ['studio/**', '.github/workflows/studio.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: studio-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: studio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: studio/package-lock.json
+      - run: npm ci
+      - run: npx tsc --noEmit
+      # Pull requests only check that the Studio builds.
+      - run: npx sanity build --yes
+        if: github.event_name == 'pull_request'
+      - run: npx sanity deploy --yes
+        if: github.event_name != 'pull_request'
+        env:
+          SANITY_AUTH_TOKEN: ${{ secrets.SANITY_AUTH_TOKEN }}

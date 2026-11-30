@@ -2,6 +2,8 @@ import type { Shortcut } from '../lib/launch';
 import type { AppShortcut } from '../apps/types';
 import { apps } from '../apps/registry';
 import { profile } from './profile';
+import { eggOn } from './settings';
+import cms from './cms.json';
 
 /*
  * Desktop icons and Start menu entries. App shortcuts come from each app's
@@ -12,12 +14,18 @@ const icon = (name: string) => `/assets/images/icons/${name}.png`;
 
 type Placed = Shortcut & { place: AppShortcut['place']; order: number };
 
+/** Links edited in Sanity (Start menu or desktop), after the built-in places. */
+const links = cms.links as { label: string; url: string; place: 'desktop' | 'start-places'; icon: string }[];
+
 const extras: Placed[] = [
-  { place: 'desktop', order: 30, label: 'My Network Places', icon: icon('network-places'), action: 'bsod' },
-  { place: 'start-places', order: 50, label: 'My Network Places', icon: icon('network-places'), action: 'bsod' },
+  ...(eggOn('bsod')
+    ? [
+        { place: 'desktop', order: 30, label: 'My Network Places', icon: icon('network-places'), action: 'bsod' } as const,
+        { place: 'start-places', order: 50, label: 'My Network Places', icon: icon('network-places'), action: 'bsod' } as const,
+      ]
+    : []),
   { place: 'start-places', order: 60, label: 'My Resume', icon: icon('docViewer'), file: profile.resume },
-  { place: 'start-places', order: 70, label: 'GitHub', icon: icon('network-places'), href: profile.links.github },
-  { place: 'start-places', order: 80, label: 'LinkedIn', icon: icon('network-places'), href: profile.links.linkedin },
+  ...links.map((l, i): Placed => ({ place: l.place, order: (l.place === 'desktop' ? 150 : 70) + i * 10, label: l.label, icon: l.icon, href: l.url })),
 ];
 
 const fromApps: Placed[] = Object.values(apps).flatMap((app) =>

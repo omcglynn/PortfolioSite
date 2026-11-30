@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { projects } from '../content/projects';
+import { eggOn, type EggName } from '../content/settings';
 
 /** Every window that counts toward "Open all windows at least once". */
 export const QUEST_WINDOWS = [
@@ -75,7 +76,7 @@ export function questItems(s: Pick<QuestStore, 'opened' | 'flags'>): QuestItem[]
   const projectsSeen = count(PROJECT_WINDOWS);
   const windowsSeen = count(QUEST_WINDOWS);
   const f = s.flags;
-  return [
+  const items: (QuestItem & { egg?: EggName })[] = [
     { group: 'Explore', label: 'View all projects', done: projectsSeen === PROJECT_WINDOWS.length, progress: [projectsSeen, PROJECT_WINDOWS.length] },
     { group: 'Explore', label: 'Open all windows at least once', done: windowsSeen === QUEST_WINDOWS.length, progress: [windowsSeen, QUEST_WINDOWS.length] },
     { group: 'Explore', label: 'Open a file in DocViewer', done: !!f.docviewerFile },
@@ -86,8 +87,10 @@ export function questItems(s: Pick<QuestStore, 'opened' | 'flags'>): QuestItem[]
     { group: 'Apps', label: 'Open Command Prompt', done: !!f.cmd },
     { group: 'Apps', label: 'Talk to Clause in CMD', done: !!f.clause },
     { group: 'Apps', label: 'Win a game of Minesweeper', done: !!f.minesweeper },
-    { group: 'Secrets', label: 'Trigger the BSOD', done: !!f.bsod, hint: 'My Network Places is not as stable as it looks.' },
-    { group: 'Secrets', label: 'Find a Buddy', done: !!f.buddy, hint: 'Someone got thrown in the Recycle Bin.' },
-    { group: 'Secrets', label: "Take BonziBuddy for a walk", done: !!f.bonziWalk, hint: 'Up, up, down, down... a classic cheat code wakes him.' },
+    { group: 'Secrets', label: 'Trigger the BSOD', done: !!f.bsod, egg: 'bsod', hint: 'My Network Places is not as stable as it looks.' },
+    { group: 'Secrets', label: 'Find a Buddy', done: !!f.buddy, egg: 'bonziBuddy', hint: 'Someone got thrown in the Recycle Bin.' },
+    { group: 'Secrets', label: "Take BonziBuddy for a walk", done: !!f.bonziWalk, egg: 'konamiBonziWalk', hint: 'Up, up, down, down... a classic cheat code wakes him.' },
   ];
+  // Switched-off easter eggs drop out of the checklist.
+  return items.filter(({ egg }) => !egg || eggOn(egg));
 }

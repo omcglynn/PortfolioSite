@@ -6,6 +6,7 @@
  *   every modern site refuses to load inside an iframe while archive.org's `if_` pages
  *   are made to be framed. It also fits the theme: you're browsing in 2004.
  */
+import cms from '../../content/cms.json';
 
 export const HOME_URL = 'http://www.owenmc.me/';
 export const GITHUB_URL = 'https://github.com/omcglynn';
@@ -19,17 +20,8 @@ export interface Favorite {
   archived?: string;
 }
 
-/** Favorites menu and pane. Append-only. */
-export const favorites: Favorite[] = [
-  { label: "Owen's Homepage", url: HOME_URL },
-  { label: 'Owen on GitHub', url: GITHUB_URL },
-  { label: 'Google', url: 'http://www.google.com/', archived: '20040615' },
-  { label: 'Space Jam', url: 'http://www.spacejam.com/', archived: '19970101' },
-  { label: 'Homestar Runner', url: 'http://www.homestarrunner.com/', archived: '20040601' },
-  { label: 'MSN.com', url: 'http://www.msn.com/', archived: '20041010' },
-  { label: 'Neopets', url: 'http://www.neopets.com/', archived: '20040810' },
-  { label: 'YouTube - Broadcast Yourself', url: 'http://www.youtube.com/', archived: '20060101' },
-];
+/** Favorites menu and pane, edited in Sanity. */
+export const favorites = cms.favorites as Favorite[];
 
 const DEFAULT_ARCHIVE_DATE = '2005';
 
