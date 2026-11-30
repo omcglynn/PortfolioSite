@@ -9,11 +9,12 @@
  *
  *   SPOTIFY_CLIENT_ID=... SPOTIFY_CLIENT_SECRET=... npm run spotify
  */
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const USER = 'owenemcg';
 const OUT = fileURLToPath(new URL('../src/content/spotify.json', import.meta.url));
+const EXTRA = fileURLToPath(new URL('../src/content/spotify-playlists.json', import.meta.url));
 const MAX_PLAYLISTS = 30;
 const MAX_TRACKS = 100;
 
@@ -39,14 +40,36 @@ async function main() {
     const r = await fetch(url.startsWith('http') ? url : `https://api.spotify.com/v1/${url}`, {
       headers: { Authorization: `Bearer ${access_token}` },
     });
-    if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
+    if (!r.ok) throw new Error(`${url.split('?')[0]}: HTTP ${r.status} ${(await r.text()).slice(0, 200)}`);
     return r.json();
   };
 
-  const profile = await api(`users/${USER}`);
-  const list = await api(`users/${USER}/playlists?limit=50`);
+  // Spotify has been narrowing what app credentials can read, so each call degrades on its own.
+  const profile = await api(`users/${USER}`).catch((e) => {
+    console.warn(`[spotify] profile skipped: ${e.message}`);
+    return {};
+  });
+  let listed = await api(`users/${USER}/playlists?limit=50`)
+    .then((l) => l.items.filter(Boolean))
+    .catch((e) => {
+      console.warn(`[spotify] playlist listing failed: ${e.message}`);
+      return [];
+    });
+  // Playlists named by hand in src/content/spotify-playlists.json are always included.
+  const extra = JSON.parse(await readFile(EXTRA, 'utf8').catch(() => '[]'));
+  for (const ref of extra) {
+    const id = String(ref).split('/playlist/').pop().split('?')[0];
+    if (listed.some((p) => p.id === id)) continue;
+    try {
+      listed.push(await api(`playlists/${id}?fields=id,name,description,owner(display_name),images,tracks(total)`));
+    } catch (e) {
+      console.warn(`[spotify] playlist ${id} skipped: ${e.message}`);
+    }
+  }
+  listed = listed.slice(0, MAX_PLAYLISTS);
+  if (listed.length === 0) throw new Error('no playlists could be read');
   const playlists = [];
-  for (const p of list.items.filter(Boolean).slice(0, MAX_PLAYLISTS)) {
+  for (const p of listed) {
     let tracks = [];
     try {
       const page = await api(
