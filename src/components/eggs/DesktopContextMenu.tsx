@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { launch } from '../../lib/launch';
 import { useDesktop } from '../../store/desktop';
+import { useIcons } from '../../store/icons';
 
 type Item =
   | { sep: true }
@@ -12,17 +13,23 @@ const refresh = () => {
   setTimeout(() => document.body.classList.remove('is-refreshing'), 120);
 };
 
+/** Arrange Icons By snaps dragged icons back to the default grouped layout. */
+const arrange = () => {
+  useIcons.getState().reset();
+  refresh();
+};
+
 const ITEMS: Item[] = [
   {
     label: 'Arrange Icons By',
     sub: [
-      { label: 'Name', run: refresh },
-      { label: 'Size', run: refresh },
-      { label: 'Type', run: refresh },
-      { label: 'Modified', run: refresh },
+      { label: 'Name', run: arrange },
+      { label: 'Size', run: arrange },
+      { label: 'Type', run: arrange },
+      { label: 'Modified', run: arrange },
       { sep: true },
       { label: 'Show in Groups', disabled: true },
-      { label: 'Auto Arrange', checked: true },
+      { label: 'Auto Arrange' },
       { label: 'Align to Grid', checked: true },
       { sep: true },
       { label: 'Show Desktop Icons', checked: true },
