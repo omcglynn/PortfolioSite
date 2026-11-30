@@ -7,6 +7,9 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # Publishing in the Sanity Studio calls GitHub's dispatch API through a Sanity webhook.
+  repository_dispatch:
+    types: [sanity-publish]
   # Weekly rebuild so the Media Player picks up new Spotify playlists.
   schedule:
     - cron: '0 12 * * 1'
