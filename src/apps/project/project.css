@@ -1,61 +1,178 @@
-.project-features li {
-  padding-left: 18px;
-  position: relative;
-}
-
-.project-features li::before {
-  content: '';
-  position: absolute;
-  left: 6px;
-  top: 7px;
-  width: 4px;
-  height: 4px;
-  background: var(--xp-selection);
-}
-
-.project-viewer {
+/* A project as an Explorer folder in Filmstrip view. Layout classes come from the Explorer styles. */
+.project-folder {
   height: 100%;
-  min-height: 260px;
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--xp-border-field);
 }
 
-.project-viewer-image {
+.project-tasks li button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.project-tasks li img {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.project-tasks section.is-special h3 {
+  background: var(--xp-pane-header-special);
+  color: #fff;
+}
+
+.project-tasks section.is-special li button {
+  font-weight: bold;
+}
+
+.project-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 6px 8px;
+}
+
+.project-badges span {
+  padding: 1px 4px;
+  background: #fff;
+  border: 1px solid var(--xp-border-field);
+  color: #1b3f8f;
+}
+
+.project-pane {
   flex: 1;
-  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 10px 12px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filmstrip-preview {
+  flex: none;
+  height: 240px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 8px;
-  background: #fff;
 }
 
-.project-viewer-image img {
+.filmstrip-preview img {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
   border: 1px solid #d4d0c8;
 }
 
-.project-viewer-bar {
-  flex: none;
+.filmstrip-preview.is-empty {
+  height: 120px;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--xp-text-grey);
+  border: 1px solid #d4d0c8;
+  background: #f7f7f3;
+}
+
+.filmstrip-preview.is-empty img {
+  border: 0;
+}
+
+.filmstrip-nav {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.filmstrip-nav button,
+.filmstrip-nav button:not(:disabled):hover,
+.filmstrip-nav button:not(:disabled):active {
+  min-width: 0;
+  min-height: 0;
+  width: 24px;
+  height: 24px;
+  padding: 0;
   display: flex;
   align-items: center;
+  justify-content: center;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.filmstrip-nav button:active .nav-arrow {
+  filter: brightness(0.85);
+}
+
+.filmstrip-strip {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filmstrip-strip button,
+.filmstrip-strip button:not(:disabled):hover,
+.filmstrip-strip button:not(:disabled):active {
+  min-width: 0;
+  min-height: 0;
+  padding: 2px;
+  border: 1px solid #d4d0c8;
+  border-radius: 0;
+  background: #fff;
+  box-shadow: none;
+}
+
+.filmstrip-strip button.is-selected {
+  border: 2px solid var(--xp-selection);
+  padding: 1px;
+}
+
+.filmstrip-strip img {
+  display: block;
+  width: 72px;
+  height: 50px;
+  object-fit: cover;
+}
+
+.project-story {
+  border-top: 1px solid #e2e8f4;
+  padding-top: 8px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.project-story h2 {
+  margin: 0 0 4px;
+  font: bold 15px var(--xp-font-title);
+  color: #1b3f8f;
+}
+
+.project-story p {
+  margin: 0 0 6px;
+}
+
+.project-story ul {
+  margin: 0 0 6px;
+  padding-left: 18px;
+}
+
+.project-story li {
+  margin-bottom: 2px;
+}
+
+.project-background {
+  color: #444;
+  font-style: italic;
+}
+
+.project-mobile-actions {
+  display: flex;
+  flex-wrap: wrap;
   gap: 6px;
-  padding: 4px;
-  background: var(--xp-face);
-  border-top: 1px solid var(--xp-border-field);
-}
-
-.project-viewer-bar span {
-  flex: 1;
-  text-align: center;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.project-viewer-bar button {
-  min-width: 60px;
+  margin-top: 8px;
 }
