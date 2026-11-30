@@ -1,0 +1,66 @@
+/* Dropdown menus for the shell's .xp-menubar (windows-xp-design components.md section 5).
+   The bar itself is styled by src/components/ui/ui.css. */
+.app-menubar {
+  user-select: none;
+}
+.app-menubar .xp-menubar-item {
+  position: relative;
+}
+.app-menubar .xp-menubar-item.is-open {
+  background: var(--xp-selection);
+  color: var(--xp-selection-text);
+}
+.app-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 20px auto auto 15px;
+  padding: 2px;
+  background: #fff;
+  color: #000;
+  border: 1px solid var(--xp-border-menu);
+  box-shadow: var(--xp-menu-shadow);
+  line-height: 18px;
+}
+.app-menu-row {
+  display: contents;
+}
+.app-menu-row > * {
+  padding: 0 2px;
+  white-space: nowrap;
+}
+.app-menu-row > :nth-child(2) {
+  padding-right: 16px;
+}
+.app-menu-row:hover > * {
+  background: var(--xp-selection);
+  color: var(--xp-selection-text);
+}
+.app-menu-row.is-disabled > *,
+.app-menu-row.is-disabled:hover > * {
+  background: none;
+  color: var(--xp-text-disabled);
+}
+.app-menu-sep {
+  grid-column: 1 / -1;
+  height: 1px;
+  margin: 3px 1px;
+  background: var(--xp-border-menu);
+}
+/* Check mark drawn with borders (no glyph fonts). */
+.app-menu-check {
+  position: relative;
+}
+.app-menu-check::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 5px;
+  width: 6px;
+  height: 3px;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  rotate: -50deg;
+}
