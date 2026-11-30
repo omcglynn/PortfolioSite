@@ -32,9 +32,8 @@ export const profile = {
     "Hi there, and thanks for stopping by! I'm Owen, a Computer Science (AI concentration) and Mathematics double major at UMass Amherst with a minor in Japanese, graduating May 2027. I like backend systems, data pipelines and AI tooling: the kind of software that quietly saves a team hours every day. This past summer I was a software engineering intern at Fidelity Investments, where I was extended a full-time offer. Away from the keyboard I'm a climbing instructor and route setter, and I enjoy bouldering, hiking, skateboarding, baking pastries and working on cars.",
   stats: [
     { value: '3.99', label: 'GPA, Phi Beta Kappa' },
-    { value: '1st', label: 'of 6 teams at a Tokyo hackathon' },
-    { value: '3 for 3', label: 'internships ending in offers' },
-    { value: '119', label: 'discrepancies caught on day one' },
+    { value: '250 users', label: 'on an audit platform I launched, across 5 departments' },
+    { value: '1st place', label: '24-hour hackathon in Tokyo, as the sole engineer' },
   ] as Stat[],
   education:
     'B.S. Computer Science (AI Concentration) and B.S. Mathematics with a Minor in Japanese at the University of Massachusetts Amherst, graduating May 2027 (3.99 GPA).',
