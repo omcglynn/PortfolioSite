@@ -1,0 +1,38 @@
+.about-general {
+  display: grid;
+  grid-template-columns: 136px 1fr;
+  gap: 12px 16px;
+}
+
+.about-photo img {
+  display: block;
+  width: 128px;
+  height: 128px;
+  object-fit: cover;
+  border: 1px solid #919b9c;
+  padding: 3px;
+  background: #fff;
+}
+
+.about-system p {
+  margin: 0 0 4px;
+}
+
+.about-indent {
+  padding-left: 12px;
+  margin-bottom: 10px !important;
+}
+
+.about-intro {
+  grid-column: 1 / -1;
+}
+
+.about-tree {
+  margin-top: 6px;
+}
+
+@media (max-width: 768px) {
+  .about-general {
+    grid-template-columns: 1fr;
+  }
+}

@@ -14,6 +14,7 @@ import {
 import { launch, openFile } from '../../lib/launch';
 import { useWindows } from '../../store/windows';
 import { useIsMobile } from '../../lib/useIsMobile';
+import { StatusBar } from '../../components/ui/StatusBar';
 
 const USER_HOME = 'C:\\Documents and Settings\\Owen';
 
@@ -188,6 +189,12 @@ function ExplorerWindow({ windowId, args, config }: AppProps & { config: Explore
           })}
         </ul>
       </div>
+      <StatusBar
+        fields={[
+          selectedNode ? `Type: ${fileKind(selectedNode)}` : `${children.length} object${children.length === 1 ? '' : 's'}`,
+          config.root === driveRoot ? 'My Computer' : 'Recycle Bin',
+        ]}
+      />
     </div>
   );
 }
