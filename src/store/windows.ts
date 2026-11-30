@@ -42,6 +42,8 @@ interface WindowStore {
   toggleFromTaskbar: (id: string) => void;
   setBounds: (id: string, bounds: Partial<Pick<WindowState, 'x' | 'y' | 'width' | 'height'>>) => void;
   setTitle: (id: string, title: string) => void;
+  /** Move a taskbar button: `id` takes the slot currently held by `beforeId`. */
+  reorder: (id: string, beforeId: string) => void;
 }
 
 /** The focused window is the top-most one that isn't minimized. */
@@ -126,7 +128,18 @@ export const useWindows = create<WindowStore>()(
         set((s) => ({ windows: s.windows.map((w) => (w.id === id ? { ...w, ...bounds } : w)) })),
 
       setTitle: (id, title) =>
-        set((s) => ({ windows: s.windows.map((w) => (w.id === id ? { ...w, title } : w)) })),
+        set((s) => ({ windows: s.windows.map((w) => (w.id === id && w.title !== title ? { ...w, title } : w)) })),
+
+      reorder: (id, beforeId) =>
+        set((s) => {
+          const from = s.windows.findIndex((w) => w.id === id);
+          const to = s.windows.findIndex((w) => w.id === beforeId);
+          if (from < 0 || to < 0 || from === to) return s;
+          const windows = [...s.windows];
+          const [moved] = windows.splice(from, 1);
+          windows.splice(to, 0, moved);
+          return { windows };
+        }),
     }),
     {
       name: 'xp-portfolio:windows',

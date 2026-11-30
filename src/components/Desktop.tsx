@@ -5,6 +5,9 @@ import { launch, runShortcut } from '../lib/launch';
 import { useIsMobile } from '../lib/useIsMobile';
 import { Window } from './Window';
 import { Taskbar } from './Taskbar';
+import { MessageBox } from './MessageBox';
+import { BlueScreen } from './BlueScreen';
+import { QuestWatcher } from './QuestWatcher';
 
 const FIRST_VISIT_KEY = 'xp-portfolio:visited';
 
@@ -13,12 +16,15 @@ export function Desktop() {
   const [selected, setSelected] = useState<string | null>(null);
   const isMobile = useIsMobile();
 
-  // Greet first-time visitors with the About window.
+  // Greet first-time visitors with the quest, contact form and About window (on top).
   useEffect(() => {
     try {
       if (!localStorage.getItem(FIRST_VISIT_KEY)) {
         localStorage.setItem(FIRST_VISIT_KEY, '1');
-        if (useWindows.getState().windows.length === 0) launch('about');
+        if (useWindows.getState().windows.length === 0) {
+          if (window.innerWidth > 768) ['quest', 'contact'].forEach((id) => launch(id));
+          launch('about');
+        }
       }
     } catch {
       /* storage blocked: skip the greeting */
@@ -53,6 +59,9 @@ export function Desktop() {
         ))}
       </div>
       <Taskbar />
+      <MessageBox />
+      <BlueScreen />
+      <QuestWatcher />
     </div>
   );
 }

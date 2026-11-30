@@ -1,4 +1,11 @@
 import { profile } from '../content/profile';
+import { openFile } from '../lib/launch';
+
+/** Local files open in the site's own viewers instead of a new browser tab. */
+const viewIn = (url: string) => (e: React.MouseEvent) => {
+  e.preventDefault();
+  openFile(url);
+};
 
 export function About() {
   return (
@@ -34,7 +41,7 @@ export function About() {
         <ul>
           {profile.certifications.map((c) => (
             <li key={c.name}>
-              <a href={c.file} target="_blank" rel="noreferrer">
+              <a href={c.file} onClick={viewIn(c.file)}>
                 {c.name}
               </a>
             </li>
@@ -70,8 +77,11 @@ export function About() {
         <a className="xp-link-button" href={profile.links.linkedin} target="_blank" rel="noreferrer">
           LinkedIn
         </a>
-        <a className="xp-link-button" href={profile.resume} download>
-          Download Resume
+        <a className="xp-link-button" href="/assets/contactinfo.md" onClick={viewIn('/assets/contactinfo.md')}>
+          Contact Info
+        </a>
+        <a className="xp-link-button" href={profile.resume} onClick={viewIn(profile.resume)}>
+          View Resume
         </a>
       </div>
     </article>

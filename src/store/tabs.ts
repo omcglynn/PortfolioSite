@@ -1,0 +1,50 @@
+import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
+
+export interface DocTab {
+  url: string;
+  name: string;
+  ext: string;
+}
+
+interface TabStore {
+  tabs: DocTab[];
+  active: string | null;
+  open: (url: string, name?: string) => boolean;
+  activate: (url: string) => void;
+  close: (url: string) => void;
+}
+
+/** A persisted set of open tabs, shared shape for DocViewer and Notepad. */
+function createTabStore(key: string) {
+  return create<TabStore>()(
+    persist(
+      (set, get) => ({
+        tabs: [],
+        active: null,
+        /** Returns true if this opened a new tab. */
+        open: (url, name) => {
+          const isNew = !get().tabs.some((t) => t.url === url);
+          if (isNew) {
+            const file = decodeURIComponent(url.split('/').pop() ?? url);
+            const tab = { url, name: name ?? file, ext: (file.split('.').pop() ?? '').toLowerCase() };
+            set((s) => ({ tabs: [...s.tabs, tab], active: url }));
+          } else set({ active: url });
+          return isNew;
+        },
+        activate: (url) => set({ active: url }),
+        close: (url) =>
+          set((s) => {
+            const i = s.tabs.findIndex((t) => t.url === url);
+            const tabs = s.tabs.filter((t) => t.url !== url);
+            const active = s.active === url ? (tabs[Math.max(0, i - 1)]?.url ?? null) : s.active;
+            return { tabs, active };
+          }),
+      }),
+      { name: key, version: 1 },
+    ),
+  );
+}
+
+export const useDocTabs = createTabStore('xp-portfolio:docviewer');
+export const useNotepadTabs = createTabStore('xp-portfolio:notepad');

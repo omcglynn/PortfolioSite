@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useQuest } from '../store/quest';
 import { activeWindowId, useWindows } from '../store/windows';
 import { Clock } from './Clock';
 import { StartMenu } from './StartMenu';
@@ -7,7 +8,9 @@ export function Taskbar() {
   const windows = useWindows((s) => s.windows);
   const toggleFromTaskbar = useWindows((s) => s.toggleFromTaskbar);
   const active = activeWindowId(windows);
+  const reorder = useWindows((s) => s.reorder);
   const [startOpen, setStartOpen] = useState(false);
+  const [dragging, setDragging] = useState<string | null>(null);
 
   return (
     <>
@@ -28,9 +31,22 @@ export function Taskbar() {
           {windows.map((w) => (
             <button
               key={w.id}
-              className={`taskbar-task${w.id === active ? ' is-active' : ''}`}
+              className={`taskbar-task${w.id === active ? ' is-active' : ''}${w.id === dragging ? ' is-dragging' : ''}`}
               onClick={() => toggleFromTaskbar(w.id)}
               title={w.title}
+              // Taskbar buttons can be dragged into a new order (one of the quest items).
+              draggable
+              onDragStart={(e) => {
+                setDragging(w.id);
+                e.dataTransfer.effectAllowed = 'move';
+              }}
+              onDragOver={(e) => {
+                if (!dragging || dragging === w.id) return;
+                e.preventDefault();
+                reorder(dragging, w.id);
+                useQuest.getState().mark('reorderTaskbar');
+              }}
+              onDragEnd={() => setDragging(null)}
             >
               <img src={w.icon} alt="" />
               <span>{w.title}</span>

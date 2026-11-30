@@ -1,0 +1,128 @@
+import { useEffect, useRef, useState } from 'react';
+import { useDocTabs, type DocTab } from '../store/tabs';
+import { useQuest } from '../store/quest';
+import { IMAGE_EXTS } from '../lib/fileSystem';
+import { playSound, stopSound } from '../lib/sound';
+import { profile } from '../content/profile';
+import { useWindows } from '../store/windows';
+import type { AppProps } from './types';
+
+const isBonzi = (t?: DocTab | null) => !!t && t.name.toLowerCase().includes('bonzi');
+
+function PdfPages({ url, zoom }: { url: string; zoom: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    const container = ref.current;
+    if (!container) return;
+    setError(null);
+    (async () => {
+      // pdf.js is ~1MB, so load it only when a PDF is actually opened.
+      const pdfjs = await import('pdfjs-dist');
+      const worker = await import('pdfjs-dist/build/pdf.worker.min.mjs?url');
+      pdfjs.GlobalWorkerOptions.workerSrc = worker.default;
+      const pdf = await pdfjs.getDocument({ url }).promise;
+      const ratio = window.devicePixelRatio || 1;
+      const canvases: HTMLCanvasElement[] = [];
+      for (let n = 1; n <= pdf.numPages && !cancelled; n++) {
+        const page = await pdf.getPage(n);
+        const viewport = page.getViewport({ scale: zoom * 1.25 });
+        const canvas = document.createElement('canvas');
+        canvas.width = viewport.width * ratio;
+        canvas.height = viewport.height * ratio;
+        canvas.style.width = `${viewport.width}px`;
+        await page.render({ canvas, viewport, transform: ratio === 1 ? undefined : [ratio, 0, 0, ratio, 0, 0] })
+          .promise;
+        canvases.push(canvas);
+      }
+      if (!cancelled) container.replaceChildren(...canvases);
+    })().catch((e: Error) => !cancelled && setError(e.message));
+    return () => {
+      cancelled = true;
+    };
+  }, [url, zoom]);
+
+  return (
+    <>
+      {error && <p className="docviewer-error">Couldn't open this PDF: {error}</p>}
+      <div className="docviewer-pages" ref={ref} />
+    </>
+  );
+}
+
+export function DocViewer({ windowId }: AppProps) {
+  const { tabs, active, activate, close } = useDocTabs();
+  const markQuest = useQuest((s) => s.mark);
+  const [zoom, setZoom] = useState(1);
+  const tab = tabs.find((t) => t.url === active) ?? null;
+
+  const setTitle = useWindows((s) => s.setTitle);
+  useEffect(() => setTitle(windowId, tab ? `${tab.name} - DocViewer` : 'DocViewer'), [windowId, tab?.name, setTitle]);
+  useEffect(() => setZoom(1), [active]);
+
+  // BonziBuddy greets you while his tab is showing, and protests when you leave.
+  useEffect(() => {
+    if (!isBonzi(tab)) return;
+    playSound('bonziHello');
+    markQuest('buddy');
+    return () => {
+      stopSound('bonziHello');
+      playSound('bonziNo');
+    };
+  }, [tab?.url, markQuest]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const download = () => {
+    if (!tab) return;
+    const a = document.createElement('a');
+    a.href = tab.url;
+    a.download = tab.name;
+    a.click();
+    if (tab.url === profile.resume) markQuest('downloadResume');
+  };
+
+  return (
+    <div className="docviewer">
+      <div className="docviewer-toolbar">
+        <button onClick={() => setZoom((z) => Math.min(4, z * 1.2))} disabled={!tab}>
+          Zoom In
+        </button>
+        <button onClick={() => setZoom((z) => Math.max(0.3, z / 1.2))} disabled={!tab}>
+          Zoom Out
+        </button>
+        <button onClick={download} disabled={!tab}>
+          Download
+        </button>
+      </div>
+      {tabs.length > 0 && (
+        <div className="doc-tabs" role="tablist">
+          {tabs.map((t) => (
+            <div key={t.url} role="tab" aria-selected={t.url === active} className="doc-tab" onClick={() => activate(t.url)}>
+              <span>{t.name}</span>
+              <button
+                aria-label={`Close ${t.name}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  close(t.url);
+                }}
+              >
+                ×
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
+      <div className="docviewer-content">
+        {!tab && <p className="docviewer-empty">Open a document from My Documents to view it here.</p>}
+        {tab?.ext === 'pdf' && <PdfPages url={tab.url} zoom={zoom} />}
+        {tab && IMAGE_EXTS.includes(tab.ext) && (
+          <img className="docviewer-image" src={tab.url} alt={tab.name} style={{ transform: `scale(${zoom})` }} />
+        )}
+        {tab && tab.ext !== 'pdf' && !IMAGE_EXTS.includes(tab.ext) && (
+          <button onClick={download}>Download {tab.name}</button>
+        )}
+      </div>
+    </div>
+  );
+}

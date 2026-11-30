@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { projects } from '../content/projects';
 import type { AppProps } from './types';
+import { openFile } from '../lib/launch';
 
 export function ProjectViewer({ args }: AppProps) {
   const project = projects.find((p) => p.id === args?.project);
@@ -15,17 +16,20 @@ export function ProjectViewer({ args }: AppProps) {
       {project.screenshots.length > 0 && (
         <figure className="doc-gallery">
           <img src={project.screenshots[shot]} alt={`${project.name} screenshot ${shot + 1}`} />
-          {project.screenshots.length > 1 && (
-            <figcaption>
-              <button onClick={() => setShot((shot - 1 + project.screenshots.length) % project.screenshots.length)}>
-                &lt; Back
-              </button>
-              <span>
-                {shot + 1} of {project.screenshots.length}
-              </span>
-              <button onClick={() => setShot((shot + 1) % project.screenshots.length)}>Next &gt;</button>
+          <figcaption>
+            {project.screenshots.length > 1 && (
+              <>
+                <button onClick={() => setShot((shot - 1 + project.screenshots.length) % project.screenshots.length)}>
+                  &lt; Back
+                </button>
+                <span>
+                  {shot + 1} of {project.screenshots.length}
+                </span>
+                <button onClick={() => setShot((shot + 1) % project.screenshots.length)}>Next &gt;</button>
+              </>
+            )}
+              <button onClick={() => openFile(project.screenshots[shot])}>Open in DocViewer</button>
             </figcaption>
-          )}
         </figure>
       )}
 
@@ -33,7 +37,13 @@ export function ProjectViewer({ args }: AppProps) {
         <p>
           {project.story.text}{' '}
           {project.story.link && (
-            <a href={project.story.link.href} target="_blank" rel="noreferrer">
+            <a
+              href={project.story.link.href}
+              onClick={(e) => {
+                e.preventDefault();
+                openFile(project.story!.link!.href);
+              }}
+            >
               {project.story.link.label}
             </a>
           )}
