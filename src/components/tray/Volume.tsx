@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { useSettings } from '../../store/settings';
 import { useQuest } from '../../store/quest';
 import { useSystem } from '../../store/system';
 import { launch } from '../../lib/launch';
 import { playChime } from '../../lib/sound';
 import { InfoIcon, VolumeIcon } from '../eggs/icons';
+import { eggOn, settings } from '../../content/settings';
 import '../../styles/eggs.css';
 
 const BALLOON_KEY = 'xp-portfolio:balloon-shown';
@@ -26,7 +27,7 @@ export default function TrayIcons() {
         <VolumeIcon muted={muted} />
       </button>
       {volumeOpen && <VolumePopup onClose={() => setVolumeOpen(false)} />}
-      <QuestBalloon />
+      {settings.balloon && eggOn('trayBalloon') && <QuestBalloon {...settings.balloon} />}
     </div>
   );
 }
@@ -74,7 +75,8 @@ function VolumePopup({ onClose }: { onClose: () => void }) {
   );
 }
 
-function QuestBalloon() {
+/** The once-per-visit balloon from Site Settings; clicking it opens the quest checklist. */
+function QuestBalloon({ title, body }: { title: string; body: string }) {
   const login = useSystem((s) => s.screen !== 'desktop');
   const [show, setShow] = useState(false);
 
@@ -119,12 +121,15 @@ function QuestBalloon() {
       />
       <div className="balloon-title">
         <InfoIcon />
-        New quest items available
+        {title}
       </div>
       <p>
-        There's more to find on Owen's PC.
-        <br />
-        Click here to open the checklist.
+        {body.split('\n').map((line, i) => (
+          <Fragment key={i}>
+            {i > 0 && <br />}
+            {line}
+          </Fragment>
+        ))}
       </p>
     </div>
   );

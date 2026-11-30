@@ -6,6 +6,7 @@
   "scripts": {
     "fs": "node scripts/generate-file-system.mjs",
     "photos": "node scripts/optimize-photos.mjs",
+    "cms": "node scripts/fetch-sanity.mjs",
     "spotify": "node scripts/fetch-spotify.mjs",
     "dev": "npm run fs && vite",
     "build": "npm run fs && tsc -b && vite build",

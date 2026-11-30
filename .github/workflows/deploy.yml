@@ -28,6 +28,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Snapshot the Sanity content into src/content/cms.json. Keeps the committed copy on failure.
+      - run: npm run cms
       # Snapshot owen's public Spotify playlists. Skips quietly when the secrets aren't set.
       - run: npm run spotify
         env:

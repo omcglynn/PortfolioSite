@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 
 const USER = 'owenemcg';
 const OUT = fileURLToPath(new URL('../src/content/spotify.json', import.meta.url));
-const EXTRA = fileURLToPath(new URL('../src/content/spotify-playlists.json', import.meta.url));
+const CMS = fileURLToPath(new URL('../src/content/cms.json', import.meta.url));
 const MAX_PLAYLISTS = 30;
 const MAX_TRACKS = 100;
 
@@ -88,8 +88,8 @@ async function main() {
       console.warn(`[spotify] playlist listing failed: ${e.message}`);
       return [];
     });
-  // Playlists named by hand in src/content/spotify-playlists.json are always included.
-  const extra = JSON.parse(await readFile(EXTRA, 'utf8').catch(() => '[]'));
+  // Playlists added in Sanity (snapshotted into cms.json by `npm run cms`) are always included.
+  const extra = JSON.parse(await readFile(CMS, 'utf8').catch(() => '{}')).playlists ?? [];
   for (const ref of extra) {
     const id = String(ref).split('/playlist/').pop().split('?')[0];
     if (listed.some((p) => p.id === id)) continue;

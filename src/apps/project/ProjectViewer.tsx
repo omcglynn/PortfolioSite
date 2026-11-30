@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { projects, type Project } from '../../content/projects';
+import { projects, type Project, type Screenshot } from '../../content/projects';
 import { launch, openFile } from '../../lib/launch';
 import { useIsMobile } from '../../lib/useIsMobile';
 import { StatusBar } from '../../components/ui/StatusBar';
@@ -7,10 +7,17 @@ import type { AppProps } from '../types';
 import './project.css';
 
 const PROJECTS_PATH = 'C:\\Documents and Settings\\Owen\\My Projects';
-const fileName = (url: string) => decodeURIComponent(url.split('/').pop() ?? url);
+const srcOf = (s: Screenshot) => (typeof s === 'string' ? s : s.src);
+const fileName = (s: Screenshot) => decodeURIComponent(srcOf(s).split(/[?#]/)[0].split('/').pop() ?? srcOf(s));
+
+/** A screenshot, or a demo clip playing muted and looping in its place. */
+function Shot({ shot, alt, thumb }: { shot: Screenshot; alt: string; thumb?: boolean }) {
+  if (typeof shot === 'string') return <img src={shot} alt={alt} loading={thumb ? 'lazy' : undefined} draggable={thumb ? false : undefined} />;
+  return <video src={shot.src} poster={shot.poster} aria-label={alt} muted loop playsInline autoPlay={!thumb} preload="metadata" />;
+}
 const openUrl = (url: string) => window.open(url, '_blank', 'noopener');
 
-function TaskPane({ project, shot }: { project: Project; shot?: string }) {
+function TaskPane({ project, shot }: { project: Project; shot?: Screenshot }) {
   const paper = project.story?.link?.href;
   return (
     <aside className="explorer-tasks project-tasks">
@@ -40,7 +47,7 @@ function TaskPane({ project, shot }: { project: Project; shot?: string }) {
           )}
           {shot && (
             <li>
-              <button onClick={() => openFile(shot)}>
+              <button onClick={() => openFile(srcOf(shot), fileName(shot))}>
                 <img src="/assets/images/icons/myPics.png" alt="" /> Open this picture
               </button>
             </li>
@@ -114,8 +121,8 @@ function Filmstrip({ project, index, setIndex }: { project: Project; index: numb
   const step = (d: number) => setIndex((index + d + shots.length) % shots.length);
   return (
     <>
-      <div className="filmstrip-preview" onDoubleClick={() => openFile(shots[index])}>
-        <img src={shots[index]} alt={`${project.name} screenshot ${index + 1}`} />
+      <div className="filmstrip-preview" onDoubleClick={() => openFile(srcOf(shots[index]), fileName(shots[index]))}>
+        <Shot shot={shots[index]} alt={`${project.name} screenshot ${index + 1}`} />
       </div>
       {shots.length > 1 && (
         <>
@@ -129,14 +136,14 @@ function Filmstrip({ project, index, setIndex }: { project: Project; index: numb
           </div>
           <ul className="filmstrip-strip">
             {shots.map((s, i) => (
-              <li key={s}>
+              <li key={srcOf(s)}>
                 <button
                   className={i === index ? 'is-selected' : undefined}
                   title={fileName(s)}
                   onClick={() => setIndex(i)}
-                  onDoubleClick={() => openFile(s)}
+                  onDoubleClick={() => openFile(srcOf(s), fileName(s))}
                 >
-                  <img src={s} alt="" loading="lazy" draggable={false} />
+                  <Shot shot={s} alt="" thumb />
                 </button>
               </li>
             ))}

@@ -31,7 +31,7 @@ export function launch(appId: string, args?: Record<string, string>, position?: 
 
 /** Open a file from /assets in the program XP would use for it. */
 export function openFile(url: string, name?: string) {
-  const ext = (url.split('.').pop() ?? '').toLowerCase();
+  const ext = ((name ?? url.split(/[?#]/)[0]).split('.').pop() ?? '').toLowerCase();
   if (TEXT_EXTS.includes(ext)) {
     useNotepadTabs.getState().open(url, name);
     launch('notepad');

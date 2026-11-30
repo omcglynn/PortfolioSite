@@ -59,7 +59,8 @@
   justify-content: center;
 }
 
-.filmstrip-preview img {
+.filmstrip-preview img,
+.filmstrip-preview video {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
@@ -132,7 +133,8 @@
   padding: 1px;
 }
 
-.filmstrip-strip img {
+.filmstrip-strip img,
+.filmstrip-strip video {
   display: block;
   width: 72px;
   height: 50px;

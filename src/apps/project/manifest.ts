@@ -12,7 +12,9 @@ export default defineApp({
   height: 560,
   instanceKey: 'project',
   shortcuts: projects.flatMap((p, i): AppShortcut[] => [
-    { place: 'desktop', order: 90 + i, label: p.name, icon: p.icon, args: { project: p.id } },
+    ...(p.showOnDesktop !== false
+      ? [{ place: 'desktop', order: 90 + i, label: p.name, icon: p.icon, args: { project: p.id } } as const]
+      : []),
     { place: 'start-programs', order: 10 + i, label: p.name, icon: p.icon, args: { project: p.id } },
   ]),
 });
