@@ -101,6 +101,26 @@ button {
   align-content: start;
 }
 
+/* Desktop: icons sit on absolute grid cells so they can be dragged around. */
+.desktop-icons.is-positioned {
+  display: block;
+  position: relative;
+  padding: 0;
+}
+
+.desktop-icons.is-positioned > li {
+  position: absolute;
+  width: 76px;
+}
+
+.desktop-icons.is-positioned .desktop-icon {
+  touch-action: none;
+}
+
+.desktop-icon.is-dragging {
+  opacity: 0.6;
+}
+
 .desktop-icon {
   all: unset;
   box-sizing: border-box;
