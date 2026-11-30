@@ -15,7 +15,19 @@ export const QUEST_WINDOWS = [
 ];
 const PROJECT_WINDOWS = projects.map((p) => `project:${p.id}`);
 
-export type QuestFlag = 'docviewerFile' | 'downloadResume' | 'reorderTaskbar' | 'bsod' | 'buddy';
+// Append-only: new flags go at the end.
+export type QuestFlag =
+  | 'docviewerFile'
+  | 'downloadResume'
+  | 'reorderTaskbar'
+  | 'bsod'
+  | 'buddy'
+  | 'wallpaper'
+  | 'mute'
+  | 'cmd'
+  | 'clause'
+  | 'minesweeper'
+  | 'bonziWalk';
 
 interface QuestStore {
   opened: string[];
@@ -46,23 +58,36 @@ export const useQuest = create<QuestStore>()(
   ),
 );
 
+export type QuestGroup = 'Explore' | 'Apps' | 'Secrets';
+export const QUEST_GROUPS: QuestGroup[] = ['Explore', 'Apps', 'Secrets'];
+
 export interface QuestItem {
   label: string;
+  group: QuestGroup;
   done: boolean;
   progress?: [number, number];
+  /** Secrets show this instead of the label until they're found. */
+  hint?: string;
 }
 
 export function questItems(s: Pick<QuestStore, 'opened' | 'flags'>): QuestItem[] {
   const count = (ids: string[]) => ids.filter((id) => s.opened.includes(id)).length;
   const projectsSeen = count(PROJECT_WINDOWS);
   const windowsSeen = count(QUEST_WINDOWS);
+  const f = s.flags;
   return [
-    { label: 'View all projects', done: projectsSeen === PROJECT_WINDOWS.length, progress: [projectsSeen, PROJECT_WINDOWS.length] },
-    { label: 'Open all windows at least once', done: windowsSeen === QUEST_WINDOWS.length, progress: [windowsSeen, QUEST_WINDOWS.length] },
-    { label: 'Open a file in DocViewer', done: !!s.flags.docviewerFile },
-    { label: 'Download my resume', done: !!s.flags.downloadResume },
-    { label: 'Reorder the taskbar', done: !!s.flags.reorderTaskbar },
-    { label: 'Trigger the BSOD', done: !!s.flags.bsod },
-    { label: 'Find a Buddy', done: !!s.flags.buddy },
+    { group: 'Explore', label: 'View all projects', done: projectsSeen === PROJECT_WINDOWS.length, progress: [projectsSeen, PROJECT_WINDOWS.length] },
+    { group: 'Explore', label: 'Open all windows at least once', done: windowsSeen === QUEST_WINDOWS.length, progress: [windowsSeen, QUEST_WINDOWS.length] },
+    { group: 'Explore', label: 'Open a file in DocViewer', done: !!f.docviewerFile },
+    { group: 'Explore', label: 'Download my resume', done: !!f.downloadResume },
+    { group: 'Explore', label: 'Reorder the taskbar', done: !!f.reorderTaskbar },
+    { group: 'Explore', label: 'Change the wallpaper', done: !!f.wallpaper },
+    { group: 'Explore', label: 'Mute the PC', done: !!f.mute },
+    { group: 'Apps', label: 'Open Command Prompt', done: !!f.cmd },
+    { group: 'Apps', label: 'Talk to Clause in CMD', done: !!f.clause },
+    { group: 'Apps', label: 'Win a game of Minesweeper', done: !!f.minesweeper },
+    { group: 'Secrets', label: 'Trigger the BSOD', done: !!f.bsod, hint: 'My Network Places is not as stable as it looks.' },
+    { group: 'Secrets', label: 'Find a Buddy', done: !!f.buddy, hint: 'Someone got thrown in the Recycle Bin.' },
+    { group: 'Secrets', label: "Take BonziBuddy for a walk", done: !!f.bonziWalk, hint: 'Up, up, down, down... a classic cheat code wakes him.' },
   ];
 }
