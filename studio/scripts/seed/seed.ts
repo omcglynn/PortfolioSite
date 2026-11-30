@@ -26,7 +26,6 @@ const REPO = path.resolve(STUDIO, '..')
 const PUBLIC = path.join(REPO, 'public')
 const PICTURES = path.join(PUBLIC, 'assets/My Pictures')
 const DOCUMENTS = path.join(PUBLIC, 'assets/documents')
-const SITE = 'https://owenmc.me'
 
 const client = DRY_RUN ? null : getCliClient({apiVersion: '2025-02-19'})
 
@@ -144,6 +143,11 @@ async function albums(dir = PICTURES, parent?: string, out: Doc[] = []): Promise
       title,
       ...(parent && {parent: ref(parent)}),
       photos: await Promise.all(files.map((f, i) => imageItem(path.join(abs, f), altFor(path.join(abs, f), title, i)))),
+      notes: readdirSync(abs)
+        .filter((n) => /\.(md|txt)$/i.test(n))
+        .sort(byName)
+        .map((fileName) => ({_type: 'albumNote', _key: slugify(fileName), fileName, body: readFileSync(path.join(abs, fileName), 'utf8')})),
+      inProgress: existsSync(path.join(abs, '.inProgress.png')),
       hidden: false,
       orderRank: rank(out.length),
     })
@@ -206,8 +210,6 @@ const linkDocs = (): Doc[] =>
 
 // --- projects and jobs ---
 
-/** Story links point at PDFs in public/; make them absolute so they pass url validation. */
-const absolute = (href: string) => (href.startsWith('/') ? SITE + href : href)
 
 const projectDocs = () =>
   Promise.all(
@@ -231,7 +233,7 @@ const projectDocs = () =>
         ...(p.story && {
           story: {
             text: p.story.text,
-            ...(p.story.link && {link: {label: p.story.link.label, href: absolute(p.story.link.href)}}),
+            ...(p.story.link && {link: {label: p.story.link.label, href: p.story.link.href}}),
           },
         }),
         icon: await image(fromPublic(p.icon)),
@@ -324,7 +326,7 @@ async function singletons(): Promise<Doc[]> {
       tagline: profile.tagline,
       intro: profile.intro,
       stats: keyed(
-        profile.stats.map((s) => ({_type: 'object', ...s})),
+        profile.stats.map((s) => ({_type: 'stat', ...s})),
         (s) => slugify(s.value),
       ),
       hobbies: profile.hobbies,
@@ -366,7 +368,7 @@ async function singletons(): Promise<Doc[]> {
         {label: 'GitHub', href: profile.links.github},
         {label: 'LinkedIn', href: profile.links.linkedin},
         {label: 'Spotify', href: profile.links.spotify},
-      ].map((l) => ({_type: 'link', _key: slugify(l.label), ...l})),
+      ].map((l) => ({_type: 'contactLink', _key: slugify(l.label), ...l})),
     },
     {
       _id: 'resume',

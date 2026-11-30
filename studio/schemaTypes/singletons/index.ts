@@ -64,6 +64,7 @@ export const profile = defineType({
       of: [
         defineArrayMember({
           type: 'object',
+          name: 'stat',
           fields: [defineField({name: 'value', type: 'string'}), defineField({name: 'label', type: 'string'})],
           preview: {select: {title: 'value', subtitle: 'label'}},
         }),
@@ -136,7 +137,7 @@ export const contact = defineType({
       name: 'links',
       type: 'array',
       description: 'GitHub, LinkedIn, Spotify and so on.',
-      of: [defineArrayMember({...linkObject, type: 'object'})],
+      of: [defineArrayMember({...linkObject, name: 'contactLink', type: 'object'})],
     }),
   ],
   preview: {prepare: () => ({title: 'Contact'})},

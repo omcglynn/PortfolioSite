@@ -22,7 +22,13 @@ export const linkObject = defineField({
   type: 'object',
   fields: [
     defineField({name: 'label', type: 'string', validation: (r) => r.required()}),
-    defineField({name: 'href', title: 'URL', type: 'url', validation: (r) => r.required()}),
+    defineField({
+      name: 'href',
+      title: 'URL',
+      type: 'url',
+      description: 'Full URL, or a site path like /assets/documents/paper.pdf.',
+      validation: (r) => r.required().uri({allowRelative: true, scheme: ['http', 'https', 'mailto']}),
+    }),
   ],
 })
 
