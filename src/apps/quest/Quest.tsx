@@ -1,4 +1,4 @@
-import { useQuest, questItems } from '../store/quest';
+import { useQuest, questItems } from '../../store/quest';
 
 /** "My Computer" opens a checklist of things to find on the site. */
 export function Quest() {

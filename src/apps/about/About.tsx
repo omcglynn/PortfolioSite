@@ -1,5 +1,5 @@
-import { profile } from '../content/profile';
-import { openFile } from '../lib/launch';
+import { profile } from '../../content/profile';
+import { openFile } from '../../lib/launch';
 
 /** Local files open in the site's own viewers instead of a new browser tab. */
 const viewIn = (url: string) => (e: React.MouseEvent) => {

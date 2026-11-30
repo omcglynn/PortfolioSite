@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import { useNotepadTabs } from '../store/tabs';
-import { renderMarkdown } from '../lib/markdown';
-import { openFile } from '../lib/launch';
-import { useWindows } from '../store/windows';
-import type { AppProps } from './types';
+import { useNotepadTabs } from '../../store/tabs';
+import { renderMarkdown } from '../../lib/markdown';
+import { openFile } from '../../lib/launch';
+import { useWindows } from '../../store/windows';
+import type { AppProps } from '../types';
 
 const DEFAULT_FILE = '/assets/contactinfo.md';
 

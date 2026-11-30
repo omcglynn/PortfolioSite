@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { useDocTabs, type DocTab } from '../store/tabs';
-import { useQuest } from '../store/quest';
-import { IMAGE_EXTS } from '../lib/fileSystem';
-import { playSound, stopSound } from '../lib/sound';
-import { profile } from '../content/profile';
-import { useWindows } from '../store/windows';
-import type { AppProps } from './types';
+import { useDocTabs, type DocTab } from '../../store/tabs';
+import { useQuest } from '../../store/quest';
+import { IMAGE_EXTS } from '../../lib/fileSystem';
+import { playSound, stopSound } from '../../lib/sound';
+import { profile } from '../../content/profile';
+import { useWindows } from '../../store/windows';
+import type { AppProps } from '../types';
 
 const isBonzi = (t?: DocTab | null) => !!t && t.name.toLowerCase().includes('bonzi');
 
