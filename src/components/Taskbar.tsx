@@ -3,11 +3,13 @@ import { useQuest } from '../store/quest';
 import { activeWindowId, useWindows } from '../store/windows';
 import { Clock } from './Clock';
 import { StartMenu } from './StartMenu';
+import { TraySlot } from './Slots';
 
 export function Taskbar() {
   const windows = useWindows((s) => s.windows);
   const toggleFromTaskbar = useWindows((s) => s.toggleFromTaskbar);
-  const active = activeWindowId(windows);
+  const desktopFocused = useWindows((s) => s.desktopFocused);
+  const active = activeWindowId(windows, desktopFocused);
   const reorder = useWindows((s) => s.reorder);
   const [startOpen, setStartOpen] = useState(false);
   const [dragging, setDragging] = useState<string | null>(null);
@@ -54,6 +56,7 @@ export function Taskbar() {
           ))}
         </nav>
         <div className="taskbar-tray">
+          <TraySlot />
           <Clock />
         </div>
       </footer>

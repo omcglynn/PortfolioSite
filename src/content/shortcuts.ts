@@ -1,46 +1,45 @@
 import type { Shortcut } from '../lib/launch';
-import { projects } from './projects';
+import type { AppShortcut } from '../apps/types';
+import { apps } from '../apps/registry';
 import { profile } from './profile';
+
+/*
+ * Desktop icons and Start menu entries. App shortcuts come from each app's
+ * manifest (src/apps/<id>/manifest.ts); the ones below aren't apps.
+ */
 
 const icon = (name: string) => `/assets/images/icons/${name}.png`;
 
-const projectShortcuts: Shortcut[] = projects.map((p) => ({
-  label: p.name,
-  icon: p.icon,
-  app: 'project',
-  args: { project: p.id },
-}));
+type Placed = Shortcut & { place: AppShortcut['place']; order: number };
 
-const myComputer: Shortcut = { label: 'My Computer', icon: icon('my-computer'), app: 'quest' };
-const myDocuments: Shortcut = { label: 'My Documents', icon: icon('my-documents'), app: 'explorer', args: { path: '' } };
-const networkPlaces: Shortcut = { label: 'My Network Places', icon: icon('network-places'), action: 'bsod' };
-const about: Shortcut = { label: 'About Owen', icon: icon('about-me'), app: 'about' };
-const contact: Shortcut = { label: 'Contact Me', icon: icon('contact'), app: 'contact' };
+const extras: Placed[] = [
+  { place: 'desktop', order: 30, label: 'My Network Places', icon: icon('network-places'), action: 'bsod' },
+  { place: 'start-places', order: 50, label: 'My Network Places', icon: icon('network-places'), action: 'bsod' },
+  { place: 'start-places', order: 60, label: 'My Resume', icon: icon('docViewer'), file: profile.resume },
+  { place: 'start-places', order: 70, label: 'GitHub', icon: icon('network-places'), href: profile.links.github },
+  { place: 'start-places', order: 80, label: 'LinkedIn', icon: icon('network-places'), href: profile.links.linkedin },
+];
+
+const fromApps: Placed[] = Object.values(apps).flatMap((app) =>
+  (app.shortcuts ?? []).map((s) => ({
+    place: s.place,
+    order: s.order,
+    label: s.label,
+    subtitle: s.subtitle,
+    icon: s.icon ?? (typeof app.icon === 'function' ? app.icon(s.args) : app.icon),
+    app: app.id,
+    args: s.args,
+  })),
+);
+
+const all = [...fromApps, ...extras].sort((a, b) => a.order - b.order || a.label.localeCompare(b.label));
+const at = (place: AppShortcut['place']): Shortcut[] => all.filter((s) => s.place === place);
 
 /** Icons on the desktop, top to bottom then left to right. */
-export const desktopShortcuts: Shortcut[] = [
-  myComputer,
-  myDocuments,
-  networkPlaces,
-  { label: 'Recycle Bin', icon: icon('recycle-bin'), app: 'recyclebin' },
-  { label: 'DocViewer', icon: icon('docViewer'), app: 'docviewer' },
-  contact,
-  { label: 'Notepad', icon: icon('txt'), app: 'notepad' },
-  about,
-  ...projectShortcuts,
-];
-
-/** Left (white) column of the Start menu. */
-export const startMenuPinned: Shortcut[] = [about, ...projectShortcuts, contact];
-
+export const desktopShortcuts = at('desktop');
+/** Bold items at the top of the Start menu's white column. */
+export const startMenuPinned = at('start-pinned');
+/** Programs listed in the Start menu's white column and under All Programs. */
+export const startMenuPrograms = at('start-programs');
 /** Right (blue) column of the Start menu. */
-export const startMenuPlaces: Shortcut[] = [
-  myDocuments,
-  { label: 'My Pictures', icon: icon('myPics'), app: 'explorer', args: { path: 'My Pictures' } },
-  { label: 'My Music', icon: icon('myMusic'), app: 'explorer', args: { path: 'My Music' } },
-  myComputer,
-  networkPlaces,
-  { label: 'My Resume', icon: icon('docViewer'), file: profile.resume },
-  { label: 'GitHub', icon: icon('network-places'), href: profile.links.github },
-  { label: 'LinkedIn', icon: icon('network-places'), href: profile.links.linkedin },
-];
+export const startMenuPlaces = at('start-places');

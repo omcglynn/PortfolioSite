@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { projects } from '../content/projects';
-import type { AppProps } from './types';
-import { openFile } from '../lib/launch';
+import { projects } from '../../content/projects';
+import type { AppProps } from '../types';
+import { openFile } from '../../lib/launch';
 
 export function ProjectViewer({ args }: AppProps) {
   const project = projects.find((p) => p.id === args?.project);

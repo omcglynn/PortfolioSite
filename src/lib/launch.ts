@@ -41,7 +41,7 @@ export function openFile(url: string, name?: string) {
 }
 
 /** Desktop shortcuts and Start menu entries launch an app, open a file or URL, or run a system action. */
-export type Shortcut = { label: string; icon: string } & (
+export type Shortcut = { label: string; icon: string; subtitle?: string } & (
   | { app: string; args?: Record<string, string> }
   | { href: string }
   | { file: string }
