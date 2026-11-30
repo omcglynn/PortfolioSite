@@ -4,7 +4,8 @@ import { MenuBar, type Menu } from '../shared/MenuBar';
 import { useWindows } from '../../store/windows';
 import { useSettings } from '../../store/settings';
 import { showDialog } from '../../store/dialog';
-import { embedUrl, fmtLength, library, spotifyUrl, totalLength, type Playlist, type Track } from './library';
+import { fmtLength, library, spotifyUrl, totalLength, type Playlist, type Track } from './library';
+import { useSpotifyPlayer } from './spotifyPlayer';
 import './wmplayer.css';
 
 type Tab = 'playing' | 'library' | 'guide';
@@ -16,30 +17,12 @@ const TABS: { id: Tab; label: string }[] = [
 const ICON = '/assets/images/icons/media-player.png';
 const MUSIC_ICON = '/assets/images/icons/myMusic.png';
 
-/** What's loaded in the player: a single song, or a whole playlist. */
-type Media = { kind: 'track'; track: Track; playlist: Playlist } | { kind: 'playlist'; playlist: Playlist };
-
-function SpotifyEmbed({ media, compact }: { media: Media; compact?: boolean }) {
-  const muted = useSettings((s) => s.muted);
-  if (muted)
-    return (
-      <div className={`wmp-embed-muted${compact ? ' is-compact' : ''}`}>
-        Sound is muted. Click the volume icon in the notification area to turn it back on.
-      </div>
-    );
-  const id = media.kind === 'track' ? media.track.id : media.playlist.id;
-  return (
-    <iframe
-      key={`${media.kind}:${id}`}
-      className="wmp-embed"
-      title={media.kind === 'track' ? media.track.name : media.playlist.name}
-      src={embedUrl(media.kind, id)}
-      height={compact ? 80 : 352}
-      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-      loading="lazy"
-    />
-  );
+interface Queue {
+  playlist: Playlist;
+  index: number;
 }
+
+const fmtTime = (s: number) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 function Cover({ src, size }: { src: string | null; size: number }) {
   return src ? (
@@ -51,23 +34,41 @@ function Cover({ src, size }: { src: string | null; size: number }) {
   );
 }
 
+/** WMP-style round transport button with a drawn glyph (no icon fonts). */
+function Transport({ glyph, label, onClick, disabled, big }: { glyph: string; label: string; onClick: () => void; disabled?: boolean; big?: boolean }) {
+  return (
+    <button className={`wmp-btn${big ? ' is-big' : ''}`} aria-label={label} title={label} onClick={onClick} disabled={disabled}>
+      <span className={`wmp-glyph is-${glyph}`} />
+    </button>
+  );
+}
+
 /**
  * Windows Media Player 10, with owen's Spotify playlists as the library.
- * Playlists and songs come from a build-time snapshot (scripts/fetch-spotify.mjs);
- * playback goes through Spotify's embed player, which needs no keys in the browser.
+ * Everything visible is WMP; sound comes from a hidden Spotify embed driven
+ * through Spotify's iFrame API (see spotifyPlayer.ts).
  */
 export default function MediaPlayer({ windowId }: AppProps) {
   const { playlists, user } = library;
   const [tab, setTab] = useState<Tab>(playlists.length ? 'library' : 'guide');
   const [selectedList, setSelectedList] = useState<Playlist | null>(playlists[0] ?? null);
-  const [selectedTrack, setSelectedTrack] = useState<string | null>(null);
-  const [media, setMedia] = useState<Media | null>(null);
+  const [selectedRow, setSelectedRow] = useState<number | null>(null);
+  const [queue, setQueue] = useState<Queue | null>(null);
+  const muted = useSettings((s) => s.muted);
+  const setMuted = useSettings((s) => s.setMuted);
 
-  const playTrack = (track: Track, playlist: Playlist) => setMedia({ kind: 'track', track, playlist });
-  const playList = (playlist: Playlist) => {
-    setMedia({ kind: 'playlist', playlist });
-    setTab('playing');
+  const current: Track | null = queue ? queue.playlist.tracks[queue.index] ?? null : null;
+  const playAt = (playlist: Playlist, index: number) => {
+    const track = playlist.tracks[index];
+    if (!track) return;
+    if (muted) setMuted(false);
+    setQueue({ playlist, index });
+    player.play(`spotify:track:${track.id}`);
   };
+  const step = (delta: number) => queue && playAt(queue.playlist, (queue.index + delta + queue.playlist.tracks.length) % queue.playlist.tracks.length);
+  const player = useSpotifyPlayer(() => step(1));
+  const { playback } = player;
+  const isPlaying = playback.state === 'playing' || playback.state === 'loading';
 
   const menus: Menu[] = [
     {
@@ -86,12 +87,13 @@ export default function MediaPlayer({ windowId }: AppProps) {
     {
       label: 'Play',
       items: [
-        {
-          label: 'Play Playlist',
-          disabled: !selectedList,
-          onSelect: () => selectedList && playList(selectedList),
-        },
-        { label: 'Stop', keys: 'Ctrl+S', disabled: !media, onSelect: () => setMedia(null) },
+        { label: isPlaying ? 'Pause' : 'Play', keys: 'Ctrl+P', disabled: !queue && !selectedList, onSelect: () => (queue ? player.toggle() : selectedList && playAt(selectedList, 0)) },
+        { label: 'Stop', keys: 'Ctrl+S', disabled: !queue, onSelect: player.stop },
+        'separator',
+        { label: 'Previous', keys: 'Ctrl+B', disabled: !queue, onSelect: () => step(-1) },
+        { label: 'Next', keys: 'Ctrl+F', disabled: !queue, onSelect: () => step(1) },
+        'separator',
+        { label: 'Mute', keys: 'F8', checked: muted, onSelect: () => setMuted(!muted) },
       ],
     },
     {
@@ -111,7 +113,7 @@ export default function MediaPlayer({ windowId }: AppProps) {
               title: 'About Windows Media Player',
               kind: 'info',
               message:
-                'Windows Media Player\nVersion 10.00.00.3802\n\nLibrary synced from Spotify. Songs play through Spotify: 30-second previews, or full songs if you are signed in to Spotify in this browser.',
+                'Windows Media Player\nVersion 10.00.00.3802\n\nLibrary synced from Owen\'s Spotify. Songs stream from Spotify: 30-second previews, or whole songs if you are signed in to Spotify in this browser.',
             }),
         },
       ],
@@ -119,19 +121,19 @@ export default function MediaPlayer({ windowId }: AppProps) {
   ];
 
   const list = selectedList;
+  const status =
+    playback.state === 'error'
+      ? 'Spotify could not be reached'
+      : current
+        ? `${playback.state === 'loading' ? 'Connecting' : playback.state === 'paused' ? 'Paused' : playback.state === 'idle' ? 'Stopped' : 'Playing'}: ${current.name} - ${current.artists}`
+        : 'Ready';
 
   return (
     <div className="wmp">
       <MenuBar menus={menus} />
       <div className="wmp-taskbar" role="tablist">
         {TABS.map((t) => (
-          <button
-            key={t.id}
-            role="tab"
-            aria-selected={tab === t.id}
-            className={`wmp-tab${tab === t.id ? ' is-active' : ''}`}
-            onClick={() => setTab(t.id)}
-          >
+          <button key={t.id} role="tab" aria-selected={tab === t.id} className={`wmp-tab${tab === t.id ? ' is-active' : ''}`} onClick={() => setTab(t.id)}>
             {t.label}
           </button>
         ))}
@@ -156,9 +158,9 @@ export default function MediaPlayer({ windowId }: AppProps) {
                   className={`wmp-tree-item${list?.id === p.id ? ' is-selected' : ''}`}
                   onClick={() => {
                     setSelectedList(p);
-                    setSelectedTrack(null);
+                    setSelectedRow(null);
                   }}
-                  onDoubleClick={() => playList(p)}
+                  onDoubleClick={() => playAt(p, 0)}
                 >
                   {p.name}
                 </li>
@@ -173,52 +175,47 @@ export default function MediaPlayer({ windowId }: AppProps) {
                     <div>
                       <h2>{list.name}</h2>
                       {list.description && <p>{list.description}</p>}
-                      {list.total > 0 && (
+                      {list.tracks.length > 0 && (
                         <p className="wmp-dim">
-                          {list.total} songs{list.tracks.length ? `, ${totalLength(list.tracks)}` : ''}
+                          {list.tracks.length} items, {totalLength(list.tracks)}
                         </p>
                       )}
-                      <button onClick={() => playList(list)}>Play</button>{' '}
+                      <button onClick={() => playAt(list, 0)} disabled={!list.tracks.length}>
+                        Play
+                      </button>{' '}
                       <a href={spotifyUrl('playlist', list.id)} target="_blank" rel="noopener">
                         Open in Spotify
                       </a>
                     </div>
                   </div>
-                  {list.tracks.length > 0 ? (
-                    <div className="wmp-table-wrap">
-                      <table className="wmp-table">
-                        <thead>
-                          <tr>
-                            <th>#</th>
-                            <th>Title</th>
-                            <th>Length</th>
-                            <th>Contributing Artist</th>
-                            <th>Album</th>
+                  <div className="wmp-table-wrap">
+                    <table className="wmp-table">
+                      <thead>
+                        <tr>
+                          <th>#</th>
+                          <th>Title</th>
+                          <th>Contributing Artist</th>
+                          <th>Length</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {list.tracks.map((t, i) => (
+                          <tr
+                            key={`${t.id}:${i}`}
+                            className={`${selectedRow === i ? 'is-selected' : ''}${queue?.playlist.id === list.id && queue.index === i ? ' is-playing' : ''}`}
+                            onClick={() => setSelectedRow(i)}
+                            onDoubleClick={() => playAt(list, i)}
+                          >
+                            <td>{i + 1}</td>
+                            <td>{t.name}</td>
+                            <td>{t.artists}</td>
+                            <td>{fmtLength(t.ms)}</td>
                           </tr>
-                        </thead>
-                        <tbody>
-                          {list.tracks.map((t, i) => (
-                            <tr
-                              key={`${t.id}:${i}`}
-                              className={`${selectedTrack === `${t.id}:${i}` ? 'is-selected' : ''}${media?.kind === 'track' && media.track.id === t.id ? ' is-playing' : ''}`}
-                              onClick={() => setSelectedTrack(`${t.id}:${i}`)}
-                              onDoubleClick={() => playTrack(t, list)}
-                            >
-                              <td>{i + 1}</td>
-                              <td>{t.name}</td>
-                              <td>{fmtLength(t.ms)}</td>
-                              <td>{t.artists}</td>
-                              <td>{t.album}</td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  ) : (
-                    <div className="wmp-embed-box">
-                      <SpotifyEmbed media={{ kind: 'playlist', playlist: list }} />
-                    </div>
-                  )}
+                        ))}
+                      </tbody>
+                    </table>
+                    {list.tracks.length === 0 && <p className="wmp-empty">This playlist has no items.</p>}
+                  </div>
                 </>
               ) : (
                 <EmptyLibrary />
@@ -229,23 +226,35 @@ export default function MediaPlayer({ windowId }: AppProps) {
 
         {tab === 'playing' && (
           <div className="wmp-playing">
-            {media ? (
-              <>
-                <div className="wmp-playing-info">
-                  <Cover src={media.kind === 'track' ? media.track.art ?? media.playlist.image : media.playlist.image} size={160} />
-                  <h2>{media.kind === 'track' ? media.track.name : media.playlist.name}</h2>
-                  <p>{media.kind === 'track' ? media.track.artists : media.playlist.total > 0 ? `${media.playlist.total} songs` : 'Playlist'}</p>
-                  {media.kind === 'track' && <p className="wmp-dim">{media.track.album}</p>}
+            <div className="wmp-stage">
+              {current && queue ? (
+                <>
+                  <Cover src={queue.playlist.image} size={180} />
+                  <div className={`wmp-viz${playback.state === 'playing' ? ' is-on' : ''}`} aria-hidden>
+                    {Array.from({ length: 16 }, (_, i) => (
+                      <span key={i} style={{ animationDelay: `${(i * 137) % 900}ms` }} />
+                    ))}
+                  </div>
+                  <h2>{current.name}</h2>
+                  <p>{current.artists}</p>
+                </>
+              ) : (
+                <div className="wmp-idle">
+                  <p>Nothing is playing.</p>
+                  <p>Pick a playlist in the Library and double-click a song.</p>
                 </div>
-                <div className="wmp-playing-embed">
-                  <SpotifyEmbed media={media} />
-                </div>
-              </>
-            ) : (
-              <div className="wmp-idle">
-                <p>Nothing is playing.</p>
-                <p>Pick a playlist in the Library, then double-click a song.</p>
-              </div>
+              )}
+            </div>
+            {queue && (
+              <ol className="wmp-queue">
+                <li className="wmp-queue-head">{queue.playlist.name}</li>
+                {queue.playlist.tracks.map((t, i) => (
+                  <li key={`${t.id}:${i}`} className={i === queue.index ? 'is-current' : ''} onDoubleClick={() => playAt(queue.playlist, i)}>
+                    <span>{t.name}</span>
+                    <span>{fmtLength(t.ms)}</span>
+                  </li>
+                ))}
+              </ol>
             )}
           </div>
         )}
@@ -257,7 +266,8 @@ export default function MediaPlayer({ windowId }: AppProps) {
               <div>
                 <h2>{user.name} on Spotify</h2>
                 <p>
-                  {playlists.length} {playlists.length === 1 ? 'playlist' : 'playlists'}{user.followers ? `, ${user.followers} followers` : ''}.
+                  {playlists.length} {playlists.length === 1 ? 'playlist' : 'playlists'}
+                  {user.followers ? `, ${user.followers} followers` : ''}.
                 </p>
                 <p>
                   <a href={user.url} target="_blank" rel="noopener">
@@ -266,8 +276,9 @@ export default function MediaPlayer({ windowId }: AppProps) {
                 </p>
               </div>
             </div>
-            {playlists.length === 0 && <EmptyLibrary />}
-            {playlists.length > 0 && (
+            {playlists.length === 0 ? (
+              <EmptyLibrary />
+            ) : (
               <ul className="wmp-guide-grid">
                 {playlists.map((p) => (
                   <li key={p.id}>
@@ -289,13 +300,42 @@ export default function MediaPlayer({ windowId }: AppProps) {
         )}
       </div>
 
-      <div className="wmp-controls">
-        {media?.kind === 'track' ? (
-          <SpotifyEmbed media={media} compact />
-        ) : (
-          <span className="wmp-dim">{media ? `Playlist: ${media.playlist.name}` : 'Ready'}</span>
-        )}
+      <div className="wmp-transport">
+        <input
+          className="wmp-seek"
+          type="range"
+          min={0}
+          max={Math.max(1, playback.duration)}
+          step={0.1}
+          value={Math.min(playback.position, playback.duration || 0)}
+          disabled={!queue || !playback.duration}
+          onChange={(e) => player.seek(Number(e.target.value))}
+          aria-label="Seek"
+        />
+        <div className="wmp-transport-row">
+          <span className="wmp-status" title={status}>
+            {status}
+          </span>
+          <div className="wmp-buttons">
+            <Transport
+              glyph={isPlaying ? 'pause' : 'play'}
+              label={isPlaying ? 'Pause' : 'Play'}
+              big
+              disabled={!queue && !selectedList?.tracks.length}
+              onClick={() => (queue ? player.toggle() : selectedList && playAt(selectedList, 0))}
+            />
+            <Transport glyph="stop" label="Stop" onClick={player.stop} disabled={!queue} />
+            <Transport glyph="prev" label="Previous" onClick={() => step(-1)} disabled={!queue} />
+            <Transport glyph="next" label="Next" onClick={() => step(1)} disabled={!queue} />
+            <Transport glyph={muted ? 'muted' : 'sound'} label={muted ? 'Sound' : 'Mute'} onClick={() => setMuted(!muted)} />
+          </div>
+          <span className="wmp-time">
+            {fmtTime(playback.position)} / {fmtTime(playback.duration)}
+          </span>
+        </div>
       </div>
+      {/* Spotify's player lives here, out of sight. */}
+      <div className="wmp-hidden-player" ref={player.hostRef} aria-hidden />
     </div>
   );
 }

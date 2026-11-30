@@ -26,9 +26,6 @@ export interface Library {
 
 export const library = data as Library;
 
-export const embedUrl = (kind: 'track' | 'playlist', id: string) =>
-  `https://open.spotify.com/embed/${kind}/${id}?utm_source=generator&theme=0`;
-
 export const spotifyUrl = (kind: 'track' | 'playlist', id: string) => `https://open.spotify.com/${kind}/${id}`;
 
 export const fmtLength = (ms: number) => {
