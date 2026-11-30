@@ -24,7 +24,7 @@ const list = (type, projection) => `*[_type == "${type}" && hidden != true] | or
 
 const QUERY = `{
   "settings": *[_id == "siteSettings"][0]{title, description, "shareImage": shareImage{${IMG}},
-    "defaultWallpaper": defaultWallpaper->slug.current, balloon, eggs},
+    "defaultWallpaper": coalesce(defaultWallpaper->slug.current, defaultWallpaper._ref), balloon, eggs},
   "profile": *[_id == "profile"][0]{name, shortName, "photo": photo{${IMG}}, headline, tagline, intro,
     stats[]{value, label}, hobbies, leadership},
   "education": *[_id == "education"][0]{school, degree, graduation, gpa, summary, coursework, honors,
@@ -46,9 +46,10 @@ const QUERY = `{
   "documents": ${list('fileDocument', `{title, folder, ${FILE}}`)}
 }`;
 
-// ---- Images: Sanity CDN transforms for stills, untouched URLs for anything that may animate.
+// ---- Images: Sanity CDN transforms, except GIFs and (in project galleries) webp, which may animate.
+// Thumbnails are always transformed: a still first frame is fine there.
 
-const still = (i) => ['jpg', 'jpeg', 'png'].includes(i?.ext);
+const mayAnimate = (i, webpAnimates) => i?.ext === 'gif' || (webpAnimates && i?.ext === 'webp');
 
 /** Crop rectangle in source pixels, when the editor cropped the image. */
 function rect(i) {
@@ -59,16 +60,15 @@ function rect(i) {
   return `${x},${y},${Math.round((1 - c.left - c.right) * i.w)},${Math.round((1 - c.top - c.bottom) * i.h)}`;
 }
 
-function imageUrl(i, width = 1600) {
+function imageUrl(i, width = 1600, webpAnimates = false) {
   if (!i?.url) return undefined;
-  if (!still(i)) return i.url;
+  if (mayAnimate(i, webpAnimates)) return i.url;
   const r = rect(i);
   return `${i.url}?${r ? `rect=${r}&` : ''}w=${width}&fm=webp&q=80`;
 }
 
 function thumbUrl(i) {
   if (!i?.url) return undefined;
-  if (!still(i)) return i.url;
   const r = rect(i);
   const focus = !r && i.hotspot ? `&crop=focalpoint&fp-x=${i.hotspot.x.toFixed(3)}&fp-y=${i.hotspot.y.toFixed(3)}` : '';
   return `${i.url}?${r ? `rect=${r}&` : ''}w=200&h=200&fit=crop${focus}&fm=webp`;
@@ -77,7 +77,7 @@ function thumbUrl(i) {
 const media = (m) =>
   m._type === 'videoItem'
     ? m.src && { type: 'video', src: m.src, ...(m.poster?.url ? { poster: imageUrl(m.poster) } : {}) }
-    : imageUrl(m);
+    : imageUrl(m, 1600, true);
 
 // ---- Shapes the app already uses.
 
@@ -141,7 +141,7 @@ function albumsOf(albums) {
   return albums.map((a) => ({
     path: path(a),
     files: (a.photos ?? [])
-      .map((m) => (m._type === 'videoItem' ? m.src && { name: m.name, url: m.src } : m.url && { name: m.name, url: imageUrl(m), thumb: thumbUrl(m) }))
+      .map((m) => (m._type === 'videoItem' ? m.src && { name: m.name, url: m.src } : m.url && { name: m.name, url: imageUrl(m, 2048), thumb: thumbUrl(m) }))
       .filter(Boolean),
     notes: (a.notes ?? []).filter((n) => n.fileName).map((n) => ({ name: safe(n.fileName), body: n.body ?? '' })),
     inProgress: !!a.inProgress,
@@ -155,7 +155,7 @@ function shape(d, old) {
       title: s.title,
       description: s.description,
       ...(s.shareImage?.url ? { shareImage: imageUrl(s.shareImage, 1200) } : {}),
-      defaultWallpaper: s.defaultWallpaper ?? d.wallpapers[0]?.id,
+      defaultWallpaper: (s.defaultWallpaper ?? d.wallpapers[0]?.id)?.replace(/^wallpaper-/, ''),
       balloon: s.balloon?.title || s.balloon?.body ? { title: s.balloon.title ?? '', body: s.balloon.body ?? '' } : null,
       eggs: { ...old.settings?.eggs, ...s.eggs },
     },
@@ -163,7 +163,7 @@ function shape(d, old) {
     projects: d.projects.filter((p) => p.id).map(projectOf),
     wallpapers: d.wallpapers
       .filter((w) => w.image?.url)
-      .map((w) => ({ id: w.id, name: w.name, url: imageUrl(w.image, 2560), thumb: thumbUrl(w.image) })),
+      .map((w) => ({ id: w.id.replace(/^wallpaper-/, ''), name: w.name, url: imageUrl(w.image, 2560), thumb: thumbUrl(w.image) })),
     favorites: d.favorites.map(clean),
     playlists: d.playlists.map((p) => p.url).filter(Boolean),
     links: d.links.map((l) => ({
