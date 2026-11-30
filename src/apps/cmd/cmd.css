@@ -76,7 +76,15 @@
 /* ---------- Clause ---------- */
 
 .cmd .c-crab {
-  color: #e8604c;
+  color: #b5503f; /* owen's muted brick red */
+}
+
+/* The mascot: rows sit flush so the half-blocks read as one pixel sprite. */
+.cmd .cmd-line.clause-art {
+  min-height: 0;
+  line-height: 1;
+  white-space: pre;
+  overflow: hidden;
 }
 .cmd .c-dim {
   color: #8a8a8a;
@@ -103,18 +111,18 @@
   max-width: 56ch;
   padding: 0 1ch 0 3ch;
   text-indent: -2ch;
-  border-left: 1px solid #e8604c;
-  border-right: 1px solid #e8604c;
+  border-left: 1px solid #b5503f;
+  border-right: 1px solid #b5503f;
 }
 .cmd .cmd-line.clause-box.is-top {
   margin-top: 4px;
   padding-top: 4px;
-  border-top: 1px solid #e8604c;
+  border-top: 1px solid #b5503f;
   border-radius: 4px 4px 0 0;
 }
 .cmd .cmd-line.clause-box.is-bottom {
   padding-bottom: 4px;
-  border-bottom: 1px solid #e8604c;
+  border-bottom: 1px solid #b5503f;
   border-radius: 0 0 4px 4px;
   margin-bottom: 4px;
 }
