@@ -7,7 +7,8 @@
     "dev": "sanity dev",
     "build": "sanity build",
     "deploy": "sanity deploy",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "seed": "sanity exec scripts/seed/seed.ts --with-user-token"
   },
   "dependencies": {
     "@sanity/icons": "^5.4.0",
