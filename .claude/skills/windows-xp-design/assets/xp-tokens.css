@@ -1,0 +1,107 @@
+/* Windows XP Luna Blue tokens. See references/tokens.md for where each value comes from.
+   Copy into the project and use the variables; keep chrome sizes in px. */
+
+:root {
+  /* Type */
+  --xp-font-ui: Tahoma, 'XP Tahoma', Verdana, sans-serif;
+  --xp-font-title: 'Trebuchet MS', Tahoma, 'XP Tahoma', sans-serif;
+  --xp-font-mono: 'Lucida Console', 'Courier New', monospace;
+  --xp-font-size: 11px;
+  --xp-title-size: 13px;
+
+  /* Core colors */
+  --xp-face: #ece9d8;
+  --xp-face-light: #f1efe2;
+  --xp-white: #ffffff;
+  --xp-text: #000000;
+  --xp-text-disabled: #aca899;
+  --xp-text-grey: #808080;
+  --xp-selection: #316ac5;
+  --xp-selection-text: #ffffff;
+  --xp-link: #0000ff;
+  --xp-link-pane: #215dc6;
+  --xp-link-pane-hover: #428eff;
+  --xp-border-field: #7f9db9;
+  --xp-border-group: #d0d0bf;
+  --xp-legend: #0046d5;
+  --xp-border-menu: #aca899;
+  --xp-tooltip: #ffffe1;
+  --xp-desktop: #004e98;
+
+  /* Window frame */
+  --xp-frame-active: inset -1px -1px #00138c, inset 1px 1px #0831d9, inset -2px -2px #001ea0,
+    inset 2px 2px #166aee, inset -3px -3px #003bda, inset 3px 3px #0855dd;
+  /* approximation in the family of winXP's flat #6582f5 inactive frame */
+  --xp-frame-inactive: inset -1px -1px #5a6fcf, inset 1px 1px #7b97ea, inset -2px -2px #6a82dc,
+    inset 2px 2px #94acf0, inset -3px -3px #7d97e6, inset 3px 3px #8ea6ee;
+  --xp-title-active: linear-gradient(to bottom, #0058ee 0%, #3593ff 4%, #288eff 6%, #127dff 8%, #036ffc 10%,
+    #0262ee 14%, #0057e5 20%, #0054e3 24%, #0055eb 56%, #005bf5 66%, #026afe 76%, #0062ef 86%,
+    #0052d6 92%, #0040ab 94%, #003092 100%);
+  --xp-title-inactive: linear-gradient(to bottom, #7697e7 0%, #7e9ee3 3%, #94afe8 6%, #97b4e9 8%,
+    #82a5e4 14%, #7c9fe2 17%, #7996de 25%, #7b99e1 56%, #82a9e9 81%, #80a5e7 89%, #7b96e1 94%,
+    #7a93df 97%, #abbae3 100%);
+  --xp-title-edge: #1638e6;
+  --xp-title-text-shadow: 1px 1px #0f1089;
+  --xp-title-text-inactive: #d8e4f8;
+
+  /* Taskbar */
+  --xp-taskbar-h: 30px;
+  --xp-taskbar: linear-gradient(to bottom, #1f2f86 0, #3165c4 3%, #3682e5 6%, #4490e6 10%, #3883e5 12%,
+    #2b71e0 15%, #2663da 18%, #235bd6 20%, #2258d5 23%, #2157d6 38%, #245ddb 54%, #2562df 86%,
+    #245fdc 89%, #2158d4 92%, #1d4ec0 95%, #1941a5 98%);
+  --xp-tray: linear-gradient(to bottom, #0c59b9 1%, #139ee9 6%, #18b5f2 10%, #139beb 14%, #1290e8 19%,
+    #0d8dea 63%, #0d9ff1 81%, #0f9eed 88%, #119be9 91%, #1392e2 94%, #137ed7 97%, #095bc9 100%);
+  --xp-tray-border: #1042af;
+  --xp-tray-glow: #18bbff;
+  --xp-task: #3c81f3;
+  --xp-task-hover: #53a3ff;
+  --xp-task-active: #1e52b7;
+  --xp-task-active-hover: #3576f3;
+  --xp-task-shadow: inset -1px 0 rgba(0, 0, 0, 0.3), inset 1px 1px 1px rgba(255, 255, 255, 0.2);
+  --xp-task-active-shadow: inset 0 0 1px 1px rgba(0, 0, 0, 0.2), inset 1px 0 1px rgba(0, 0, 0, 0.7);
+
+  /* Start menu */
+  --xp-start-bg: #4282d6;
+  --xp-start-header: linear-gradient(to bottom, #1868ce 0%, #0e60cb 12%, #0e60cb 20%, #1164cf 32%,
+    #1667cf 33%, #1b6cd3 47%, #1e70d9 54%, #2476dc 60%, #297ae0 65%, #3482e3 77%, #3786e5 79%,
+    #428ee9 90%, #4791eb 100%);
+  --xp-start-footer: linear-gradient(to bottom, #4282d6 0%, #3b85e0 3%, #418ae3 5%, #418ae3 17%,
+    #3c87e2 21%, #3786e4 26%, #3482e3 29%, #2e7ee1 39%, #2374df 49%, #2072db 57%, #196edb 62%,
+    #176bd8 72%, #1468d5 75%, #1165d2 83%, #0f61cb 88%);
+  --xp-start-orange: linear-gradient(to right, transparent 0%, #da884a 50%, transparent 100%);
+  --xp-start-right: #cbe3ff;
+  --xp-start-right-text: #00136b;
+  --xp-start-hover: #2f71cd;
+  --xp-start-edge: #385de7;
+  --xp-start-shadow: 2px 4px 2px rgba(0, 0, 0, 0.5);
+
+  /* Menus */
+  --xp-menu-shadow: 2px 2px 1px rgb(100, 100, 100);
+  --xp-submenu-stripe: #4081ff;
+  --xp-submenu-border: #72ade9;
+
+  /* Explorer */
+  --xp-toolbar: linear-gradient(to right, #edede5 0%, #ede8cd 100%);
+  --xp-pane: linear-gradient(to bottom, #7ba2e7, #6375d6);
+  --xp-pane-header: linear-gradient(to right, #ffffff 0%, #c6d3f7 100%);
+  --xp-pane-header-special: linear-gradient(to right, #0055e5, #2663e0);
+  --xp-pane-title: #215dc6;
+  --xp-pane-body: #d6dff7;
+  --xp-category-rule: linear-gradient(to right, #70bfff 0, #ffffff 100%);
+
+  /* Controls (XP.css values) */
+  --xp-button: linear-gradient(180deg, #ffffff 0%, #ecebe5 86%, #d8d0c4 100%);
+  --xp-button-pressed: linear-gradient(180deg, #cdcac3 0%, #e3e3db 8%, #e5e5de 94%, #f2f2f1 100%);
+  --xp-button-border: #003c74;
+  --xp-button-hover: inset -1px 1px #fff0cf, inset 1px 2px #fdd889, inset -2px 2px #fbc761,
+    inset 2px -2px #e5a01a;
+  --xp-button-focus: inset -1px 1px #cee7ff, inset 1px 2px #98b8ea, inset -2px 2px #bcd4f6,
+    inset 1px -1px #89ade4, inset 2px -2px #89ade4;
+  --xp-progress: linear-gradient(to bottom, #acedad 0%, #7be47d 14%, #4cda50 28%, #2ed330 42%,
+    #42d845 57%, #76e275 71%, #8fe791 85%, #ffffff 100%);
+
+  /* Full-screen states */
+  --xp-logoff-bar: #092178;
+  --xp-logoff-body: linear-gradient(to right, #3349e0 0%, #617ee6 47%, #617ee6 53%, #3349e0 100%);
+  --xp-bsod: #0000aa;
+}
