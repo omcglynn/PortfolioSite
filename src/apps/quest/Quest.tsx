@@ -1,39 +1,73 @@
-import { useQuest, questItems } from '../../store/quest';
+import { useState } from 'react';
+import { useQuest, questItems, QUEST_GROUPS, type QuestGroup } from '../../store/quest';
+import '../../styles/eggs.css';
 
-/** "My Computer" opens a checklist of things to find on the site. */
+/** "My Computer" opens a checklist of things to find, laid out like XP Explorer's blue task panes. */
 export function Quest() {
   const opened = useQuest((s) => s.opened);
   const flags = useQuest((s) => s.flags);
   const reset = useQuest((s) => s.reset);
+  const [collapsed, setCollapsed] = useState<Partial<Record<QuestGroup, boolean>>>({});
   const items = questItems({ opened, flags });
   const done = items.filter((i) => i.done).length;
-  const percent = Math.round((done / items.length) * 100);
+  const complete = done === items.length;
 
   return (
-    <article className="doc quest">
-      <h1>Explore My Computer</h1>
-      <p>Poke around the desktop to tick these off.</p>
-      <ul className="quest-list">
-        {items.map((item, i) => (
-          <li key={item.label}>
-            <input type="checkbox" id={`quest-${i}`} checked={item.done} readOnly tabIndex={-1} />
-            <label htmlFor={`quest-${i}`} className={item.done ? 'is-done' : undefined}>
-              {item.label}
-              {item.progress && ` (${item.progress[0]}/${item.progress[1]})`}
-            </label>
-          </li>
-        ))}
-      </ul>
-      <div className="quest-progress">
-        <progress max={100} value={percent} />
-        <span>{percent}% complete</span>
+    <div className="quest">
+      <div className="quest-head">
+        <p>
+          <b>Explore My Computer</b>
+          <br />
+          {done} of {items.length} found
+        </p>
+        <progress max={items.length} value={done} aria-label={`${done} of ${items.length} found`} />
       </div>
-      {done === items.length && (
+
+      {complete && (
         <div className="quest-complete">
-          <strong>Quest Complete!</strong>
+          <b>Quest complete!</b> You found everything.
           <button onClick={reset}>Play again</button>
         </div>
       )}
-    </article>
+
+      {QUEST_GROUPS.map((group, gi) => {
+        const groupItems = items.filter((i) => i.group === group);
+        const groupDone = groupItems.filter((i) => i.done).length;
+        const isOpen = !collapsed[group];
+        const bodyId = `quest-group-${group}`;
+        return (
+          <section key={group} className={`task-group${gi === 0 ? ' is-special' : ''}`}>
+            <button
+              className="task-group-header"
+              aria-expanded={isOpen}
+              aria-controls={bodyId}
+              onClick={() => setCollapsed((c) => ({ ...c, [group]: isOpen }))}
+            >
+              <span>
+                {group} ({groupDone}/{groupItems.length})
+              </span>
+              <span className={`task-chevron${isOpen ? '' : ' is-down'}`} aria-hidden />
+            </button>
+            {isOpen && (
+              <ul className="task-group-body" id={bodyId}>
+                {groupItems.map((item) => {
+                  const hidden = !item.done && item.hint;
+                  return (
+                    <li key={item.label} className={item.done ? 'is-done' : undefined}>
+                      <span className={`quest-check${item.done ? ' is-checked' : ''}`} aria-hidden />
+                      <span>
+                        {hidden ? <i>{item.hint}</i> : item.label}
+                        {item.progress && !item.done && ` (${item.progress[0]}/${item.progress[1]})`}
+                        <span className="sr-only">{item.done ? ' (done)' : ' (not yet)'}</span>
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </section>
+        );
+      })}
+    </div>
   );
 }

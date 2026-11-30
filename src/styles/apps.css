@@ -421,52 +421,6 @@ button:disabled .nav-up {
   font-size: 12px;
 }
 
-/* ---------- Quest ---------- */
-
-.quest-list {
-  list-style: none;
-  padding: 0 !important;
-  margin: 10px 0 !important;
-}
-
-.quest-list li {
-  margin: 6px 0;
-}
-
-.quest-list label.is-done {
-  color: #2f7a2f;
-}
-
-.quest-progress {
-  position: relative;
-  margin-top: 12px;
-}
-
-.quest-progress progress {
-  width: 100%;
-}
-
-.quest-progress span {
-  display: block;
-  margin-top: 4px;
-  text-align: center;
-}
-
-.quest-complete {
-  margin-top: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 10px;
-  background: #ffffe1;
-  border: 1px solid #000;
-}
-
-.quest-complete strong {
-  font-size: 14px;
-  color: #2f7a2f;
-}
-
 /* ---------- Message box ---------- */
 
 .modal-backdrop {
