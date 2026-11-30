@@ -1,6 +1,6 @@
 # CMD, mini Claude CLI, and new easter eggs — design
 
-Date: 2026-11-30 · Status: approved by owen 2026-11-30 (quest layout pending)
+Date: 2026-11-30 · Status: approved by owen 2026-11-30
 
 ## Intent
 Add more things to do and find on the XP desktop without the site becoming "too much".
@@ -71,7 +71,7 @@ Each new thing adds one item: open CMD, talk to the Claude CLI, change the wallp
 win Minesweeper, mute the PC, find BonziBuddy's walk (the item text hints at the Konami
 code). Completing all still plays the tada.
 
-## Quest checklist layout (proposal, pending owen)
+## Quest checklist layout (approved)
 With ~14 items a flat list gets long. Proposal: restyle it like the blue collapsible task
 panes on the left of XP Explorer. A progress bar on top ("6 of 14 found"), then three
 collapsible groups (Explore, Apps, Secrets), each with its own count. Unfound Secrets
