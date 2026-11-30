@@ -7,6 +7,7 @@ import { useEggs } from '../../store/eggs';
 import { useSettings } from '../../store/settings';
 import { useDesktop } from '../../store/desktop';
 import { wallpaperById } from '../../content/wallpapers';
+import { eggOn } from '../../content/settings';
 import { BonziWalk } from '../eggs/BonziWalk';
 import { DesktopContextMenu } from '../eggs/DesktopContextMenu';
 import '../../styles/eggs.css';
@@ -28,7 +29,7 @@ export default function Eggs() {
     const mark = useQuest.getState().mark;
     const offs = [
       on('minesweeper:won', () => {
-        playSound('tada');
+        if (eggOn('minesweeperTada')) playSound('tada');
         mark('minesweeper');
       }),
       on('clause:open', () => mark('clause')),
@@ -56,6 +57,7 @@ export default function Eggs() {
 
   // Konami code: BonziBuddy goes for a walk.
   useEffect(() => {
+    if (!eggOn('konamiBonziWalk')) return;
     let pos = 0;
     const key = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;

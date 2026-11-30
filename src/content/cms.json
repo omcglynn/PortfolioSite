@@ -1,0 +1,579 @@
+{
+  "settings": {
+    "title": "Owen McGlynn - Portfolio",
+    "description": "Owen McGlynn's portfolio, built as a Windows XP desktop.",
+    "defaultWallpaper": "bliss",
+    "balloon": {
+      "title": "New quest items available",
+      "body": "There's more to find on Owen's PC.\nClick here to open the checklist."
+    },
+    "eggs": {
+      "loginScreen": true,
+      "bsod": true,
+      "bonziBuddy": true,
+      "konamiBonziWalk": true,
+      "minesweeperTada": true,
+      "trayBalloon": true
+    }
+  },
+  "profile": {
+    "name": "Owen McGlynn",
+    "shortName": "Owen",
+    "photo": "/assets/images/profilePic.png",
+    "email": "oemcgl@gmail.com",
+    "links": {
+      "github": "https://github.com/omcglynn",
+      "linkedin": "https://linkedin.com/in/owenmcgl",
+      "spotify": "https://open.spotify.com/user/owenemcg"
+    },
+    "resume": "/assets/documents/resume.pdf",
+    "headline": "Software engineer. CS + Math at UMass Amherst, Class of 2027.",
+    "tagline": "I build tools that turn hours of manual work into minutes.",
+    "intro": "Hi there, and thanks for stopping by! I'm Owen, a Computer Science (AI concentration) and Mathematics double major at UMass Amherst with a minor in Japanese, graduating May 2027. I like backend systems, data pipelines and AI tooling: the kind of software that quietly saves a team hours every day. This past summer I was a software engineering intern at Fidelity Investments, where I was extended a full-time offer. Away from the keyboard I'm a climbing instructor and route setter, and I enjoy bouldering, hiking, skateboarding, baking pastries and working on cars.",
+    "stats": [
+      {
+        "value": "3.99",
+        "label": "GPA, Phi Beta Kappa"
+      },
+      {
+        "value": "250 users",
+        "label": "on an audit platform I launched, across 5 departments"
+      },
+      {
+        "value": "1st place",
+        "label": "24-hour hackathon in Tokyo, as the sole engineer"
+      }
+    ],
+    "education": "B.S. Computer Science (AI Concentration) and B.S. Mathematics with a Minor in Japanese at the University of Massachusetts Amherst, graduating May 2027 (3.99 GPA).",
+    "school": {
+      "name": "University of Massachusetts Amherst",
+      "degree": "B.S. Computer Science (AI Concentration) and B.S. Mathematics, Minor in Japanese",
+      "graduation": "May 2027",
+      "gpa": "3.99",
+      "coursework": [
+        "Advanced Algorithms",
+        "Computer Systems",
+        "Software Engineering",
+        "Machine Learning"
+      ],
+      "honors": [
+        "Phi Beta Kappa",
+        "Dean's List (every semester)",
+        "Chancellor's Award"
+      ]
+    },
+    "experience": [
+      {
+        "company": "Fidelity Investments",
+        "role": "Software Engineering Intern",
+        "team": "Trade Management Engineering",
+        "dates": "May 2026 - Aug 2026",
+        "outcome": "Full-time offer extended",
+        "summary": "Built a serverless Java reconciliation pipeline on AWS that caught 119 trading-permission discrepancies on its first run.",
+        "bullets": [
+          "Designed and built a serverless reconciliation pipeline in Java (AWS Lambda, S3, EventBridge, Terraform, Jenkins) that checks mainframe records field by field against roughly 10K OracleDB trading-permission rules; caught 119 discrepancies on its first run.",
+          "Wrote an EBCDIC parsing library that decodes fixed-position binary mainframe records into Java objects, later adopted by a mainframe engineering director.",
+          "Cut client-facing incident resolution from 3-4 hours to minutes with field-level discrepancy reports and ready-to-run remediation SQL.",
+          "Launched an audit platform for about 250 users across 5 departments (CockroachDB, 60+ tracked fields) that replaced 12 daily email reports."
+        ]
+      },
+      {
+        "company": "Honeywell FM&T",
+        "role": "Software Development Intern",
+        "team": "Internal Tools, Kansas City National Security Campus",
+        "dates": "May 2025 - Aug 2025",
+        "outcome": "Return offer extended",
+        "summary": "Automated 60+ Tomcat deployments and mapped 1,900+ unreachable programs with a BFS linkage tool.",
+        "bullets": [
+          "Automated deployment and upgrades of 60+ Tomcat instances on 15 Linux servers, cutting labor about 80%.",
+          "Built a program-linkage mapper in Python and Tcl/Tk that runs BFS from scheduled jobs, exporting each program's dependencies and flagging 1,900+ unreachable programs.",
+          "Shipped 4 internal tools weeks early in 4 unfamiliar languages (Bash, JSP, Tcl, MQL)."
+        ]
+      },
+      {
+        "company": "Helzberg Diamonds",
+        "role": "IT Intern",
+        "team": "Proprietary Systems",
+        "dates": "May 2024 - Aug 2024",
+        "outcome": "Return offer extended",
+        "summary": "Pitched and built a CCPA privacy request portal that cut about 2 days from every request.",
+        "bullets": [
+          "Identified a CCPA compliance gap, then pitched and built a privacy request portal (Python, pandas, Streamlit, Snowflake) with 4 teams, cutting about 2 days from each request."
+        ]
+      }
+    ],
+    "certifications": [
+      {
+        "name": "CompTIA Security+",
+        "file": "/assets/documents/secCert.pdf"
+      },
+      {
+        "name": "CompTIA A+",
+        "file": "/assets/documents/aCert.pdf"
+      }
+    ],
+    "leadership": "Computer Science Peer Mentor, Climbing Instructor and Route Setter at UMass Amherst.",
+    "hobbies": [
+      "Bouldering and route setting",
+      "Hiking",
+      "Skateboarding",
+      "Baking pastries",
+      "Working on cars",
+      "Learning Japanese"
+    ],
+    "skills": {
+      "Languages": [
+        "Java",
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "SQL",
+        "Bash",
+        "C",
+        "HTML/CSS"
+      ],
+      "Frameworks": [
+        "Spring Boot",
+        "React",
+        "Next.js",
+        "Node.js",
+        "Express",
+        "Flask",
+        "PyTorch",
+        "pandas"
+      ],
+      "Cloud and Data": [
+        "AWS (Lambda, S3, EventBridge, IAM)",
+        "Terraform",
+        "Jenkins",
+        "Docker",
+        "Git",
+        "Linux",
+        "Oracle",
+        "PostgreSQL"
+      ],
+      "AI Tools": [
+        "Claude Code",
+        "Cursor",
+        "GitHub Copilot",
+        "OpenAI / Gemini / Claude APIs"
+      ],
+      "Spoken Languages": [
+        "English",
+        "Japanese"
+      ]
+    }
+  },
+  "projects": [
+    {
+      "id": "storytolds",
+      "name": "Storytolds",
+      "title": "Storytolds - Production Collective Website",
+      "type": "Website (client work)",
+      "icon": "/assets/images/icons/storytolds-ico.png",
+      "tagline": "A cinematic home for a directors' collective in LA, Tokyo and NYC",
+      "summary": "The website for Storytolds, a directors' collective working out of LA, Tokyo and New York. I built the whole site, partnering with a designer. Visitors browse directors, their work and the team, with a full-screen hero video and GIF previews that play when you hover over a piece. Content is managed in Sanity so the collective can publish new work without touching code.",
+      "highlights": [
+        "Built the whole site end to end, partnering with a designer",
+        "Next.js 16 front end backed by Sanity CMS, deployed on Vercel",
+        "Hover-to-play GIF previews and a background hero video",
+        "Directors, work and staff pages, plus a mobile layout built from Figma designs"
+      ],
+      "features": [
+        "Directors, work and staff pages driven by Sanity CMS",
+        "Hover-to-play GIF previews on every piece of work",
+        "Full-screen background hero video",
+        "Mobile layout built from Figma designs",
+        "Continuous deploys on Vercel"
+      ],
+      "stack": [
+        "Next.js 16",
+        "React",
+        "TypeScript",
+        "Sanity CMS",
+        "Vercel",
+        "Figma"
+      ],
+      "screenshots": [
+        "/assets/images/projects/storytolds/hero-reel.webp",
+        "/assets/images/projects/storytolds/directors-hover.webp",
+        "/assets/images/projects/storytolds/work.webp"
+      ],
+      "live": "https://storytolds.co",
+      "codeNote": "Client project, source is private",
+      "year": "2026",
+      "role": "Sole developer, with a designer",
+      "kind": "featured"
+    },
+    {
+      "id": "ontrack",
+      "name": "OnTrack",
+      "title": "OnTrack - AI Degree Planner",
+      "type": "Web Application (hackathon winner)",
+      "icon": "/assets/images/icons/ontrack-ico.png",
+      "tagline": "1st place: an AI that plans your whole degree in one click",
+      "summary": "OnTrack generates a full 4-year course plan for a university student, then lets them build weekly schedules and get course advice tied to their career goals. Built in 24 hours as the sole engineer on a 4-person team, it took 1st of 6 teams at the Alliz Hackathon in Tokyo.",
+      "highlights": [
+        "Won 1st of 6 teams at the 24-hour Alliz Hackathon in Tokyo, as the sole engineer",
+        "LLM planner constrained to a JSON schema, with every plan validated against prerequisites, credit caps and time conflicts"
+      ],
+      "features": [
+        "AI-generated 4-year degree roadmap",
+        "Weekly schedule builder",
+        "Every generated plan checked against prerequisites, credit caps and time conflicts",
+        "AI career advisor for course recommendations"
+      ],
+      "stack": [
+        "React",
+        "TypeScript",
+        "Node.js",
+        "Express",
+        "PostgreSQL",
+        "Gemini API"
+      ],
+      "screenshots": [
+        "/assets/images/projects/ontrack/signin.webp"
+      ],
+      "code": "https://github.com/omcglynn/OnTrack",
+      "year": "2025",
+      "role": "Sole engineer, team of 4",
+      "kind": "featured"
+    },
+    {
+      "id": "chatgraph",
+      "name": "ChatGraph",
+      "title": "ChatGraph - Branching AI Chat",
+      "type": "Web Application",
+      "icon": "/assets/images/icons/chatgraph-ico.png",
+      "tagline": "Fork any AI conversation into a tree of tangents",
+      "summary": "Long AI chats get muddled as the context window fills up. ChatGraph lets you branch any conversation into a new thread, so you can chase a tangent without derailing the original. Each branch starts from an LLM summary of its whole parent chain rather than the full history.",
+      "highlights": [
+        "Context inheritance: each branch starts from a summary of its parent chain",
+        "REST API with token auth and Postgres row-level security",
+        "Top contributor on a 5-person team"
+      ],
+      "features": [
+        "Branch any message into a new conversation",
+        "Branches inherit a summarized context from their parents",
+        "Visual tree of every conversation",
+        "Supabase auth with row-level security on every table"
+      ],
+      "stack": [
+        "React",
+        "Node.js",
+        "Express",
+        "PostgreSQL (Supabase)",
+        "OpenAI API"
+      ],
+      "screenshots": [
+        "/assets/images/projects/chatgraph/logo-banner.webp"
+      ],
+      "code": "https://github.com/omcglynn/ChatGraph",
+      "year": "2025",
+      "role": "Top contributor, team of 5",
+      "kind": "featured"
+    },
+    {
+      "id": "betabreak",
+      "name": "BetaBreak",
+      "title": "BetaBreak - Climbing Route Optimizer",
+      "type": "Web Application (research project)",
+      "icon": "/assets/images/icons/betabreak-ico.png",
+      "tagline": "Personalized climbing routes, planned by AI",
+      "highlights": [
+        "Trained an RF-DETR object detector on 450 hand-labeled wall photos (about 95% precision)",
+        "Plans each move with A* search over a biomechanical reach model of the climber"
+      ],
+      "year": "2025",
+      "role": "Research and development",
+      "kind": "project",
+      "summary": "An advanced climbing route optimization web application that uses A* pathfinding algorithms and biomechanical models to deliver real-time, personalized climbing recommendations.",
+      "story": {
+        "text": "This project began as a research paper for my Writing in Mathematics course. We were tasked with finding a problem in the real world that interested us and finding some way to apply our knowledge of mathematics to it.",
+        "link": {
+          "label": "Read the full paper",
+          "href": "/assets/documents/betabreak.pdf"
+        }
+      },
+      "features": [
+        "Advanced A* pathfinding algorithm with biomechanical modeling",
+        "Real-time personalized climbing recommendations",
+        "Interactive JavaScript frontend with computer vision backend",
+        "~95% hold-placement accuracy using computer vision",
+        "Full-stack web application architecture"
+      ],
+      "stack": [
+        "Python",
+        "Flask",
+        "JavaScript",
+        "RF-DETR",
+        "A* search"
+      ],
+      "screenshots": [
+        "/assets/images/projects/betabreak/home.png",
+        "/assets/images/projects/betabreak/editHold.png",
+        "/assets/images/projects/betabreak/generateBeta.png",
+        "/assets/images/projects/betabreak/viewMoves.png"
+      ],
+      "codeNote": "Still in progress, keeping code private"
+    },
+    {
+      "id": "storme",
+      "name": "StorMe",
+      "title": "StorMe - Student Storage Platform",
+      "type": "Web Application",
+      "icon": "/assets/images/icons/storme-ico.png",
+      "tagline": "Airbnb for dorm-room boxes over summer break",
+      "highlights": [
+        "Search storage spaces near campus by location",
+        "Containerized Node + PostgreSQL backend with authenticated API"
+      ],
+      "year": "2024",
+      "role": "Team project",
+      "kind": "project",
+      "summary": "A comprehensive web platform that enables students to rent local storage spaces during academic breaks. Built with modern full-stack technologies for scalability and security.",
+      "features": [
+        "Web platform for students to find and rent storage spaces",
+        "Secure backend API with robust authentication",
+        "Advanced search functionality with location filtering",
+        "Personalized user experiences and recommendations",
+        "Docker containerization for easy deployment"
+      ],
+      "stack": [
+        "Node.js",
+        "React",
+        "Docker",
+        "PostgreSQL",
+        "TypeScript"
+      ],
+      "screenshots": [
+        "/assets/images/projects/storme/homepage.png",
+        "/assets/images/projects/storme/listing.png",
+        "/assets/images/projects/storme/rentalList.png"
+      ],
+      "code": "https://github.com/omcglynn/storme"
+    },
+    {
+      "id": "neuralnet",
+      "name": "Neural Text Gen",
+      "title": "Neural Text Generation with Character-Level RNN",
+      "type": "Machine Learning Model",
+      "icon": "/assets/images/icons/ai-ico.png",
+      "tagline": "Teaching a tiny RNN to write like classic novels",
+      "highlights": [
+        "Character-level RNN with manual hidden-state propagation",
+        "Temperature sampling for more or less adventurous text"
+      ],
+      "year": "2025",
+      "kind": "project",
+      "summary": "A deep learning project implementing a character-level Recurrent Neural Network for creative text generation, featuring manual hidden state propagation and advanced sampling techniques.",
+      "features": [
+        "Character-level RNN with manual hidden state propagation",
+        "Custom embedding layers for character representation",
+        "Sliding-window dataset pipeline for efficient training",
+        "Temperature-based sampling for creative text generation",
+        "Hyperparameter tuning for coherent English generation from literary texts"
+      ],
+      "stack": [
+        "PyTorch",
+        "NumPy",
+        "NLP",
+        "TensorFlow",
+        "Matplotlib",
+        "Python"
+      ],
+      "screenshots": [
+        "/assets/images/projects/neuralnet/neuralcomplete.png",
+        "/assets/images/projects/neuralnet/neuralcomplete2.png"
+      ],
+      "code": "https://github.com/omcglynn/Neural-Net-Auto-Complete"
+    },
+    {
+      "id": "cyberpaper",
+      "name": "Cyber Research",
+      "title": "Quantum Cryptography Research Paper",
+      "type": "Research Paper (PDF)",
+      "icon": "/assets/images/icons/cyberpaper.png",
+      "tagline": "What happens to encryption on Q-day?",
+      "highlights": [
+        "How Shor's algorithm threatens RSA",
+        "A roadmap to NIST's post-quantum standards"
+      ],
+      "kind": "paper",
+      "summary": "Quantum Computing and its Effect on Cryptography examines how emerging quantum technologies threaten current encryption systems.",
+      "story": {
+        "text": "The paper explains key quantum concepts like qubits and superposition, and how algorithms like Shor's could break widely used methods such as RSA. It also highlights the urgent need for post-quantum cryptography, reviewing NIST's newly approved standards designed to resist quantum attacks, and concludes with a roadmap for transitioning to quantum-safe encryption before the anticipated arrival of “Q-day.”",
+        "link": {
+          "label": "Open the paper",
+          "href": "/assets/documents/cyberResearchPaper.pdf"
+        }
+      },
+      "features": [],
+      "stack": [
+        "Cryptography",
+        "Quantum Computing",
+        "Post-Quantum Standards"
+      ],
+      "screenshots": [
+        "/assets/images/projects/cyberpaper/kyber.png"
+      ]
+    }
+  ],
+  "wallpapers": [
+    {
+      "id": "bliss",
+      "name": "Bliss",
+      "url": "/assets/images/backgrounds/desktop-background.png",
+      "thumb": "/assets/images/backgrounds/desktop-background.png"
+    },
+    {
+      "id": "prairie",
+      "name": "Prairie",
+      "url": "/assets/My Pictures/Adventures/s24Roadtrip/IMG_1495.webp",
+      "thumb": "/assets/My Pictures/Adventures/s24Roadtrip/.thumbs/IMG_1495.webp"
+    },
+    {
+      "id": "canyon",
+      "name": "Grand Canyon",
+      "url": "/assets/My Pictures/Adventures/s24Roadtrip/IMG_1553.webp",
+      "thumb": "/assets/My Pictures/Adventures/s24Roadtrip/.thumbs/IMG_1553.webp"
+    },
+    {
+      "id": "monument",
+      "name": "Monument Valley",
+      "url": "/assets/My Pictures/Adventures/s24Roadtrip/IMG_1571.webp",
+      "thumb": "/assets/My Pictures/Adventures/s24Roadtrip/.thumbs/IMG_1571.webp"
+    },
+    {
+      "id": "dusk",
+      "name": "Desert Dusk",
+      "url": "/assets/My Pictures/Adventures/s24Roadtrip/IMG_1576.webp",
+      "thumb": "/assets/My Pictures/Adventures/s24Roadtrip/.thumbs/IMG_1576.webp"
+    },
+    {
+      "id": "rockies",
+      "name": "Rockies",
+      "url": "/assets/My Pictures/Adventures/s24Roadtrip/IMG_1509.webp",
+      "thumb": "/assets/My Pictures/Adventures/s24Roadtrip/.thumbs/IMG_1509.webp"
+    },
+    {
+      "id": "moat",
+      "name": "Imperial Palace",
+      "url": "/assets/My Pictures/Adventures/japan24/IMG_0686.webp",
+      "thumb": "/assets/My Pictures/Adventures/japan24/.thumbs/IMG_0686.webp"
+    },
+    {
+      "id": "fairlady",
+      "name": "Tokyo Auto Salon",
+      "url": "/assets/My Pictures/Adventures/japan24/IMG_0215.webp",
+      "thumb": "/assets/My Pictures/Adventures/japan24/.thumbs/IMG_0215.webp"
+    }
+  ],
+  "favorites": [
+    {
+      "label": "Owen's Homepage",
+      "url": "http://www.owenmc.me/"
+    },
+    {
+      "label": "Owen on GitHub",
+      "url": "https://github.com/omcglynn"
+    },
+    {
+      "label": "Google",
+      "url": "http://www.google.com/",
+      "archived": "20040615"
+    },
+    {
+      "label": "Space Jam",
+      "url": "http://www.spacejam.com/",
+      "archived": "19970101"
+    },
+    {
+      "label": "Homestar Runner",
+      "url": "http://www.homestarrunner.com/",
+      "archived": "20040601"
+    },
+    {
+      "label": "MSN.com",
+      "url": "http://www.msn.com/",
+      "archived": "20041010"
+    },
+    {
+      "label": "Neopets",
+      "url": "http://www.neopets.com/",
+      "archived": "20040810"
+    },
+    {
+      "label": "YouTube - Broadcast Yourself",
+      "url": "http://www.youtube.com/",
+      "archived": "20060101"
+    }
+  ],
+  "playlists": [
+    "https://open.spotify.com/playlist/39urgMtr5ZwTH3Gfo413Eq",
+    "https://open.spotify.com/playlist/0TplOuLGrrVVgqGDKrYyC5",
+    "https://open.spotify.com/playlist/2galxqwR4PgEANtxEhmrkj",
+    "https://open.spotify.com/playlist/6eBY2B832nhHBXc07kJJ0w",
+    "https://open.spotify.com/playlist/0D9zw0aIhRaHie7Y2l8Vsv",
+    "https://open.spotify.com/playlist/43IVrRKEHUFhYIvNjmUphz",
+    "https://open.spotify.com/playlist/1H74TCCt1licfqq2sryMbJ",
+    "https://open.spotify.com/playlist/2IbGwEeT5A0pOUMmrIdFgs",
+    "https://open.spotify.com/playlist/12AWfNByup41jnwsML0Oir",
+    "https://open.spotify.com/playlist/0Z7pvTrkXrZJRmBvPgbZRR",
+    "https://open.spotify.com/playlist/2xwDJgzu7AQSlXlgSTEXC6",
+    "https://open.spotify.com/playlist/4RfHG6fISwudJBEhT5k8f4",
+    "https://open.spotify.com/playlist/0Vr830jezPUMLhFX8Rp009",
+    "https://open.spotify.com/playlist/3EmazH2YhZBr3prQm0U9Np",
+    "https://open.spotify.com/playlist/6IBdkMIFOx9HILVWvRAZQz",
+    "https://open.spotify.com/playlist/5dFbQnhiAqrpWyx7610NSB",
+    "https://open.spotify.com/playlist/5PfgK97wM6KMzFjUEHKBt6"
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/omcglynn",
+      "place": "start-places",
+      "icon": "/assets/images/icons/network-places.png"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://linkedin.com/in/owenmcgl",
+      "place": "start-places",
+      "icon": "/assets/images/icons/network-places.png"
+    }
+  ],
+  "contact": {
+    "email": {
+      "value": "oemcgl@gmail.com",
+      "public": true
+    },
+    "phone": {
+      "value": "(913) 424-2420",
+      "public": true
+    },
+    "homeLocale": {
+      "value": "Overland Park, KS",
+      "public": true
+    },
+    "schoolLocale": {
+      "value": "Amherst, MA",
+      "public": true
+    },
+    "links": [
+      {
+        "label": "LinkedIn",
+        "href": "https://linkedin.com/in/owenmcgl"
+      },
+      {
+        "label": "GitHub",
+        "href": "https://github.com/omcglynn"
+      },
+      {
+        "label": "Spotify",
+        "href": "https://open.spotify.com/user/owenemcg"
+      }
+    ]
+  },
+  "albums": [],
+  "documents": []
+}

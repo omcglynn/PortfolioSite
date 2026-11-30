@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { settings } from '../content/settings';
 
 /** Per-visitor preferences set from the tray and Display Properties. Persisted in localStorage. */
 interface SettingsStore {
@@ -19,7 +20,7 @@ export const useSettings = create<SettingsStore>()(
     (set) => ({
       muted: false,
       volume: 80,
-      wallpaper: 'bliss',
+      wallpaper: settings.defaultWallpaper ?? 'bliss',
       setMuted: (muted) => set({ muted }),
       setVolume: (volume) => set({ volume }),
       setWallpaper: (wallpaper) => set({ wallpaper }),

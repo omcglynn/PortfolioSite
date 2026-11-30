@@ -26,3 +26,8 @@ dist-ssr
 
 src/generated
 .cursor
+
+# Built from src/content/cms.json by scripts/generate-file-system.mjs
+public/generated
+# PDFs downloaded from Sanity by `npm run cms`. Files already committed here stay tracked.
+public/assets/documents/*

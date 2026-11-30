@@ -5,7 +5,10 @@ export interface FileNode {
   name: string;
   path: string;
   ext: string;
+  /** Picture, relative to /assets or an absolute URL (Sanity CDN). */
   thumb?: string;
+  /** Where the file is served when it isn't under /assets (Sanity CDN, generated notes). */
+  url?: string;
 }
 export interface FolderNode {
   type: 'folder';
@@ -18,10 +21,13 @@ export type FsNode = FileNode | FolderNode;
 export const driveRoot = data.root as FolderNode;
 export const recycleBinRoot = data.recycleBin as FolderNode;
 
-export const assetUrl = (path: string) => `/assets/${path}`;
+/** URL for a path under public/assets; absolute URLs pass through. */
+export const assetUrl = (path: string) => (/^(https?:)?\//.test(path) ? path : `/assets/${path}`);
+export const fileUrl = (node: FileNode) => node.url ?? assetUrl(node.path);
 
 export const IMAGE_EXTS = ['png', 'jpg', 'jpeg', 'gif', 'svg', 'webp'];
 export const TEXT_EXTS = ['txt', 'md', 'log', 'ini', 'cfg', 'conf'];
+export const VIDEO_EXTS = ['mp4', 'webm'];
 
 /** Find a folder by its path relative to `root` ('' is the root itself). */
 export function findFolder(root: FolderNode, path: string): FolderNode | undefined {
@@ -42,7 +48,8 @@ export function fileIcon(node: FsNode): string {
     if (node.name === 'My Videos') return '/assets/images/icons/myVids.png';
     return '/assets/images/icons/my-documents.png';
   }
-  if (IMAGE_EXTS.includes(node.ext)) return assetUrl(node.thumb ?? node.path);
+  if (IMAGE_EXTS.includes(node.ext)) return node.thumb ? assetUrl(node.thumb) : fileUrl(node);
+  if (VIDEO_EXTS.includes(node.ext)) return '/assets/images/icons/myVids.png';
   if (node.ext === 'pdf') return '/assets/images/icons/docViewer.png';
   if (TEXT_EXTS.includes(node.ext)) return '/assets/images/icons/txt.png';
   return '/assets/images/icons/projects.png';
@@ -52,6 +59,7 @@ export function fileKind(node: FsNode): string {
   if (node.type === 'folder') return 'File Folder';
   if (IMAGE_EXTS.includes(node.ext)) return `${node.ext.toUpperCase()} Image`;
   if (node.ext === 'pdf') return 'PDF Document';
+  if (VIDEO_EXTS.includes(node.ext)) return `${node.ext.toUpperCase()} Video`;
   if (node.ext === 'md') return 'Markdown Document';
   if (node.ext === 'txt') return 'Text Document';
   return `${node.ext.toUpperCase()} File`;
