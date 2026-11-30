@@ -50,7 +50,7 @@ export const projects: Project[] = [
       'Continuous deploys on Vercel',
     ],
     stack: ['Next.js 16', 'React', 'TypeScript', 'Sanity CMS', 'Vercel', 'Figma'],
-    screenshots: shots('storytolds', ['home.webp', 'directors-hover.webp', 'work.webp']),
+    screenshots: shots('storytolds', ['hero-reel.webp', 'directors-hover.webp', 'work.webp']),
     live: 'https://storytolds.co',
     codeNote: 'Client project, source is private',
     year: '2026',
