@@ -37,7 +37,7 @@ const QUERY = `{
     highlights, features, stack, story, "icon": icon{${IMG}}, "gallery": gallery[]{${MEDIA}},
     live, code, codeNote, showOnDesktop}`)},
   "wallpapers": ${list('wallpaper', `{_id, name, "image": image{${IMG}}}`)},
-  "playlists": ${list('playlist', '.url')},
+  "playlists": ${list('playlist', '{url}')},
   "favorites": ${list('favorite', '{label, url, archived}')},
   "links": ${list('link', `{label, url, place, "icon": icon{${IMG}}}`)},
   "albums": ${list('photoAlbum', `{_id, title, "parent": parent._ref, "photos": photos[]{${MEDIA},
@@ -165,7 +165,7 @@ function shape(d, old) {
       .filter((w) => w.image?.url)
       .map((w) => ({ id: w._id, name: w.name, url: imageUrl(w.image, 2560), thumb: thumbUrl(w.image) })),
     favorites: d.favorites.map(clean),
-    playlists: d.playlists.filter(Boolean),
+    playlists: d.playlists.map((p) => p.url).filter(Boolean),
     links: d.links.map((l) => ({
       label: l.label,
       url: l.url,
