@@ -1,130 +1,209 @@
 import { useState } from 'react';
 import { projects, type Project } from '../../content/projects';
-import { openFile } from '../../lib/launch';
-import { useWindows } from '../../store/windows';
-import { Tabs, type Tab } from '../../components/ui/Tabs';
-import { DialogButtons } from '../../components/ui/DialogButtons';
+import { launch, openFile } from '../../lib/launch';
+import { useIsMobile } from '../../lib/useIsMobile';
+import { StatusBar } from '../../components/ui/StatusBar';
 import type { AppProps } from '../types';
 import './project.css';
 
+const PROJECTS_PATH = 'C:\\Documents and Settings\\Owen\\My Projects';
 const fileName = (url: string) => decodeURIComponent(url.split('/').pop() ?? url);
+const openUrl = (url: string) => window.open(url, '_blank', 'noopener');
 
-function General({ project }: { project: Project }) {
+function TaskPane({ project, shot }: { project: Project; shot?: string }) {
+  const paper = project.story?.link?.href;
+  return (
+    <aside className="explorer-tasks project-tasks">
+      <section className="is-special">
+        <h3>Project Tasks</h3>
+        <ul>
+          {project.live && (
+            <li>
+              <button onClick={() => openUrl(project.live!)}>
+                <img src="/assets/images/ie/earth.png" alt="" /> Visit the live site
+              </button>
+            </li>
+          )}
+          {project.code && (
+            <li>
+              <button onClick={() => openUrl(project.code!)}>
+                <img src="/assets/images/icons/github.png" alt="" /> View the source code
+              </button>
+            </li>
+          )}
+          {paper && (
+            <li>
+              <button onClick={() => openFile(paper)}>
+                <img src="/assets/images/icons/docViewer.png" alt="" /> {project.story!.link!.label}
+              </button>
+            </li>
+          )}
+          {shot && (
+            <li>
+              <button onClick={() => openFile(shot)}>
+                <img src="/assets/images/icons/myPics.png" alt="" /> Open this picture
+              </button>
+            </li>
+          )}
+        </ul>
+      </section>
+      <section>
+        <h3>Built With</h3>
+        <div className="project-badges">
+          {project.stack.map((s) => (
+            <span key={s}>{s}</span>
+          ))}
+        </div>
+      </section>
+      <section>
+        <h3>Other Places</h3>
+        <ul>
+          <li>
+            <button onClick={() => launch('about')}>
+              <img src="/assets/images/icons/about-me.png" alt="" /> About Owen
+            </button>
+          </li>
+          <li>
+            <button onClick={() => launch('contact')}>
+              <img src="/assets/images/icons/contact.png" alt="" /> Contact Owen
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section>
+        <h3>Details</h3>
+        <p>
+          <b>{project.name}</b>
+          <br />
+          {project.type}
+          {project.role && (
+            <>
+              <br />
+              Role: {project.role}
+            </>
+          )}
+          {project.year && (
+            <>
+              <br />
+              Year: {project.year}
+            </>
+          )}
+          {!project.code && project.codeNote && (
+            <>
+              <br />
+              {project.codeNote}
+            </>
+          )}
+        </p>
+      </section>
+    </aside>
+  );
+}
+
+/** Explorer's Filmstrip view: big preview, round prev/next buttons, a strip of thumbnails. */
+function Filmstrip({ project, index, setIndex }: { project: Project; index: number; setIndex: (i: number) => void }) {
+  const shots = project.screenshots;
+  if (!shots.length) {
+    return (
+      <div className="filmstrip-preview is-empty">
+        <img src={project.icon} alt="" width={48} height={48} />
+        <span>No preview available</span>
+      </div>
+    );
+  }
+  const step = (d: number) => setIndex((index + d + shots.length) % shots.length);
   return (
     <>
-      <div className="xp-prop-head">
-        <img src={project.icon} alt="" />
-        <input type="text" value={project.name} readOnly aria-label="Project name" />
+      <div className="filmstrip-preview" onDoubleClick={() => openFile(shots[index])}>
+        <img src={shots[index]} alt={`${project.name} screenshot ${index + 1}`} />
       </div>
-      <hr className="xp-sep" />
-      <dl className="xp-props">
-        <dt>Type of project:</dt>
-        <dd>{project.type}</dd>
-        <dt>Built with:</dt>
-        <dd>{project.stack.join(', ')}</dd>
-        <dt>Location:</dt>
-        <dd>
-          {project.code ? (
-            <a className="xp-link" href={project.code} target="_blank" rel="noreferrer">
-              {project.code.replace('https://', '')}
-            </a>
-          ) : (
-            (project.codeNote ?? 'Private')
-          )}
-        </dd>
-      </dl>
-      <hr className="xp-sep" />
-      <dl className="xp-props">
-        <dt>Description:</dt>
-        <dd>{project.summary}</dd>
-      </dl>
-      {project.story && (
+      {shots.length > 1 && (
         <>
-          <hr className="xp-sep" />
-          <dl className="xp-props">
-            <dt>Background:</dt>
-            <dd>
-              {project.story.text}{' '}
-              {project.story.link && (
-                <a
-                  className="xp-link"
-                  href={project.story.link.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    openFile(project.story!.link!.href);
-                  }}
+          <div className="filmstrip-nav">
+            <button aria-label="Previous Image" title="Previous Image" onClick={() => step(-1)}>
+              <span className="nav-arrow is-back" aria-hidden />
+            </button>
+            <button aria-label="Next Image" title="Next Image" onClick={() => step(1)}>
+              <span className="nav-arrow is-forward" aria-hidden />
+            </button>
+          </div>
+          <ul className="filmstrip-strip">
+            {shots.map((s, i) => (
+              <li key={s}>
+                <button
+                  className={i === index ? 'is-selected' : undefined}
+                  title={fileName(s)}
+                  onClick={() => setIndex(i)}
+                  onDoubleClick={() => openFile(s)}
                 >
-                  {project.story.link.label}
-                </a>
-              )}
-            </dd>
-          </dl>
+                  <img src={s} alt="" loading="lazy" draggable={false} />
+                </button>
+              </li>
+            ))}
+          </ul>
         </>
       )}
     </>
   );
 }
 
-function Features({ project }: { project: Project }) {
-  return (
-    <>
-      <p>This project includes the following features:</p>
-      <ul className="xp-listbox project-features">
-        {project.features.map((f) => (
-          <li key={f}>{f}</li>
-        ))}
-      </ul>
-    </>
-  );
-}
-
-/** Screenshots in a Picture and Fax Viewer style pane. */
-function Screenshots({ project }: { project: Project }) {
-  const [i, setI] = useState(0);
-  const shots = project.screenshots;
-  const url = shots[i];
-  return (
-    <div className="project-viewer">
-      <div className="project-viewer-image">
-        <img src={url} alt={`${project.name} screenshot ${i + 1}`} />
-      </div>
-      <div className="project-viewer-bar">
-        <button disabled={shots.length < 2} onClick={() => setI((i - 1 + shots.length) % shots.length)}>
-          Previous
-        </button>
-        <span>
-          {fileName(url)} ({i + 1} of {shots.length})
-        </span>
-        <button disabled={shots.length < 2} onClick={() => setI((i + 1) % shots.length)}>
-          Next
-        </button>
-        <button onClick={() => openFile(url)}>Open</button>
-      </div>
-    </div>
-  );
-}
-
-/** Each project as an XP Properties dialog. */
-export function ProjectViewer({ windowId, args }: AppProps) {
+/** Each project as an Explorer folder in Filmstrip view, with its story under the pictures. */
+export function ProjectViewer({ args }: AppProps) {
   const project = projects.find((p) => p.id === args?.project);
-  const close = useWindows((s) => s.close);
+  const [index, setIndex] = useState(0);
+  const isMobile = useIsMobile();
   if (!project) return <p>This project could not be found.</p>;
-
-  const tabs: Tab[] = [{ id: 'general', label: 'General', content: <General project={project} /> }];
-  if (project.features.length) tabs.push({ id: 'features', label: 'Features', content: <Features project={project} /> });
-  if (project.screenshots.length)
-    tabs.push({ id: 'shots', label: 'Screenshots', content: <Screenshots project={project} /> });
-
-  const primary = project.code ?? project.story?.link?.href;
+  const shot = project.screenshots[index];
 
   return (
-    <div className="xp-dialog">
-      <Tabs tabs={tabs} />
-      <DialogButtons>
-        {project.code && <button onClick={() => window.open(project.code, '_blank', 'noopener')}>View Code</button>}
-        {!project.code && primary && <button onClick={() => openFile(primary)}>Open Paper</button>}
-        <button onClick={() => close(windowId)}>OK</button>
-      </DialogButtons>
+    <div className="explorer project-folder">
+      <div className="explorer-menubar" aria-hidden>
+        {['File', 'Edit', 'View', 'Favorites', 'Tools', 'Help'].map((m) => (
+          <span key={m}>{m}</span>
+        ))}
+      </div>
+      <div className="explorer-address">
+        <span>Address</span>
+        <div className="explorer-address-field">
+          <img src="/assets/images/icons/projects.png" alt="" />
+          <span>
+            {PROJECTS_PATH}\{project.name}
+          </span>
+        </div>
+      </div>
+      <div className="explorer-main">
+        {!isMobile && <TaskPane project={project} shot={shot} />}
+        <div className="project-pane">
+          <Filmstrip project={project} index={index} setIndex={setIndex} />
+          <article className="project-story">
+            <h2>{project.tagline}</h2>
+            <p>{project.summary}</p>
+            {project.highlights.length > 0 && (
+              <ul>
+                {project.highlights.map((h) => (
+                  <li key={h}>{h}</li>
+                ))}
+              </ul>
+            )}
+            {project.story && <p className="project-background">{project.story.text}</p>}
+            {isMobile && (
+              <div className="project-mobile-actions">
+                {project.live && <button onClick={() => openUrl(project.live!)}>Visit site</button>}
+                {project.code && <button onClick={() => openUrl(project.code!)}>View code</button>}
+                {project.story?.link && (
+                  <button onClick={() => openFile(project.story!.link!.href)}>{project.story.link.label}</button>
+                )}
+              </div>
+            )}
+          </article>
+        </div>
+      </div>
+      <StatusBar
+        fields={[
+          shot ? `${fileName(shot)} (${index + 1} of ${project.screenshots.length})` : '0 pictures',
+          'My Projects',
+        ]}
+      />
     </div>
   );
 }
