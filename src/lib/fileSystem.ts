@@ -29,6 +29,36 @@ export const IMAGE_EXTS = ['png', 'jpg', 'jpeg', 'gif', 'svg', 'webp'];
 export const TEXT_EXTS = ['txt', 'md', 'log', 'ini', 'cfg', 'conf'];
 export const VIDEO_EXTS = ['mp4', 'webm'];
 
+/** Explorer's order: folders first, then names in natural order. */
+export const sortNodes = (nodes: FsNode[]) =>
+  [...nodes].sort(
+    (a, b) =>
+      Number(b.type === 'folder') - Number(a.type === 'folder') ||
+      a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }),
+  );
+
+let imageFolders: Map<string, FileNode[]> | undefined;
+
+/**
+ * The images in the same folder as the image at `url`, in Explorer's order, for
+ * Picture Viewer style previous/next. Empty when the URL isn't a file on the drive.
+ */
+export function folderImages(url: string): FileNode[] {
+  if (!imageFolders) {
+    imageFolders = new Map();
+    const walk = (folder: FolderNode) => {
+      const images = sortNodes(folder.children).filter(
+        // Dotfiles are "coming soon" placeholders, not photos.
+        (n): n is FileNode => n.type === 'file' && IMAGE_EXTS.includes(n.ext) && !n.name.startsWith('.'),
+      );
+      for (const img of images) imageFolders!.set(fileUrl(img), images);
+      folder.children.forEach((c) => c.type === 'folder' && walk(c));
+    };
+    walk(driveRoot);
+  }
+  return imageFolders.get(url) ?? [];
+}
+
 /** Find a folder by its path relative to `root` ('' is the root itself). */
 export function findFolder(root: FolderNode, path: string): FolderNode | undefined {
   if (!path || path === root.path) return root;

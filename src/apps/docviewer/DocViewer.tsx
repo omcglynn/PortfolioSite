@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { useDocTabs, type DocTab } from '../../store/tabs';
 import { useQuest } from '../../store/quest';
-import { IMAGE_EXTS, VIDEO_EXTS } from '../../lib/fileSystem';
+import { IMAGE_EXTS, VIDEO_EXTS, fileUrl, folderImages } from '../../lib/fileSystem';
 import { playSound, stopSound } from '../../lib/sound';
 import { profile } from '../../content/profile';
-import { useWindows } from '../../store/windows';
+import { activeWindowId, useWindows } from '../../store/windows';
 import type { AppProps } from '../types';
 
 const isBonzi = (t?: DocTab | null) => !!t && t.name.toLowerCase().includes('bonzi');
@@ -53,7 +53,7 @@ function PdfPages({ url, zoom }: { url: string; zoom: number }) {
 }
 
 export function DocViewer({ windowId }: AppProps) {
-  const { tabs, active, activate, close } = useDocTabs();
+  const { tabs, active, activate, close, replace } = useDocTabs();
   const markQuest = useQuest((s) => s.mark);
   const [zoom, setZoom] = useState(1);
   const tab = tabs.find((t) => t.url === active) ?? null;
@@ -72,6 +72,29 @@ export function DocViewer({ windowId }: AppProps) {
       playSound('bonziNo');
     };
   }, [tab?.url, markQuest]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Picture and Fax Viewer: step through the other images in the image's folder.
+  const siblings = tab && IMAGE_EXTS.includes(tab.ext) ? folderImages(tab.url) : [];
+  const index = tab ? siblings.findIndex((n) => fileUrl(n) === tab.url) : -1;
+  const canStep = siblings.length > 1 && index >= 0;
+  const step = (by: number) => {
+    if (!canStep) return;
+    const next = siblings[(index + by + siblings.length) % siblings.length];
+    replace(fileUrl(next), next.name);
+  };
+  const isActive = useWindows((s) => activeWindowId(s.windows, s.desktopFocused) === windowId);
+  useEffect(() => {
+    if (!isActive || !canStep) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (e.key === 'ArrowLeft') step(-1);
+      else if (e.key === 'ArrowRight') step(1);
+      else return;
+      e.preventDefault();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
 
   const download = () => {
     if (!tab) return;
@@ -94,6 +117,19 @@ export function DocViewer({ windowId }: AppProps) {
         <button onClick={download} disabled={!tab}>
           Download
         </button>
+        {canStep && (
+          <>
+            <button onClick={() => step(-1)} title="Previous Image (Left Arrow)">
+              <span className="nav-arrow is-back" aria-hidden /> Previous
+            </button>
+            <button onClick={() => step(1)} title="Next Image (Right Arrow)">
+              Next <span className="nav-arrow is-forward" aria-hidden />
+            </button>
+            <span className="docviewer-count">
+              {index + 1} of {siblings.length}
+            </span>
+          </>
+        )}
       </div>
       {tabs.length > 0 && (
         <div className="doc-tabs" role="tablist">

@@ -535,3 +535,9 @@ button:disabled .nav-up {
 .doc p {
   margin: 0 0 8px;
 }
+
+.docviewer-count {
+  align-self: center;
+  margin-left: 4px;
+  color: #444;
+}
