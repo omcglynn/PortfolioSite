@@ -173,9 +173,11 @@ export default function MediaPlayer({ windowId }: AppProps) {
                     <div>
                       <h2>{list.name}</h2>
                       {list.description && <p>{list.description}</p>}
-                      <p className="wmp-dim">
-                        {list.total} songs{list.tracks.length ? `, ${totalLength(list.tracks)}` : ''}
-                      </p>
+                      {list.total > 0 && (
+                        <p className="wmp-dim">
+                          {list.total} songs{list.tracks.length ? `, ${totalLength(list.tracks)}` : ''}
+                        </p>
+                      )}
                       <button onClick={() => playList(list)}>Play</button>{' '}
                       <a href={spotifyUrl('playlist', list.id)} target="_blank" rel="noopener">
                         Open in Spotify
@@ -232,7 +234,7 @@ export default function MediaPlayer({ windowId }: AppProps) {
                 <div className="wmp-playing-info">
                   <Cover src={media.kind === 'track' ? media.track.art ?? media.playlist.image : media.playlist.image} size={160} />
                   <h2>{media.kind === 'track' ? media.track.name : media.playlist.name}</h2>
-                  <p>{media.kind === 'track' ? media.track.artists : `${media.playlist.total} songs`}</p>
+                  <p>{media.kind === 'track' ? media.track.artists : media.playlist.total > 0 ? `${media.playlist.total} songs` : 'Playlist'}</p>
                   {media.kind === 'track' && <p className="wmp-dim">{media.track.album}</p>}
                 </div>
                 <div className="wmp-playing-embed">
@@ -255,7 +257,7 @@ export default function MediaPlayer({ windowId }: AppProps) {
               <div>
                 <h2>{user.name} on Spotify</h2>
                 <p>
-                  {playlists.length} public playlists{user.followers ? `, ${user.followers} followers` : ''}.
+                  {playlists.length} {playlists.length === 1 ? 'playlist' : 'playlists'}{user.followers ? `, ${user.followers} followers` : ''}.
                 </p>
                 <p>
                   <a href={user.url} target="_blank" rel="noopener">
