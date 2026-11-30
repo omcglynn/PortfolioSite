@@ -1,5 +1,6 @@
 import { useEffect, type ReactNode } from 'react';
 import { useSystem } from '../store/system';
+import { restartFresh } from '../lib/restart';
 import { LogOffIcon, RestartIcon, TurnOffIcon } from './SessionIcons';
 
 function SessionButton({ icon, label, onClick, disabled }: { icon: ReactNode; label: string; onClick?: () => void; disabled?: boolean }) {
@@ -31,7 +32,7 @@ export function SessionScreens() {
 
   if (screen === 'shutdown') {
     return (
-      <div className="shutdown-screen" onClick={() => setScreen('desktop')}>
+      <div className="shutdown-screen" onClick={restartFresh}>
         <p>It is now safe to turn off your computer.</p>
         <small>Click anywhere to turn it back on.</small>
       </div>
@@ -58,7 +59,7 @@ export function SessionScreens() {
             <>
               <SessionButton icon={<LogOffIcon size={32} />} label="Stand By" disabled />
               <SessionButton icon={<TurnOffIcon size={32} />} label="Turn Off" onClick={() => setScreen('shutdown')} />
-              <SessionButton icon={<RestartIcon size={32} />} label="Restart" onClick={() => window.location.reload()} />
+              <SessionButton icon={<RestartIcon size={32} />} label="Restart" onClick={restartFresh} />
             </>
           )}
         </div>
