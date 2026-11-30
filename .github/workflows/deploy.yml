@@ -1,0 +1,43 @@
+name: Deploy to GitHub Pages
+
+# Builds the site and publishes dist/ to the gh-pages branch, which is what
+# GitHub Pages already serves owenmc.me from. Pull requests only build.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  # Weekly rebuild so the Media Player picks up new Spotify playlists.
+  schedule:
+    - cron: '0 12 * * 1'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Snapshot owen's public Spotify playlists. Skips quietly when the secrets aren't set.
+      - run: npm run spotify
+        env:
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+      - run: npm run build
+      - name: Publish to gh-pages
+        if: github.event_name != 'pull_request'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          cname: owenmc.me

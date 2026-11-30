@@ -1,0 +1,21 @@
+{
+  "fetchedAt": "2026-11-30T20:06:25.875Z",
+  "user": {
+    "id": "owenemcg",
+    "name": "owenemcg",
+    "image": null,
+    "followers": 0,
+    "url": "https://open.spotify.com/user/owenemcg"
+  },
+  "playlists": [
+    {
+      "id": "2galxqwR4PgEANtxEhmrkj",
+      "name": "nyeah",
+      "description": "",
+      "owner": "owen",
+      "image": "https://mosaic.scdn.co/640/ab67616d00001e02468315210da62a4ffda72430ab67616d00001e02bc69e073d326becac03d3cfaab67616d00001e02cafba2edd21f698aae6d7047ab67616d00001e02ee0d0dce888c6c8a70db6e8b",
+      "total": 0,
+      "tracks": []
+    }
+  ]
+}

@@ -1,23 +1,44 @@
-# Windows XP Portfolio Site
+# Windows XP Portfolio
 
-## Project Overview
-This project is a portfolio website that authentically simulates the Windows XP desktop environment. It features draggable and resizable windows, desktop icons, a taskbar, and a contact form—all styled to match the classic XP look and feel. The site is fully interactive, persistent, and mobile responsive, providing a nostalgic yet modern showcase for your work and contact information.
+Owen McGlynn's portfolio, built as a Windows XP desktop in the browser. Live at [owenmc.me](https://owenmc.me).
 
-## Purpose
-The purpose of this project is to provide a unique, memorable, and interactive way to present my professional background, projects, and contact information. By emulating the Windows XP desktop, I tried to offer visitors a playful and engaging experience that stands out from traditional portfolio sites.
+## Stack
 
-## Technologies Used
-- **HTML5**: Semantic structure and content
-- **CSS3**: Custom Windows XP theming, responsive design, and UI effects
-- **JavaScript (ES6+)**: Window management, drag-and-drop, resizing, localStorage persistence, and interactivity
+- React + TypeScript + Vite
+- [XP.css](https://github.com/botoxparty/xp.css) for window chrome and form controls
+- [Zustand](https://github.com/pmndrs/zustand) for window state (saved to localStorage)
+- [react-rnd](https://github.com/bokuweb/react-rnd) for dragging and resizing
 
-## Main Features
-- **Authentic Windows XP UI**: Desktop icons, taskbar, windows, and controls
-- **Draggable & Resizable Windows**: About, Projects, and Contact windows can be moved and resized
-- **Desktop Icons**: Open windows by double-clicking XP-style icons
-- **Taskbar**: Shows open windows and a real-time clock
-- **Contact Form**: XP-styled form that opens your email client
-- **Persistent Layout**: Remembers window and icon positions/sizes using localStorage
-- **Mobile Responsive**: Adapts layout and disables dragging for touch devices
-- **Customizable Assets**: Swap out icons, background, and content easily
----
+## Layout
+
+```
+src/
+  apps/          one component per program, plus registry.ts that lists them
+  components/    the shell: Desktop, Window, Taskbar, Start menu, Clock
+  content/       everything you'd edit to change what the site says
+  lib/launch.ts  open an app or shortcut from anywhere
+  store/         window manager state
+scripts/
+  generate-file-system.mjs   builds the virtual C: drive from public/assets
+  optimize-photos.mjs        converts photos to WebP + thumbnails
+public/assets/   documents, photos, icons, sounds, fonts
+```
+
+## Common edits
+
+- **Change bio, links or skills:** `src/content/profile.ts`
+- **Add a project:** add an entry to `src/content/projects.ts`. It shows up on the desktop and in the Start menu automatically.
+- **Add photos:** drop JPG/PNG files into `public/assets/My Pictures/<album>/` and run `npm run photos`.
+- **Add a program:** create `src/apps/<id>/` with the component and a `manifest.ts` that default-exports `defineApp({...})` (see `src/apps/types.ts`). The registry finds it automatically, the component is lazy-loaded on first open, and the manifest's `shortcuts` put it on the desktop and in the Start menu. No shared file needs editing.
+- **Add something that floats over the desktop** (easter eggs, screens): drop a component with a default export into `src/components/overlays/`. **Tray icons** go in `src/components/tray/`. Both are mounted automatically.
+- **Desktop hooks:** `src/store/desktop.ts` (wallpaper override, right-click handler) and `src/store/system.ts` (blue screen, Log Off / Turn Off, login screen state).
+
+## Scripts
+
+```
+npm run dev       # local dev server
+npm run build     # type-check and build to dist/
+npm run preview   # serve the built site
+```
+
+Pushing to `main` builds and publishes to the `gh-pages` branch through GitHub Actions.

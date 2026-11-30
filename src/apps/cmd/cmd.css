@@ -1,0 +1,141 @@
+/* Command Prompt and the Clause CLI. Console colors come from inline styles (COLOR command). */
+
+.cmd {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--xp-font-mono);
+  font-size: 12px;
+  line-height: 14px;
+  cursor: text;
+}
+
+.cmd-screen {
+  flex: 1;
+  min-height: 0;
+  overflow-y: scroll;
+  padding: 2px 4px;
+}
+
+.cmd-line {
+  white-space: pre-wrap;
+  word-break: break-all;
+  min-height: 14px;
+}
+
+.cmd-field {
+  position: relative;
+}
+
+/* The real input is invisible; the text and underscore caret above it are what you see. */
+.cmd-input {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 14px;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  opacity: 0;
+  font-size: 16px; /* stops iOS zooming in on focus */
+  color: transparent;
+  background: transparent;
+  caret-color: transparent;
+}
+
+.cmd-caret {
+  position: relative;
+}
+
+.cmd-caret::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1px;
+  height: 2px;
+  background: currentColor;
+  animation: cmd-blink 1.06s steps(1) infinite;
+}
+
+.cmd-caret.is-block::after {
+  top: 0;
+  bottom: 0;
+  height: auto;
+  mix-blend-mode: difference;
+}
+
+@keyframes cmd-blink {
+  50% {
+    visibility: hidden;
+  }
+}
+
+/* ---------- Clause ---------- */
+
+.cmd .c-crab {
+  color: #b5503f; /* owen's muted brick red */
+}
+
+/* The mascot: rows sit flush so the half-blocks read as one pixel sprite. */
+.cmd .cmd-line.clause-art {
+  min-height: 0;
+  line-height: 1;
+  white-space: pre;
+  overflow: hidden;
+}
+.cmd .c-dim {
+  color: #8a8a8a;
+}
+.cmd .c-ok {
+  color: #4ec94e;
+}
+.cmd .c-white {
+  color: #f0f0f0;
+}
+.cmd .c-bold {
+  font-weight: bold;
+}
+
+/* Answers wrap under their own text, not under the bullet. */
+.cmd.is-clause .cmd-line {
+  padding-left: 2ch;
+  text-indent: -2ch;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+.cmd .cmd-line.clause-box {
+  max-width: 56ch;
+  padding: 0 1ch 0 3ch;
+  text-indent: -2ch;
+  border-left: 1px solid #b5503f;
+  border-right: 1px solid #b5503f;
+}
+.cmd .cmd-line.clause-box.is-top {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid #b5503f;
+  border-radius: 4px 4px 0 0;
+}
+.cmd .cmd-line.clause-box.is-bottom {
+  padding-bottom: 4px;
+  border-bottom: 1px solid #b5503f;
+  border-radius: 0 0 4px 4px;
+  margin-bottom: 4px;
+}
+
+.clause-input {
+  margin-top: 4px;
+  padding: 3px 6px;
+  border: 1px solid #6a6a6a;
+  border-radius: 4px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.clause-hint {
+  margin-bottom: 2px;
+}

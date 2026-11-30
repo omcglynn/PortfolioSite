@@ -1,0 +1,3 @@
+/* XP.css goes in its own cascade layer so every un-layered rule in this project
+   wins over its global element selectors (button, fieldset, h1...). */
+@import "xp.css/dist/XP.css" layer(xp);
