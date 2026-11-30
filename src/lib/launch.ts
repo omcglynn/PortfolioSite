@@ -7,7 +7,7 @@ import { TEXT_EXTS } from './fileSystem';
 import { isMobileNow } from './useIsMobile';
 
 /** Open (or focus) an app window. Use this rather than calling the store directly. */
-export function launch(appId: string, args?: Record<string, string>) {
+export function launch(appId: string, args?: Record<string, string>, position?: { x: number; y: number }) {
   const app = apps[appId];
   if (!app) {
     console.warn(`Unknown app "${appId}"`);
@@ -24,6 +24,7 @@ export function launch(appId: string, args?: Record<string, string>) {
     width: app.width,
     height: app.height,
     maximized: isMobileNow(),
+    position,
   });
   useQuest.getState().markOpened(id);
 }

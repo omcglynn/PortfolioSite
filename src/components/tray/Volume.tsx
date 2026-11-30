@@ -98,13 +98,6 @@ function QuestBalloon() {
     return () => clearTimeout(t);
   }, [login]);
 
-  // XP balloons time out on their own.
-  useEffect(() => {
-    if (!show) return;
-    const t = setTimeout(() => setShow(false), 12000);
-    return () => clearTimeout(t);
-  }, [show]);
-
   if (!show) return null;
   return (
     <div

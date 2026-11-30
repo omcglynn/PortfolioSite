@@ -1,13 +1,14 @@
 /**
- * Restart / turn back on: reload the site as a fresh session. Open windows and
- * document tabs are forgotten and the Welcome screen shows again. Things the
- * visitor chose or earned stay: quest progress, volume, wallpaper, icon spots.
+ * Restart / turn back on: reset the whole site to how a first-time visitor sees
+ * it. Windows, tabs, icon positions, quest progress, sound, wallpaper and game
+ * settings are all cleared, and the Welcome screen shows again.
  */
-const SESSION_STATE = ['xp-portfolio:windows', 'xp-portfolio:docviewer', 'xp-portfolio:notepad'];
 
 export function restartFresh() {
   try {
-    SESSION_STATE.forEach((k) => localStorage.removeItem(k));
+    Object.keys(localStorage)
+      .filter((k) => k.startsWith('xp-portfolio:'))
+      .forEach((k) => localStorage.removeItem(k));
     sessionStorage.clear();
   } catch {
     /* storage blocked: a plain reload is the best we can do */

@@ -28,6 +28,8 @@ export interface OpenRequest {
   width: number;
   height: number;
   maximized?: boolean;
+  /** Where to put a new window, instead of the usual cascade. */
+  position?: { x: number; y: number };
 }
 
 interface WindowStore {
@@ -101,6 +103,7 @@ export const useWindows = create<WindowStore>()(
               icon: req.icon,
               args: req.args,
               ...placement(s.windows.length, req.width, req.height),
+              ...req.position,
               z: s.nextZ,
               minimized: false,
               maximized: req.maximized ?? false,

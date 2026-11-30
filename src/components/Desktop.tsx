@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useWindows } from '../store/windows';
 import { launch } from '../lib/launch';
+import { apps } from '../apps/registry';
 import { Window } from './Window';
 import { DesktopIcons } from './DesktopIcons';
 import { Taskbar } from './Taskbar';
@@ -20,9 +21,17 @@ export function Desktop() {
 
   // Like the original site, every visit opens with the quest, contact form and
   // About window on top (restored and brought forward if they were already open).
+  // They cascade down from the right edge so the desktop icons stay visible.
   useEffect(() => {
-    if (window.innerWidth > 768) ['quest', 'contact'].forEach((id) => launch(id));
-    launch('about');
+    if (window.innerWidth <= 768) {
+      launch('about');
+      return;
+    }
+    ['quest', 'contact', 'about'].forEach((id, i) => {
+      const width = Math.min(apps[id]?.width ?? 400, window.innerWidth - 16);
+      const x = Math.max(0, window.innerWidth - width - 16 - i * 28);
+      launch(id, undefined, { x, y: 16 + i * 28 });
+    });
   }, []);
 
   return (
