@@ -72,11 +72,13 @@ async function main() {
   for (const p of listed) {
     let tracks = [];
     try {
-      const page = await api(
-        `playlists/${p.id}/tracks?limit=${MAX_TRACKS}&fields=items(track(id,name,duration_ms,explicit,artists(name),album(name,images)))`,
+      const fields = 'items(track(id,name,duration_ms,artists(name),album(name,images)),item(id,name,duration_ms,artists(name),album(name,images)))';
+      // Spotify moved playlist contents from /tracks to /items; try the newer path first.
+      const page = await api(`playlists/${p.id}/items?limit=${MAX_TRACKS}`).catch(() =>
+        api(`playlists/${p.id}/tracks?limit=${MAX_TRACKS}&fields=${fields}`),
       );
       tracks = page.items
-        .map((i) => i.track)
+        .map((i) => i.track ?? i.item)
         .filter((t) => t && t.id)
         .map((t) => ({
           id: t.id,
