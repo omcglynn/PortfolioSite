@@ -10,9 +10,9 @@ export const PAD_Y = 8;
 const SYSTEM_APPS = new Set(['quest', 'explorer', 'recyclebin', 'about', 'contact']);
 
 /**
- * Which group an icon belongs to. Owen's own stuff (system folders, About, Contact)
- * fills the left columns, programs come next, and projects line the right edge so
- * they read as their own set.
+ * Which group an icon belongs to. Projects come first, in the top-left columns where
+ * visitors look first, then a blank column, then system folders (with About and
+ * Contact), then programs.
  */
 export function iconGroup(s: Shortcut): 'system' | 'programs' | 'projects' {
   if ('app' in s && s.app === 'project') return 'projects';
@@ -75,8 +75,9 @@ export function layoutIcons(
   };
 
   const by = (g: ReturnType<typeof iconGroup>) => shortcuts.filter((s) => iconGroup(s) === g);
-  const next = place(by('system'), 0, 1);
+  // The blank column after projects sets them apart from everything else.
+  const afterProjects = place(by('projects'), 0, 1);
+  const next = place(by('system'), afterProjects === 0 ? 0 : afterProjects + 1, 1);
   place(by('programs'), next, 1);
-  place(by('projects'), cols - 1, -1);
   return cells;
 }

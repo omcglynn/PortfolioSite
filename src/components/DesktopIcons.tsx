@@ -86,8 +86,7 @@ export function DesktopIcons({ selected, onSelect }: { selected: string | null; 
     const from = cells.get(drag.label);
     // Dropping onto another icon swaps the two.
     const other = [...cells].find(([label, c]) => label !== drag.label && c.col === target.col && c.row === target.row);
-    if (other && from) move(other[0], from);
-    move(drag.label, target);
+    move(cells, { [drag.label]: target, ...(other && from ? { [other[0]]: from } : {}) });
   };
 
   return (
