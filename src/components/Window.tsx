@@ -3,6 +3,7 @@ import { Rnd } from 'react-rnd';
 import { apps, appComponent } from '../apps/registry';
 import { activeWindowId, useWindows, type WindowState } from '../store/windows';
 import { useIsMobile } from '../lib/useIsMobile';
+import { WindowErrorBoundary } from './WindowErrorBoundary';
 
 export function Window({ win }: { win: WindowState }) {
   const isActive = useWindows((s) => activeWindowId(s.windows, s.desktopFocused) === win.id);
@@ -13,9 +14,11 @@ export function Window({ win }: { win: WindowState }) {
 
   const App = appComponent(win.appId);
   const body = (
-    <Suspense fallback={<div className="app-loading" />}>
-      <App windowId={win.id} args={win.args} />
-    </Suspense>
+    <WindowErrorBoundary title={win.title} onClose={() => close(win.id)}>
+      <Suspense fallback={<div className="app-loading" />}>
+        <App windowId={win.id} args={win.args} />
+      </Suspense>
+    </WindowErrorBoundary>
   );
 
   if (app.frameless) {

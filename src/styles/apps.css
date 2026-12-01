@@ -541,3 +541,21 @@ button:disabled .nav-up {
   margin-left: 4px;
   color: #444;
 }
+
+/* ---------- A program that crashed (WindowErrorBoundary) ---------- */
+
+.app-error {
+  padding: 14px 16px;
+  background: var(--xp-face);
+  height: 100%;
+}
+
+.app-error p {
+  margin: 0 0 10px;
+}
+
+.app-error-buttons {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
