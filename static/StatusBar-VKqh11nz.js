@@ -1,1 +1,0 @@
-import{c as e}from"./index-dtrHeyJ-.js";var t=e();function n({fields:e}){return(0,t.jsx)(`div`,{className:`status-bar`,children:e.map((e,n)=>(0,t.jsx)(`p`,{className:`status-bar-field`,children:e},n))})}export{n as t};
