@@ -14,7 +14,13 @@ const L = (t: string, c?: string): Line => [{ t, c }];
 const toLine = (l: string | Line): Line => (typeof l === 'string' ? L(l) : l);
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
-const BANNER: Line[] = [L(VERSION), L('(C) Copyright 1985-2001 Microsoft Corp.'), L('')];
+const BANNER: Line[] = [
+  L(VERSION),
+  L('(C) Copyright 1985-2001 Microsoft Corp.'),
+  L(''),
+  L('Type HELP to see a list of available commands.'),
+  L(''),
+];
 
 /** Rows drawn inside the rounded welcome box (a CSS border, so it survives narrow phones). */
 function boxed(rows: Line[]): Line[] {
