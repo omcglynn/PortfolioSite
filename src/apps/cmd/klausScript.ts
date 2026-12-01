@@ -3,7 +3,7 @@ import { projects, type Project } from '../../content/projects';
 import { launch, openFile } from '../../lib/launch';
 
 /**
- * Everything `clause` can say. It's a scripted parody, not a model: keyword intents, canned
+ * Everything `klaus` can say. It's a scripted parody, not a model: keyword intents, canned
  * answers built from profile.ts / projects.ts (never restated here), and a window to open.
  */
 export interface ToolCall {
@@ -185,7 +185,7 @@ const INTENTS: Intent[] = [
     keys: ['hi', 'hello', 'hey', 'yo', 'sup', 'howdy', 'greetings'],
     reply: () => ({
       tools: [],
-      answer: [`Hey! I'm Clause, a crab who knows a suspicious amount about ${profile.name}.`, 'Ask me about ' + TOPICS.slice(0, 4).join(', ') + '.'],
+      answer: [`Hey! I'm Klaus, a crab who knows a suspicious amount about ${profile.name}.`, 'Ask me about ' + TOPICS.slice(0, 4).join(', ') + '.'],
     }),
   },
   {
@@ -200,7 +200,7 @@ const INTENTS: Intent[] = [
     }),
   },
   {
-    keys: ['crab', 'clause', 'you', 'claws', 'real', 'ai', 'model'],
+    keys: ['crab', 'klaus', 'clause', 'you', 'claws', 'real', 'ai', 'model'],
     reply: () => ({
       tools: [],
       answer: [

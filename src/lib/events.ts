@@ -9,7 +9,7 @@ export interface XpEvents {
   'minesweeper:won': { difficulty?: string; seconds?: number };
   /** CMD (cmd track) emits this for every command line the visitor runs, after it is parsed. */
   'cmd:command': { command: string; args: string[] };
-  /** CMD emits this when the visitor enters the `clause` CLI and for each prompt sent inside it. */
+  /** CMD emits this when the visitor enters the `klaus` CLI (event names kept from its old name, clause) and for each prompt sent inside it. */
   'clause:open': Record<string, never>;
   'clause:prompt': { text: string };
 }
