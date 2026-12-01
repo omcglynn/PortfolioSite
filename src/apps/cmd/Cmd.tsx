@@ -5,7 +5,7 @@ import { emit } from '../../lib/events';
 import type { AppProps } from '../types';
 import { PALETTE, VERSION, execute, parse, type Ctx, type Line } from './commands';
 import { HOME, formatPath, nodeAt, resolvePath } from './vfs';
-import { CRAB, SLASH_COMMANDS, SPINNER_GLYPHS, SPINNER_VERBS, helpReply, replyFor, type Reply } from './clauseScript';
+import { CRAB, SLASH_COMMANDS, SPINNER_GLYPHS, SPINNER_VERBS, helpReply, replyFor, type Reply } from './klausScript';
 import './cmd.css';
 
 const CMD_TITLE = 'C:\\WINDOWS\\system32\\cmd.exe';
@@ -20,16 +20,16 @@ const BANNER: Line[] = [L(VERSION), L('(C) Copyright 1985-2001 Microsoft Corp.')
 function boxed(rows: Line[]): Line[] {
   return rows.map((r, i) => {
     const edge = i === 0 ? ' is-top' : i === rows.length - 1 ? ' is-bottom' : '';
-    return [{ t: '', line: `clause-box${edge}` }, ...r];
+    return [{ t: '', line: `klaus-box${edge}` }, ...r];
   });
 }
 
-function clauseWelcome(cwd: string[]): Line[] {
+function klausWelcome(cwd: string[]): Line[] {
   return [
     L(''),
-    ...CRAB.map((r) => [{ t: r, c: 'c-crab', line: 'clause-art' }]),
+    ...CRAB.map((r) => [{ t: r, c: 'c-crab', line: 'klaus-art' }]),
     ...boxed([
-      [{ t: '✻ ', c: 'c-crab' }, { t: 'Welcome to ', c: '' }, { t: 'Clause Code', c: 'c-bold' }, { t: '!' }],
+      [{ t: '✻ ', c: 'c-crab' }, { t: 'Welcome to ', c: '' }, { t: 'Klaus Code', c: 'c-bold' }, { t: '!' }],
       L(''),
       L('  /help for help, /exit to go back to cmd', 'c-dim'),
       L(''),
@@ -45,7 +45,7 @@ function clauseWelcome(cwd: string[]): Line[] {
   ];
 }
 
-type Mode = 'cmd' | 'clause';
+type Mode = 'cmd' | 'klaus';
 interface Pending {
   prompt: string;
   yes: () => void;
@@ -67,7 +67,7 @@ export default function Cmd({ windowId }: AppProps) {
   const [pending, setPending] = useState<Pending | null>(null);
   const [spinner, setSpinner] = useState<Spinner | null>(null);
 
-  const history = useRef<Record<Mode, string[]>>({ cmd: [], clause: [] });
+  const history = useRef<Record<Mode, string[]>>({ cmd: [], klaus: [] });
   const histIdx = useRef(-1);
   const tabState = useRef<{ base: string; matches: string[]; i: number } | null>(null);
   const cwdRef = useRef(cwd);
@@ -80,7 +80,7 @@ export default function Cmd({ windowId }: AppProps) {
 
   const out = useCallback((...ls: (string | Line)[]) => setLines((prev) => [...prev, ...ls.map(toLine)]), []);
 
-  useEffect(() => setTitle(windowId, mode === 'clause' ? `${CMD_TITLE} - clause` : CMD_TITLE), [mode, windowId, setTitle]);
+  useEffect(() => setTitle(windowId, mode === 'klaus' ? `${CMD_TITLE} - klaus` : CMD_TITLE), [mode, windowId, setTitle]);
 
   useLayoutEffect(() => {
     const el = screenRef.current;
@@ -97,9 +97,9 @@ export default function Cmd({ windowId }: AppProps) {
     inputRef.current?.focus({ preventScroll: true });
   }, [busy, mode]);
 
-  const enterClause = useCallback(() => {
-    setMode('clause');
-    setLines((prev) => [...prev, ...clauseWelcome(cwdRef.current)]);
+  const enterKlaus = useCallback(() => {
+    setMode('klaus');
+    setLines((prev) => [...prev, ...klausWelcome(cwdRef.current)]);
     emit('clause:open', {});
   }, []);
 
@@ -121,7 +121,7 @@ export default function Cmd({ windowId }: AppProps) {
       out(...parts.slice(0, -1));
       setPending({ prompt: parts[parts.length - 1], yes, no });
     },
-    enterClause,
+    enterKlaus,
     shutdown: async () => {
       out('Windows is shutting down...');
       await sleep(1200);
@@ -157,10 +157,10 @@ export default function Cmd({ windowId }: AppProps) {
     } finally {
       setBusy(false);
     }
-    if (!cleared && name !== 'clause') out('');
+    if (!cleared && name !== 'klaus' && name !== 'clause') out('');
   }
 
-  async function runClause(text: string) {
+  async function runKlaus(text: string) {
     const t = text.trim();
     out([{ t: '> ', c: 'c-dim' }, { t, c: 'c-dim' }], '');
     if (!t) return;
@@ -170,7 +170,7 @@ export default function Cmd({ windowId }: AppProps) {
         setMode('cmd');
         return;
       }
-      if (cmd === '/clear') return setLines(clauseWelcome(cwdRef.current));
+      if (cmd === '/clear') return setLines(klausWelcome(cwdRef.current));
       if (cmd === '/cost') return answer({ tools: [], answer: ['Total cost: $0.00', 'Total duration (API): 0s (there is no API)', 'Total code changes: 0 lines (I only open windows)'] });
       if (cmd === '/model') return answer({ tools: [], answer: ['Current model: crab-1-scripted (sideways)'] });
       if (cmd === '/help') return answer(helpReply());
@@ -207,7 +207,7 @@ export default function Cmd({ windowId }: AppProps) {
       const h = history.current[mode];
       if (h[h.length - 1] !== line) h.push(line);
     }
-    if (mode === 'clause') void runClause(line);
+    if (mode === 'klaus') void runKlaus(line);
     else void runCmd(line);
   }
 
@@ -267,7 +267,7 @@ export default function Cmd({ windowId }: AppProps) {
     } else if (e.key === 'c' && e.ctrlKey && !window.getSelection()?.toString()) {
       e.preventDefault();
       if (busy) return;
-      if (mode === 'clause') out([{ t: '> ', c: 'c-dim' }, { t: input, c: 'c-dim' }], L('(To exit, type /exit)', 'c-dim'), '');
+      if (mode === 'klaus') out([{ t: '> ', c: 'c-dim' }, { t: input, c: 'c-dim' }], L('(To exit, type /exit)', 'c-dim'), '');
       else out(promptText + input + '^C');
       setPending(null);
       setInput('');
@@ -289,13 +289,13 @@ export default function Cmd({ windowId }: AppProps) {
   const field = (
     <span className="cmd-field">
       {before}
-      <span className={`cmd-caret${mode === 'clause' ? ' is-block' : ''}`}>{at}</span>
+      <span className={`cmd-caret${mode === 'klaus' ? ' is-block' : ''}`}>{at}</span>
       {after}
       <input
         ref={inputRef}
         className="cmd-input"
         value={input}
-        aria-label={mode === 'clause' ? 'Ask Clause' : 'Command'}
+        aria-label={mode === 'klaus' ? 'Ask Klaus' : 'Command'}
         autoCapitalize="off"
         autoComplete="off"
         autoCorrect="off"
@@ -314,7 +314,7 @@ export default function Cmd({ windowId }: AppProps) {
 
   return (
     <div
-      className={`cmd${mode === 'clause' ? ' is-clause' : ''}`}
+      className={`cmd${mode === 'klaus' ? ' is-klaus' : ''}`}
       style={{ background: PALETTE[bg], color: PALETTE[fg] }}
       onMouseUp={focusInput}
     >
@@ -346,13 +346,13 @@ export default function Cmd({ windowId }: AppProps) {
             {field}
           </div>
         )}
-        {mode === 'clause' && (
+        {mode === 'klaus' && (
           <>
-            <div className={`clause-input${busy ? ' is-busy' : ''}`}>
+            <div className={`klaus-input${busy ? ' is-busy' : ''}`}>
               <span className="c-dim">{'> '}</span>
               {busy ? <span className="c-dim">&nbsp;</span> : field}
             </div>
-            <div className="cmd-line c-dim clause-hint">  /help for help · /exit to return to cmd</div>
+            <div className="cmd-line c-dim klaus-hint">  /help for help · /exit to return to cmd</div>
           </>
         )}
       </div>

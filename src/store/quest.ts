@@ -85,7 +85,7 @@ export function questItems(s: Pick<QuestStore, 'opened' | 'flags'>): QuestItem[]
     { group: 'Explore', label: 'Change the wallpaper', done: !!f.wallpaper },
     { group: 'Explore', label: 'Mute the PC', done: !!f.mute },
     { group: 'Apps', label: 'Open Command Prompt', done: !!f.cmd },
-    { group: 'Apps', label: 'Talk to Clause in CMD', done: !!f.clause },
+    { group: 'Apps', label: 'Talk to Klaus in CMD', done: !!f.clause },
     { group: 'Apps', label: 'Win a game of Minesweeper', done: !!f.minesweeper },
     { group: 'Secrets', label: 'Trigger the BSOD', done: !!f.bsod, egg: 'bsod', hint: 'My Network Places is not as stable as it looks.' },
     { group: 'Secrets', label: 'Find a Buddy', done: !!f.buddy, egg: 'bonziBuddy', hint: 'Someone got thrown in the Recycle Bin.' },

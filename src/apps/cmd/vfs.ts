@@ -66,7 +66,7 @@ export const drive: VDir = dir('C:', [
   dir('Program Files', [
     dir('Internet Explorer', [file('iexplore.exe', { program: 'iexplore' })]),
     dir('Windows Media Player', [file('wmplayer.exe', { program: 'wmplayer' })]),
-    dir('Clause', [file('clause.exe', { program: 'clause' }), file('README.txt', { size: 1_337 })]),
+    dir('Klaus', [file('klaus.exe', { program: 'klaus' }), file('README.txt', { size: 1_337 })]),
   ]),
   dir('RECYCLER', recycleBinRoot.children.filter(visible).map(fromFs)),
   dir('WINDOWS', [

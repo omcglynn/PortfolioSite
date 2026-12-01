@@ -1,4 +1,4 @@
-/* Command Prompt and the Clause CLI. Console colors come from inline styles (COLOR command). */
+/* Command Prompt and the Klaus CLI. Console colors come from inline styles (COLOR command). */
 
 .cmd {
   position: relative;
@@ -73,14 +73,14 @@
   }
 }
 
-/* ---------- Clause ---------- */
+/* ---------- Klaus ---------- */
 
 .cmd .c-crab {
   color: #b5503f; /* owen's muted brick red */
 }
 
 /* The mascot: rows sit flush so the half-blocks read as one pixel sprite. */
-.cmd .cmd-line.clause-art {
+.cmd .cmd-line.klaus-art {
   min-height: 0;
   line-height: 1;
   white-space: pre;
@@ -100,34 +100,34 @@
 }
 
 /* Answers wrap under their own text, not under the bullet. */
-.cmd.is-clause .cmd-line {
+.cmd.is-klaus .cmd-line {
   padding-left: 2ch;
   text-indent: -2ch;
   word-break: normal;
   overflow-wrap: anywhere;
 }
 
-.cmd .cmd-line.clause-box {
+.cmd .cmd-line.klaus-box {
   max-width: 56ch;
   padding: 0 1ch 0 3ch;
   text-indent: -2ch;
   border-left: 1px solid #b5503f;
   border-right: 1px solid #b5503f;
 }
-.cmd .cmd-line.clause-box.is-top {
+.cmd .cmd-line.klaus-box.is-top {
   margin-top: 4px;
   padding-top: 4px;
   border-top: 1px solid #b5503f;
   border-radius: 4px 4px 0 0;
 }
-.cmd .cmd-line.clause-box.is-bottom {
+.cmd .cmd-line.klaus-box.is-bottom {
   padding-bottom: 4px;
   border-bottom: 1px solid #b5503f;
   border-radius: 0 0 4px 4px;
   margin-bottom: 4px;
 }
 
-.clause-input {
+.klaus-input {
   margin-top: 4px;
   padding: 3px 6px;
   border: 1px solid #6a6a6a;
@@ -136,6 +136,6 @@
   word-break: break-all;
 }
 
-.clause-hint {
+.klaus-hint {
   margin-bottom: 2px;
 }

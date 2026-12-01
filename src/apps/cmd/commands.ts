@@ -23,7 +23,7 @@ export interface Ctx {
   setTitle: (t: string) => void;
   /** Ask a (Y/N) question; the next line typed answers it. */
   confirm: (question: string, yes: () => void, no?: () => void) => void;
-  enterClause: () => void;
+  enterKlaus: () => void;
   shutdown: () => Promise<void>;
   sleep: (ms: number) => Promise<void>;
 }
@@ -119,8 +119,8 @@ function openNode(node: VFile, path: string[], ctx: Ctx): boolean {
     return true;
   }
   if (node.program) {
-    const p = node.program === 'clause' ? undefined : findProgram(node.program);
-    if (node.program === 'clause') ctx.enterClause();
+    const p = node.program === 'klaus' ? undefined : findProgram(node.program);
+    if (node.program === 'klaus') ctx.enterKlaus();
     else if (p) p.run();
     else ctx.out(`Windows cannot find '${formatPath(path)}'. Make sure you typed the name correctly, and then try again.`);
     return true;
@@ -170,9 +170,9 @@ export const COMMANDS: Record<string, Command> = {
       ctx.setCwd(hit.path);
     },
   },
-  clause: {
-    help: 'Starts Clause Code, a scripted crab who answers questions about Owen.',
-    run: (_a, _r, ctx) => ctx.enterClause(),
+  klaus: {
+    help: 'Starts Klaus Code, a scripted crab who answers questions about Owen.',
+    run: (_a, _r, ctx) => ctx.enterKlaus(),
   },
   cls: { help: 'Clears the screen.', run: (_a, _r, ctx) => ctx.clear() },
   color: {
@@ -380,7 +380,7 @@ export const COMMANDS: Record<string, Command> = {
       }
       if (node.shortcut) return ctx.out('L\u0000\u0000\u0000\u0001\u0014\u0002\u0000 (it is a shortcut; START it instead)');
       if (node.ext === 'exe' || node.ext === 'dll') return ctx.out('MZ\u0090\u0000\u0003\u0000\u0000\u0000\u0004\u0000\u0000\u0000\u00ff\u00ffThis program cannot be run in DOS mode.');
-      if (node.name === 'README.txt') return ctx.out('Clause Code', '', 'Type CLAUSE at the prompt to start it. Type /exit to come back.');
+      if (node.name === 'README.txt') return ctx.out('Klaus Code', '', 'Type KLAUS at the prompt to start it. Type /exit to come back.');
       if (node.name === 'boot.ini') return ctx.out('[boot loader]', 'timeout=30', 'default=multi(0)disk(0)rdisk(0)partition(1)\\WINDOWS', '[operating systems]', 'multi(0)disk(0)rdisk(0)partition(1)\\WINDOWS="Owen\'s Portfolio XP" /fastdetect');
       if (node.name === 'win.ini') return ctx.out('; for 16-bit app support', '[fonts]', '[extensions]', '[mci extensions]', '[files]', '[Mail]', 'MAPI=1');
       ctx.out('');
@@ -451,7 +451,8 @@ export async function execute(line: string, ctx: Ctx) {
     if (name === 'c:') return;
     return ctx.out(name === 'a:' ? 'The device is not ready.' : 'The system cannot find the drive specified.');
   }
-  const cmd = COMMANDS[name];
+  // The CLI's old name still works, but HELP only lists KLAUS.
+  const cmd = COMMANDS[name === 'clause' ? 'klaus' : name];
   if (cmd) {
     if (args[0] === '/?') return helpFor(name, ctx);
     return cmd.run(args, rest, ctx);
