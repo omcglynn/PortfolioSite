@@ -3,10 +3,7 @@
     "title": "Owen McGlynn - Portfolio",
     "description": "Owen McGlynn's portfolio, built as a Windows XP desktop.",
     "defaultWallpaper": "bliss",
-    "balloon": {
-      "title": "New quest items available",
-      "body": "There's more to find on Owen's PC.\nClick here to open the checklist."
-    },
+    "balloon": null,
     "eggs": {
       "loginScreen": true,
       "bsod": true,
@@ -17,9 +14,35 @@
     }
   },
   "profile": {
+    "headline": "Software engineer. CS + Math at UMass Amherst, Class of 2027.",
+    "hobbies": [
+      "Bouldering and route setting",
+      "Hiking",
+      "Skateboarding",
+      "Baking pastries",
+      "Working on cars",
+      "Learning Japanese"
+    ],
+    "intro": "Hi there, and thanks for stopping by! I'm Owen, a Computer Science (AI concentration) and Mathematics dual-degree student at UMass Amherst with a minor in Japanese, graduating May 2027. I build the backend and data tooling that correctness-critical systems depend on: reconciliation pipelines, infrastructure automation and internal platforms. I'm looking for new-grad software roles in aerospace or AI. This past summer I was a software engineering intern at Fidelity Investments, where I was extended a full-time offer. Away from the keyboard I'm a climbing instructor and route setter, and I enjoy bouldering, hiking, skateboarding, baking pastries and working on cars.",
+    "leadership": "Climbing Instructor and Route Setter, UMass RecWell: ~6 new-climber safety orientations a week, 20 routes set in Fall 2026. CS Peer Mentor.",
     "name": "Owen McGlynn",
+    "photo": "https://cdn.sanity.io/images/icxqx7f7/production/a1d6f390c60cf64e2212584108646cd418c74054-1024x768.jpg?rect=62,0,768,768&w=400&fm=webp&q=80",
     "shortName": "Owen",
-    "photo": "/assets/images/profilePic.png",
+    "stats": [
+      {
+        "label": "GPA, Phi Beta Kappa",
+        "value": "3.98"
+      },
+      {
+        "label": "caught on the first run of a reconciliation pipeline I built at Fidelity",
+        "value": "119 discrepancies"
+      },
+      {
+        "label": "24-hour hackathon in Tokyo, as the sole engineer",
+        "value": "1st place"
+      }
+    ],
+    "tagline": "I build backend and data tooling for systems that can't afford to be wrong.",
     "email": "oemcgl@gmail.com",
     "links": {
       "github": "https://github.com/omcglynn",
@@ -27,79 +50,67 @@
       "spotify": "https://open.spotify.com/user/owenemcg"
     },
     "resume": "/assets/documents/resume.pdf",
-    "headline": "Software engineer. CS + Math at UMass Amherst, Class of 2027.",
-    "tagline": "I build tools that turn hours of manual work into minutes.",
-    "intro": "Hi there, and thanks for stopping by! I'm Owen, a Computer Science (AI concentration) and Mathematics double major at UMass Amherst with a minor in Japanese, graduating May 2027. I like backend systems, data pipelines and AI tooling: the kind of software that quietly saves a team hours every day. This past summer I was a software engineering intern at Fidelity Investments, where I was extended a full-time offer. Away from the keyboard I'm a climbing instructor and route setter, and I enjoy bouldering, hiking, skateboarding, baking pastries and working on cars.",
-    "stats": [
-      {
-        "value": "3.99",
-        "label": "GPA, Phi Beta Kappa"
-      },
-      {
-        "value": "250 users",
-        "label": "on an audit platform I launched, across 5 departments"
-      },
-      {
-        "value": "1st place",
-        "label": "24-hour hackathon in Tokyo, as the sole engineer"
-      }
-    ],
-    "education": "B.S. Computer Science (AI Concentration) and B.S. Mathematics with a Minor in Japanese at the University of Massachusetts Amherst, graduating May 2027 (3.99 GPA).",
+    "education": "Dual degree in Computer Science (AI concentration) and Mathematics (B.S.), minor in Japanese, at the University of Massachusetts Amherst, graduating May 2027 (3.98 GPA). Studied abroad at Temple University Japan, Tokyo, Spring 2026.",
     "school": {
       "name": "University of Massachusetts Amherst",
-      "degree": "B.S. Computer Science (AI Concentration) and B.S. Mathematics, Minor in Japanese",
+      "degree": "Dual Degree: B.S. Computer Science (AI Concentration) and B.S. Mathematics, Minor in Japanese",
       "graduation": "May 2027",
-      "gpa": "3.99",
+      "gpa": "3.98",
       "coursework": [
-        "Advanced Algorithms",
+        "Algorithms",
+        "Data Structures",
         "Computer Systems",
         "Software Engineering",
-        "Machine Learning"
+        "Computer and Network Security",
+        "Artificial Intelligence",
+        "Machine Learning (in progress)"
       ],
       "honors": [
-        "Phi Beta Kappa",
-        "Dean's List (every semester)",
-        "Chancellor's Award"
+        "Phi Beta Kappa (elected as a junior)",
+        "Dean's List (every UMass semester)",
+        "Chancellor's Award (merit scholarship)"
       ]
     },
     "experience": [
       {
+        "bullets": [
+          "Built a serverless Java reconciliation pipeline (AWS Lambda, S3, EventBridge, Terraform) diffing IBM mainframe records against ~10K OracleDB trading-permission rules; shipped it mid-incident, cutting triage from 3–4 hours of manual lookups to minutes, and caught 119 discrepancies on its first full run.",
+          "Each run generates field-level discrepancy reports and ready-to-run remediation SQL for every mismatch.",
+          "Wrote an EBCDIC parsing library decoding fixed-position mainframe binary records into Java objects; a mainframe engineering director requested it and put it to use immediately.",
+          "Shipped a production audit platform (Spring Boot, CockroachDB) for 5 departments, replacing 12 daily email reports that together covered only 12 of 60+ audited fields.",
+          "Demoed both tools to ~60–80 department leaders, including directors; a second team then requested the audit platform."
+        ],
         "company": "Fidelity Investments",
-        "role": "Software Engineering Intern",
-        "team": "Trade Management Engineering",
-        "dates": "May 2026 - Aug 2026",
         "outcome": "Full-time offer extended",
+        "role": "Software Engineering Intern",
         "summary": "Built a serverless Java reconciliation pipeline on AWS that caught 119 trading-permission discrepancies on its first run.",
-        "bullets": [
-          "Designed and built a serverless reconciliation pipeline in Java (AWS Lambda, S3, EventBridge, Terraform, Jenkins) that checks mainframe records field by field against roughly 10K OracleDB trading-permission rules; caught 119 discrepancies on its first run.",
-          "Wrote an EBCDIC parsing library that decodes fixed-position binary mainframe records into Java objects, later adopted by a mainframe engineering director.",
-          "Cut client-facing incident resolution from 3-4 hours to minutes with field-level discrepancy reports and ready-to-run remediation SQL.",
-          "Launched an audit platform for about 250 users across 5 departments (CockroachDB, 60+ tracked fields) that replaced 12 daily email reports."
-        ]
+        "team": "Trade Management Engineering",
+        "dates": "May 2026 - Aug 2026"
       },
       {
+        "bullets": [
+          "Automated deployment and upgrades of 60+ Tomcat instances across 15 Linux servers, replacing per-instance manual logins and multi-script upgrades with a single scripted run.",
+          "Built a program-linkage mapper (Python, Tcl/Tk) that ran BFS from every scheduled job, flagging 1,900+ programs as unreachable for retirement review; delivered in ~3 weeks against a full-summer scope.",
+          "Shipped 4 internal tools in 4 languages new to me (Bash, JSP, Tcl, MQL), including a Python bridge to the eMatrix MQL shell that 2 senior engineers used."
+        ],
         "company": "Honeywell FM&T",
-        "role": "Software Development Intern",
-        "team": "Internal Tools, Kansas City National Security Campus",
-        "dates": "May 2025 - Aug 2025",
         "outcome": "Return offer extended",
+        "role": "IT Intern II (Software Development)",
         "summary": "Automated 60+ Tomcat deployments and mapped 1,900+ unreachable programs with a BFS linkage tool.",
-        "bullets": [
-          "Automated deployment and upgrades of 60+ Tomcat instances on 15 Linux servers, cutting labor about 80%.",
-          "Built a program-linkage mapper in Python and Tcl/Tk that runs BFS from scheduled jobs, exporting each program's dependencies and flagging 1,900+ unreachable programs.",
-          "Shipped 4 internal tools weeks early in 4 unfamiliar languages (Bash, JSP, Tcl, MQL)."
-        ]
+        "team": "Internal Tools, Kansas City National Security Campus",
+        "dates": "May 2025 - Aug 2025"
       },
       {
-        "company": "Helzberg Diamonds",
-        "role": "IT Intern",
-        "team": "Proprietary Systems",
-        "dates": "May 2024 - Aug 2024",
-        "outcome": "Return offer extended",
-        "summary": "Pitched and built a CCPA privacy request portal that cut about 2 days from every request.",
         "bullets": [
-          "Identified a CCPA compliance gap, then pitched and built a privacy request portal (Python, pandas, Streamlit, Snowflake) with 4 teams, cutting about 2 days from each request."
-        ]
+          "Spotted a CCPA compliance gap, then pitched and built a privacy-request portal (Python, pandas, Streamlit, Snowflake) with Support, Database, IT and Security, cutting ~2 days of cross-team handoffs from each request.",
+          "Built a do-not-email tool: a Streamlit intake app plus a Snowflake job that normalizes address variants to match opt-out requests to customer records."
+        ],
+        "company": "Helzberg Diamonds",
+        "outcome": "Return offer extended",
+        "role": "IT Intern",
+        "summary": "Pitched and built a CCPA privacy-request portal that cut about 2 days of cross-team handoffs from each request.",
+        "team": "Proprietary Systems",
+        "dates": "May 2024 - Aug 2024"
       }
     ],
     "certifications": [
@@ -111,15 +122,6 @@
         "name": "CompTIA A+",
         "file": "/assets/documents/aCert.pdf"
       }
-    ],
-    "leadership": "Computer Science Peer Mentor, Climbing Instructor and Route Setter at UMass Amherst.",
-    "hobbies": [
-      "Bouldering and route setting",
-      "Hiking",
-      "Skateboarding",
-      "Baking pastries",
-      "Working on cars",
-      "Learning Japanese"
     ],
     "skills": {
       "Languages": [
@@ -138,19 +140,19 @@
         "Next.js",
         "Node.js",
         "Express",
-        "Flask",
         "PyTorch",
         "pandas"
       ],
       "Cloud and Data": [
         "AWS (Lambda, S3, EventBridge, IAM)",
         "Terraform",
-        "Jenkins",
         "Docker",
         "Git",
         "Linux",
         "Oracle",
-        "PostgreSQL"
+        "PostgreSQL",
+        "CockroachDB",
+        "Snowflake"
       ],
       "AI Tools": [
         "Claude Code",
@@ -166,19 +168,7 @@
   },
   "projects": [
     {
-      "id": "storytolds",
-      "name": "Storytolds",
-      "title": "Storytolds - Production Collective Website",
-      "type": "Website (client work)",
-      "icon": "/assets/images/icons/storytolds-ico.png",
-      "tagline": "A cinematic home for a directors' collective in LA, Tokyo and NYC",
-      "summary": "The website for Storytolds, a directors' collective working out of LA, Tokyo and New York. I built the whole site, partnering with a designer. Visitors browse directors, their work and the team, with a full-screen hero video and GIF previews that play when you hover over a piece. Content is managed in Sanity so the collective can publish new work without touching code.",
-      "highlights": [
-        "Built the whole site end to end, partnering with a designer",
-        "Next.js 16 front end backed by Sanity CMS, deployed on Vercel",
-        "Hover-to-play GIF previews and a background hero video",
-        "Directors, work and staff pages, plus a mobile layout built from Figma designs"
-      ],
+      "codeNote": "Client project, source is private",
       "features": [
         "Directors, work and staff pages driven by Sanity CMS",
         "Hover-to-play GIF previews on every piece of work",
@@ -186,6 +176,19 @@
         "Mobile layout built from Figma designs",
         "Continuous deploys on Vercel"
       ],
+      "highlights": [
+        "Sole developer: implemented a designer's layouts end to end",
+        "Next.js 16 front end backed by Sanity CMS, deployed on Vercel",
+        "Hover-to-play GIF previews and a background hero video",
+        "Directors, work and staff pages, plus a mobile layout built from Figma designs"
+      ],
+      "icon": "https://cdn.sanity.io/images/icxqx7f7/production/92390ae93c801f604b144313ed1beb874056ac59-48x48.png?w=96&fm=webp&q=80",
+      "id": "storytolds",
+      "kind": "featured",
+      "live": "https://storytolds.co",
+      "name": "Storytolds",
+      "role": "Sole developer, implementing a designer's layouts",
+      "showOnDesktop": true,
       "stack": [
         "Next.js 16",
         "React",
@@ -194,70 +197,73 @@
         "Vercel",
         "Figma"
       ],
-      "screenshots": [
-        "/assets/images/projects/storytolds/hero-reel.webp",
-        "/assets/images/projects/storytolds/directors-hover.webp",
-        "/assets/images/projects/storytolds/work.webp"
-      ],
-      "live": "https://storytolds.co",
-      "codeNote": "Client project, source is private",
+      "summary": "The website for Storytolds, a directors' collective working out of LA, Tokyo and New York. I was the sole developer, implementing a designer's layouts as paid freelance work (July to October 2026, 80 of 82 commits). Visitors browse directors, their work and the team, with a full-screen hero video and GIF previews that play when you hover over a piece. Content is managed in Sanity so the collective can publish new work without touching code.",
+      "tagline": "A cinematic home for a directors' collective in LA, Tokyo and NYC",
+      "title": "Storytolds - Production Collective Website",
+      "type": "Website (paid freelance)",
       "year": "2026",
-      "role": "Sole developer, with a designer",
-      "kind": "featured"
+      "screenshots": [
+        "https://cdn.sanity.io/images/icxqx7f7/production/877eff277163a8a466395621f65d24d8dd77292a-400x250.webp",
+        "https://cdn.sanity.io/images/icxqx7f7/production/1c9f8812078c2f2934b3dc7e73c8bf3e2fe29d07-800x500.webp",
+        "https://cdn.sanity.io/images/icxqx7f7/production/9871c902a915608c4651930303a7068f50dc15ed-2940x1496.png?w=1600&fm=webp&q=80"
+      ]
     },
     {
-      "id": "ontrack",
-      "name": "OnTrack",
-      "title": "OnTrack - AI Degree Planner",
-      "type": "Web Application (hackathon winner)",
-      "icon": "/assets/images/icons/ontrack-ico.png",
-      "tagline": "1st place: an AI that plans your whole degree in one click",
-      "summary": "OnTrack generates a full 4-year course plan for a university student, then lets them build weekly schedules and get course advice tied to their career goals. Built in 24 hours as the sole engineer on a 4-person team, it took 1st of 6 teams at the Alliz Hackathon in Tokyo.",
+      "code": "https://github.com/omcglynn/OnTrack",
+      "features": [
+        "4-year roadmap with degree-requirement tracking",
+        "AI semester generator with calendar preview and one-click add to your plan",
+        "Weekly schedule builder with time-conflict checks",
+        "AI career-advisor chat grounded in the course catalog"
+      ],
       "highlights": [
         "Won 1st of 6 teams at the 24-hour Alliz Hackathon in Tokyo, as the sole engineer",
-        "LLM planner constrained to a JSON schema, with every plan validated against prerequisites, credit caps and time conflicts"
+        "Gemini picks a semester as JSON from a prerequisite-filtered catalog; the app re-checks prerequisites, places each course in a conflict-free section, recomputes credits and renders a weekly calendar to review and add"
       ],
-      "features": [
-        "AI-generated 4-year degree roadmap",
-        "Weekly schedule builder",
-        "Every generated plan checked against prerequisites, credit caps and time conflicts",
-        "AI career advisor for course recommendations"
-      ],
+      "icon": "https://cdn.sanity.io/images/icxqx7f7/production/aea54455ea67c0ed05e3d24fc4f7a11fa76b9bf0-48x48.png?w=96&fm=webp&q=80",
+      "id": "ontrack",
+      "kind": "featured",
+      "name": "OnTrack",
+      "role": "Sole engineer, team of 5",
+      "showOnDesktop": true,
       "stack": [
         "React",
         "TypeScript",
         "Node.js",
         "Express",
-        "PostgreSQL",
+        "Supabase (PostgreSQL)",
         "Gemini API"
       ],
+      "summary": "OnTrack lays out a student's 4-year course plan, then uses Gemini to build their next semester: it picks courses they're eligible for, the app checks them and shows the result as a weekly calendar they can add to the plan. A career-advisor chat answers course questions from the catalog. Built in 24 hours as the sole engineer on a 5-person team, it took 1st of 6 teams at the Alliz Hackathon in Tokyo.",
+      "tagline": "1st place: an AI advisor that builds your next semester",
+      "title": "OnTrack - AI Degree Planner",
+      "type": "Web Application (hackathon winner)",
+      "year": "2026",
       "screenshots": [
-        "/assets/images/projects/ontrack/signin.webp"
-      ],
-      "code": "https://github.com/omcglynn/OnTrack",
-      "year": "2025",
-      "role": "Sole engineer, team of 4",
-      "kind": "featured"
+        "https://cdn.sanity.io/images/icxqx7f7/production/e2283096ac66c1dbec3f399566c609b0d397e000-1280x800.webp",
+        "https://cdn.sanity.io/images/icxqx7f7/production/baff5baa29a3ae80c7198c8122f9c2265cb04dbc-2940x1490.png?w=1600&fm=webp&q=80",
+        "https://cdn.sanity.io/images/icxqx7f7/production/ce1f6a349f2118abb40dd8b7a317783876f71ffb-2940x1486.png?w=1600&fm=webp&q=80"
+      ]
     },
     {
-      "id": "chatgraph",
-      "name": "ChatGraph",
-      "title": "ChatGraph - Branching AI Chat",
-      "type": "Web Application",
-      "icon": "/assets/images/icons/chatgraph-ico.png",
-      "tagline": "Fork any AI conversation into a tree of tangents",
-      "summary": "Long AI chats get muddled as the context window fills up. ChatGraph lets you branch any conversation into a new thread, so you can chase a tangent without derailing the original. Each branch starts from an LLM summary of its whole parent chain rather than the full history.",
-      "highlights": [
-        "Context inheritance: each branch starts from a summary of its parent chain",
-        "REST API with token auth and Postgres row-level security",
-        "Top contributor on a 5-person team"
-      ],
+      "code": "https://github.com/omcglynn/ChatGraph",
       "features": [
         "Branch any message into a new conversation",
         "Branches inherit a summarized context from their parents",
         "Visual tree of every conversation",
         "Supabase auth with row-level security on every table"
       ],
+      "highlights": [
+        "Context inheritance: each branch starts from a summary of its parent chain",
+        "REST API with token auth and Postgres row-level security",
+        "Led a 5-person team and wrote ~50% of the code, including the conversation-tree view and chat/graph APIs"
+      ],
+      "icon": "https://cdn.sanity.io/images/icxqx7f7/production/0362620c88cda1b75d12916eb47f15a7a146c632-48x48.png?w=96&fm=webp&q=80",
+      "id": "chatgraph",
+      "kind": "featured",
+      "name": "ChatGraph",
+      "role": "Team lead, team of 5",
+      "showOnDesktop": true,
       "stack": [
         "React",
         "Node.js",
@@ -265,73 +271,63 @@
         "PostgreSQL (Supabase)",
         "OpenAI API"
       ],
-      "screenshots": [
-        "/assets/images/projects/chatgraph/logo-banner.webp"
-      ],
-      "code": "https://github.com/omcglynn/ChatGraph",
+      "summary": "Long AI chats get muddled as the context window fills up. ChatGraph lets you branch any conversation into a new thread, so you can chase a tangent without derailing the original. Each branch starts from an LLM summary of its full ancestor chain rather than the full history.",
+      "tagline": "Fork any AI conversation into a tree of tangents",
+      "title": "ChatGraph - Branching AI Chat",
+      "type": "Web Application",
       "year": "2025",
-      "role": "Top contributor, team of 5",
-      "kind": "featured"
+      "screenshots": [
+        "https://cdn.sanity.io/images/icxqx7f7/production/d4fbaacd2909ff7900d4eea06e26f0ea77bfa547-1024x383.webp",
+        "https://cdn.sanity.io/images/icxqx7f7/production/2afbe78e8ea29e5348a7491f2aeeaa3d845cd8a0-2938x1490.png?w=1600&fm=webp&q=80"
+      ]
     },
     {
-      "id": "betabreak",
-      "name": "BetaBreak",
-      "title": "BetaBreak - Climbing Route Optimizer",
-      "type": "Web Application (research project)",
-      "icon": "/assets/images/icons/betabreak-ico.png",
-      "tagline": "Personalized climbing routes, planned by AI",
-      "highlights": [
-        "Trained an RF-DETR object detector on 450 hand-labeled wall photos (about 95% precision)",
-        "Plans each move with A* search over a biomechanical reach model of the climber"
-      ],
-      "year": "2025",
-      "role": "Research and development",
-      "kind": "project",
-      "summary": "An advanced climbing route optimization web application that uses A* pathfinding algorithms and biomechanical models to deliver real-time, personalized climbing recommendations.",
-      "story": {
-        "text": "This project began as a research paper for my Writing in Mathematics course. We were tasked with finding a problem in the real world that interested us and finding some way to apply our knowledge of mathematics to it.",
-        "link": {
-          "label": "Read the full paper",
-          "href": "/assets/documents/betabreak.pdf"
-        }
-      },
+      "codeNote": "Code is private",
       "features": [
-        "Advanced A* pathfinding algorithm with biomechanical modeling",
-        "Real-time personalized climbing recommendations",
-        "Interactive JavaScript frontend with computer vision backend",
-        "~95% hold-placement accuracy using computer vision",
-        "Full-stack web application architecture"
+        "Mark holds on a photo of the wall",
+        "A* generates the full move sequence",
+        "Step through moves one at a time",
+        "Evaluated on 5 real climbs in the paper"
       ],
+      "highlights": [
+        "Multi-limb A* search over a hold graph, scored by a biomechanical cost function",
+        "Web app: mark holds on a wall photo, then step through the generated moves",
+        "Trained an RF-DETR hold detector on 450 images; it isn't connected to the app yet, so holds are marked by hand"
+      ],
+      "icon": "https://cdn.sanity.io/images/icxqx7f7/production/fdca0ed1aa74eae4aed570874499894991bdc39f-200x200.png?w=96&fm=webp&q=80",
+      "id": "betabreak",
+      "kind": "project",
+      "name": "BetaBreak",
+      "role": "Author and developer",
+      "showOnDesktop": true,
       "stack": [
         "Python",
         "Flask",
         "JavaScript",
-        "RF-DETR",
-        "A* search"
+        "A* search",
+        "RF-DETR"
       ],
+      "story": {
+        "text": "This project began as a research paper for my Writing in Mathematics course. We were tasked with finding a problem in the real world that interested us and finding some way to apply our knowledge of mathematics to it.",
+        "link": {
+          "href": "/assets/documents/betabreak.pdf",
+          "label": "Read the full paper"
+        }
+      },
+      "summary": "Began as a research paper for my Writing in Mathematics course (July 2025): a biomechanical cost function and a multi-limb A* search over hold graphs from 5 real climbs. It solved the easier climbs and failed on the dynamic one, and the paper explains why. I then built a web app around the planner: mark the holds on a photo of the wall and A* generates the sequence of moves.",
+      "tagline": "Can A* find the best way up a climbing wall?",
+      "title": "BetaBreak - Climbing Route Research",
+      "type": "Research paper and web app",
+      "year": "2025",
       "screenshots": [
-        "/assets/images/projects/betabreak/home.png",
-        "/assets/images/projects/betabreak/editHold.png",
-        "/assets/images/projects/betabreak/generateBeta.png",
-        "/assets/images/projects/betabreak/viewMoves.png"
-      ],
-      "codeNote": "Still in progress, keeping code private"
+        "https://cdn.sanity.io/images/icxqx7f7/production/94eb07d9715c44e14c0f362436e4495cab138b0b-2559x1342.png?w=1600&fm=webp&q=80",
+        "https://cdn.sanity.io/images/icxqx7f7/production/0eb1c541511275d92183a47caf78b063f33fceb4-2484x1064.png?w=1600&fm=webp&q=80",
+        "https://cdn.sanity.io/images/icxqx7f7/production/868a5e8ecc6018794b36d422c78233802978063c-2559x1344.png?w=1600&fm=webp&q=80",
+        "https://cdn.sanity.io/images/icxqx7f7/production/43671848b3ba6c0e724fc83db7a0ffe98c014252-2559x1344.png?w=1600&fm=webp&q=80"
+      ]
     },
     {
-      "id": "storme",
-      "name": "StorMe",
-      "title": "StorMe - Student Storage Platform",
-      "type": "Web Application",
-      "icon": "/assets/images/icons/storme-ico.png",
-      "tagline": "Airbnb for dorm-room boxes over summer break",
-      "highlights": [
-        "Search storage spaces near campus by location",
-        "Containerized Node + PostgreSQL backend with authenticated API"
-      ],
-      "year": "2024",
-      "role": "Team project",
-      "kind": "project",
-      "summary": "A comprehensive web platform that enables students to rent local storage spaces during academic breaks. Built with modern full-stack technologies for scalability and security.",
+      "code": "https://github.com/omcglynn/storme",
       "features": [
         "Web platform for students to find and rent storage spaces",
         "Secure backend API with robust authentication",
@@ -339,6 +335,16 @@
         "Personalized user experiences and recommendations",
         "Docker containerization for easy deployment"
       ],
+      "highlights": [
+        "Search storage spaces near campus by location",
+        "Containerized Node + PostgreSQL backend with authenticated API"
+      ],
+      "icon": "https://cdn.sanity.io/images/icxqx7f7/production/6a1538b917afb2371becce39315b6ec4192cde5c-512x512.png?w=96&fm=webp&q=80",
+      "id": "storme",
+      "kind": "project",
+      "name": "StorMe",
+      "role": "Team project",
+      "showOnDesktop": true,
       "stack": [
         "Node.js",
         "React",
@@ -346,27 +352,19 @@
         "PostgreSQL",
         "TypeScript"
       ],
+      "summary": "A comprehensive web platform that enables students to rent local storage spaces during academic breaks. Built with modern full-stack technologies for scalability and security.",
+      "tagline": "Airbnb for dorm-room boxes over summer break",
+      "title": "StorMe - Student Storage Platform",
+      "type": "Web Application",
+      "year": "2024",
       "screenshots": [
-        "/assets/images/projects/storme/homepage.png",
-        "/assets/images/projects/storme/listing.png",
-        "/assets/images/projects/storme/rentalList.png"
-      ],
-      "code": "https://github.com/omcglynn/storme"
+        "https://cdn.sanity.io/images/icxqx7f7/production/07dd1e74a1688d36cebfce47ead0d2919f9ceae1-806x461.png?w=1600&fm=webp&q=80",
+        "https://cdn.sanity.io/images/icxqx7f7/production/66ca0efaac7d492f81a46cdda4374314a625cfb8-806x449.png?w=1600&fm=webp&q=80",
+        "https://cdn.sanity.io/images/icxqx7f7/production/66088c074d93df2df1827c2f4d58e9a9d8c2d791-806x453.png?w=1600&fm=webp&q=80"
+      ]
     },
     {
-      "id": "neuralnet",
-      "name": "Neural Text Gen",
-      "title": "Neural Text Generation with Character-Level RNN",
-      "type": "Machine Learning Model",
-      "icon": "/assets/images/icons/ai-ico.png",
-      "tagline": "Teaching a tiny RNN to write like classic novels",
-      "highlights": [
-        "Character-level RNN with manual hidden-state propagation",
-        "Temperature sampling for more or less adventurous text"
-      ],
-      "year": "2025",
-      "kind": "project",
-      "summary": "A deep learning project implementing a character-level Recurrent Neural Network for creative text generation, featuring manual hidden state propagation and advanced sampling techniques.",
+      "code": "https://github.com/omcglynn/Neural-Net-Auto-Complete",
       "features": [
         "Character-level RNN with manual hidden state propagation",
         "Custom embedding layers for character representation",
@@ -374,48 +372,58 @@
         "Temperature-based sampling for creative text generation",
         "Hyperparameter tuning for coherent English generation from literary texts"
       ],
+      "highlights": [
+        "Character-level RNN with manual hidden-state propagation",
+        "Temperature sampling for more or less adventurous text"
+      ],
+      "icon": "https://cdn.sanity.io/images/icxqx7f7/production/87421ec6c303874504efd89fcf9018e1f4193642-59x59.png?w=96&fm=webp&q=80",
+      "id": "neuralnet",
+      "kind": "project",
+      "name": "Neural Text Gen",
+      "showOnDesktop": true,
       "stack": [
         "PyTorch",
-        "NumPy",
-        "NLP",
-        "TensorFlow",
-        "Matplotlib",
         "Python"
       ],
+      "summary": "A deep learning project implementing a character-level Recurrent Neural Network for creative text generation, featuring manual hidden state propagation and advanced sampling techniques.",
+      "tagline": "Teaching a tiny RNN to write like classic novels",
+      "title": "Neural Text Generation with Character-Level RNN",
+      "type": "Machine Learning (course assignment)",
+      "year": "2025",
       "screenshots": [
-        "/assets/images/projects/neuralnet/neuralcomplete.png",
-        "/assets/images/projects/neuralnet/neuralcomplete2.png"
-      ],
-      "code": "https://github.com/omcglynn/Neural-Net-Auto-Complete"
+        "https://cdn.sanity.io/images/icxqx7f7/production/dd9043d8b27ce3dfdf634e7839f2f498c567860c-1557x406.png?w=1600&fm=webp&q=80",
+        "https://cdn.sanity.io/images/icxqx7f7/production/3038f727c6a32d2adcb726c73ae0cbd99908cc32-1557x406.png?w=1600&fm=webp&q=80"
+      ]
     },
     {
-      "id": "cyberpaper",
-      "name": "Cyber Research",
-      "title": "Quantum Cryptography Research Paper",
-      "type": "Research Paper (PDF)",
-      "icon": "/assets/images/icons/cyberpaper.png",
-      "tagline": "What happens to encryption on Q-day?",
+      "features": [],
       "highlights": [
         "How Shor's algorithm threatens RSA",
         "A roadmap to NIST's post-quantum standards"
       ],
+      "icon": "https://cdn.sanity.io/images/icxqx7f7/production/4947c8d93c24a49e2481fbfe838e80ee66c0b246-32x32.png?w=96&fm=webp&q=80",
+      "id": "cyberpaper",
       "kind": "paper",
-      "summary": "Quantum Computing and its Effect on Cryptography examines how emerging quantum technologies threaten current encryption systems.",
-      "story": {
-        "text": "The paper explains key quantum concepts like qubits and superposition, and how algorithms like Shor's could break widely used methods such as RSA. It also highlights the urgent need for post-quantum cryptography, reviewing NIST's newly approved standards designed to resist quantum attacks, and concludes with a roadmap for transitioning to quantum-safe encryption before the anticipated arrival of “Q-day.”",
-        "link": {
-          "label": "Open the paper",
-          "href": "/assets/documents/cyberResearchPaper.pdf"
-        }
-      },
-      "features": [],
+      "name": "Cyber Research",
+      "showOnDesktop": true,
       "stack": [
         "Cryptography",
         "Quantum Computing",
         "Post-Quantum Standards"
       ],
+      "story": {
+        "text": "The paper explains key quantum concepts like qubits and superposition, and how algorithms like Shor's could break widely used methods such as RSA. It also highlights the urgent need for post-quantum cryptography, reviewing NIST's newly approved standards designed to resist quantum attacks, and concludes with a roadmap for transitioning to quantum-safe encryption before the anticipated arrival of “Q-day.”",
+        "link": {
+          "href": "/assets/documents/cyberResearchPaper.pdf",
+          "label": "Open the paper"
+        }
+      },
+      "summary": "Quantum Computing and its Effect on Cryptography examines how emerging quantum technologies threaten current encryption systems.",
+      "tagline": "What happens to encryption on Q-day?",
+      "title": "Quantum Cryptography Research Paper",
+      "type": "Research Paper (PDF)",
       "screenshots": [
-        "/assets/images/projects/cyberpaper/kyber.png"
+        "https://cdn.sanity.io/images/icxqx7f7/production/bebb8c48cb03286b974fab2eab260f9ef7c8d634-363x135.png?w=1600&fm=webp&q=80"
       ]
     }
   ],
@@ -423,50 +431,50 @@
     {
       "id": "bliss",
       "name": "Bliss",
-      "url": "/assets/images/backgrounds/desktop-background.png",
-      "thumb": "/assets/images/backgrounds/desktop-background.png"
+      "url": "https://cdn.sanity.io/images/icxqx7f7/production/7b4166d86425c5b4f51b53472c10d686b886d7ec-800x600.png?w=2560&fm=webp&q=80",
+      "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/7b4166d86425c5b4f51b53472c10d686b886d7ec-800x600.png?w=200&h=200&fit=crop&fm=webp"
     },
     {
       "id": "prairie",
       "name": "Prairie",
-      "url": "/assets/My Pictures/Adventures/s24Roadtrip/IMG_1495.webp",
-      "thumb": "/assets/My Pictures/Adventures/s24Roadtrip/.thumbs/IMG_1495.webp"
+      "url": "https://cdn.sanity.io/images/icxqx7f7/production/e174169f3317be21c51a01234086ac5fe0281124-1920x1182.webp?w=2560&fm=webp&q=80",
+      "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/e174169f3317be21c51a01234086ac5fe0281124-1920x1182.webp?w=200&h=200&fit=crop&fm=webp"
     },
     {
       "id": "canyon",
       "name": "Grand Canyon",
-      "url": "/assets/My Pictures/Adventures/s24Roadtrip/IMG_1553.webp",
-      "thumb": "/assets/My Pictures/Adventures/s24Roadtrip/.thumbs/IMG_1553.webp"
+      "url": "https://cdn.sanity.io/images/icxqx7f7/production/25830c869d023b5f7a4f5cb2d9eec86cf31011b6-1920x1440.webp?w=2560&fm=webp&q=80",
+      "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/25830c869d023b5f7a4f5cb2d9eec86cf31011b6-1920x1440.webp?w=200&h=200&fit=crop&fm=webp"
     },
     {
       "id": "monument",
       "name": "Monument Valley",
-      "url": "/assets/My Pictures/Adventures/s24Roadtrip/IMG_1571.webp",
-      "thumb": "/assets/My Pictures/Adventures/s24Roadtrip/.thumbs/IMG_1571.webp"
+      "url": "https://cdn.sanity.io/images/icxqx7f7/production/4adfc8962febf14865da053ed7ecb9eb7e220677-1920x1440.webp?w=2560&fm=webp&q=80",
+      "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/4adfc8962febf14865da053ed7ecb9eb7e220677-1920x1440.webp?w=200&h=200&fit=crop&fm=webp"
     },
     {
       "id": "dusk",
       "name": "Desert Dusk",
-      "url": "/assets/My Pictures/Adventures/s24Roadtrip/IMG_1576.webp",
-      "thumb": "/assets/My Pictures/Adventures/s24Roadtrip/.thumbs/IMG_1576.webp"
+      "url": "https://cdn.sanity.io/images/icxqx7f7/production/02fc8e1b14022217355bfe074c1dff668de1d38d-1920x1440.webp?w=2560&fm=webp&q=80",
+      "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/02fc8e1b14022217355bfe074c1dff668de1d38d-1920x1440.webp?w=200&h=200&fit=crop&fm=webp"
     },
     {
       "id": "rockies",
       "name": "Rockies",
-      "url": "/assets/My Pictures/Adventures/s24Roadtrip/IMG_1509.webp",
-      "thumb": "/assets/My Pictures/Adventures/s24Roadtrip/.thumbs/IMG_1509.webp"
+      "url": "https://cdn.sanity.io/images/icxqx7f7/production/52e0f0ce8a4d0fff5ff8a676734d99ccc6d97c28-1920x938.webp?w=2560&fm=webp&q=80",
+      "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/52e0f0ce8a4d0fff5ff8a676734d99ccc6d97c28-1920x938.webp?w=200&h=200&fit=crop&fm=webp"
     },
     {
       "id": "moat",
       "name": "Imperial Palace",
-      "url": "/assets/My Pictures/Adventures/japan24/IMG_0686.webp",
-      "thumb": "/assets/My Pictures/Adventures/japan24/.thumbs/IMG_0686.webp"
+      "url": "https://cdn.sanity.io/images/icxqx7f7/production/4c47a9eb1e92bdfaabb9aaaa91d797ef2f5a996d-1920x1440.webp?w=2560&fm=webp&q=80",
+      "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/4c47a9eb1e92bdfaabb9aaaa91d797ef2f5a996d-1920x1440.webp?w=200&h=200&fit=crop&fm=webp"
     },
     {
       "id": "fairlady",
       "name": "Tokyo Auto Salon",
-      "url": "/assets/My Pictures/Adventures/japan24/IMG_0215.webp",
-      "thumb": "/assets/My Pictures/Adventures/japan24/.thumbs/IMG_0215.webp"
+      "url": "https://cdn.sanity.io/images/icxqx7f7/production/eab324fa8ab698ff24cdcecb19e88c57bde7ac63-1920x1440.webp?w=2560&fm=webp&q=80",
+      "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/eab324fa8ab698ff24cdcecb19e88c57bde7ac63-1920x1440.webp?w=200&h=200&fit=crop&fm=webp"
     }
   ],
   "favorites": [
@@ -479,34 +487,34 @@
       "url": "https://github.com/omcglynn"
     },
     {
+      "archived": "20040615",
       "label": "Google",
-      "url": "http://www.google.com/",
-      "archived": "20040615"
+      "url": "http://www.google.com/"
     },
     {
+      "archived": "19970101",
       "label": "Space Jam",
-      "url": "http://www.spacejam.com/",
-      "archived": "19970101"
+      "url": "http://www.spacejam.com/"
     },
     {
+      "archived": "20040601",
       "label": "Homestar Runner",
-      "url": "http://www.homestarrunner.com/",
-      "archived": "20040601"
+      "url": "http://www.homestarrunner.com/"
     },
     {
+      "archived": "20041010",
       "label": "MSN.com",
-      "url": "http://www.msn.com/",
-      "archived": "20041010"
+      "url": "http://www.msn.com/"
     },
     {
+      "archived": "20040810",
       "label": "Neopets",
-      "url": "http://www.neopets.com/",
-      "archived": "20040810"
+      "url": "http://www.neopets.com/"
     },
     {
+      "archived": "20060101",
       "label": "YouTube - Broadcast Yourself",
-      "url": "http://www.youtube.com/",
-      "archived": "20060101"
+      "url": "http://www.youtube.com/"
     }
   ],
   "playlists": [
@@ -544,36 +552,449 @@
   ],
   "contact": {
     "email": {
-      "value": "oemcgl@gmail.com",
-      "public": true
-    },
-    "phone": {
-      "value": "(913) 424-2420",
-      "public": true
+      "public": true,
+      "value": "oemcgl@gmail.com"
     },
     "homeLocale": {
-      "value": "Overland Park, KS",
-      "public": true
-    },
-    "schoolLocale": {
-      "value": "Amherst, MA",
-      "public": true
+      "public": true,
+      "value": "Overland Park, KS"
     },
     "links": [
       {
-        "label": "LinkedIn",
-        "href": "https://linkedin.com/in/owenmcgl"
+        "href": "https://github.com/omcglynn",
+        "kind": null,
+        "label": "GitHub"
       },
       {
-        "label": "GitHub",
-        "href": "https://github.com/omcglynn"
+        "href": "https://linkedin.com/in/owenmcgl",
+        "kind": null,
+        "label": "LinkedIn"
       },
       {
-        "label": "Spotify",
-        "href": "https://open.spotify.com/user/owenemcg"
+        "href": "https://open.spotify.com/user/owenemcg",
+        "kind": null,
+        "label": "Spotify"
       }
-    ]
+    ],
+    "phone": {
+      "public": true,
+      "value": "(913) 424-2420"
+    },
+    "schoolLocale": {
+      "public": true,
+      "value": "Amherst, MA"
+    }
   },
-  "albums": [],
-  "documents": []
+  "albums": [
+    {
+      "path": "My Pictures/Adventures",
+      "files": [],
+      "notes": [],
+      "inProgress": false
+    },
+    {
+      "path": "My Pictures/Adventures/japan24",
+      "files": [
+        {
+          "name": "IMG_0163.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/5003d16a440f8540b50f2f3b0ad40d42e9947541-1920x1521.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/5003d16a440f8540b50f2f3b0ad40d42e9947541-1920x1521.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "IMG_0215.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/eab324fa8ab698ff24cdcecb19e88c57bde7ac63-1920x1440.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/eab324fa8ab698ff24cdcecb19e88c57bde7ac63-1920x1440.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "IMG_0282.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/bdf2e96585c040314ced69d8825a5fa735c93b20-1920x1440.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/bdf2e96585c040314ced69d8825a5fa735c93b20-1920x1440.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "IMG_0334.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/1b827feaffc870428d04445fdf33957547ec71d7-1920x1440.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/1b827feaffc870428d04445fdf33957547ec71d7-1920x1440.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "IMG_0342.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/f2ec2b1fc955cc629331c9d9b547719d5a284b1c-1920x1440.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/f2ec2b1fc955cc629331c9d9b547719d5a284b1c-1920x1440.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "IMG_0348.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/d798c7e86c3d583d835a5c303fb356b1b55306ce-1920x1440.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/d798c7e86c3d583d835a5c303fb356b1b55306ce-1920x1440.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "IMG_0419.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/da512b11327a4b7eab345d2030d5a6bf811fe5bd-1920x1440.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/da512b11327a4b7eab345d2030d5a6bf811fe5bd-1920x1440.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "IMG_0466.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/8e169bd258e839e967754d2356bd0daf14f597e2-1920x1440.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/8e169bd258e839e967754d2356bd0daf14f597e2-1920x1440.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "IMG_0509.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/22d92e0b433601e92a30cbe2aeb7c0bff8ca8da9-1920x1636.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/22d92e0b433601e92a30cbe2aeb7c0bff8ca8da9-1920x1636.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "IMG_0521.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/d23f8acb132a43f5bd6d128edf011a40388c732d-1440x1920.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/d23f8acb132a43f5bd6d128edf011a40388c732d-1440x1920.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "IMG_0525.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/5dead608227004cbf8b68b827bbf69c9c7ba4a4e-1920x1646.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/5dead608227004cbf8b68b827bbf69c9c7ba4a4e-1920x1646.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "IMG_0570.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/1c06023a93133c0a5fd43496e4e0ccb2ccb21aec-1440x1920.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/1c06023a93133c0a5fd43496e4e0ccb2ccb21aec-1440x1920.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "IMG_0587.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/b49475c48e9bdbcad649f0f15b61f1533b781a13-1440x1920.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/b49475c48e9bdbcad649f0f15b61f1533b781a13-1440x1920.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "IMG_0601.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/38b0560c8ebcbec9c0c189407fba93c21bddeecf-1920x1440.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/38b0560c8ebcbec9c0c189407fba93c21bddeecf-1920x1440.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "IMG_0658.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/61b99edbce791d24a28a1fe314ac41247f038158-1440x1920.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/61b99edbce791d24a28a1fe314ac41247f038158-1440x1920.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "IMG_0665.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/f50ae59af301de42d1dad1adcab8035107e3f04b-1440x1920.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/f50ae59af301de42d1dad1adcab8035107e3f04b-1440x1920.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "IMG_0679.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/3700df5195e777fd604a81a712152044f7946b7c-1920x1440.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/3700df5195e777fd604a81a712152044f7946b7c-1920x1440.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "IMG_0686.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/4c47a9eb1e92bdfaabb9aaaa91d797ef2f5a996d-1920x1440.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/4c47a9eb1e92bdfaabb9aaaa91d797ef2f5a996d-1920x1440.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "IMG_0707.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/ae0011a43939b17f47d47adce6242f1e599b785e-1440x1920.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/ae0011a43939b17f47d47adce6242f1e599b785e-1440x1920.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "IMG_0711.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/73d5a34cdea07d3e0842d8b09ec7a06d2d7a67c7-1440x1920.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/73d5a34cdea07d3e0842d8b09ec7a06d2d7a67c7-1440x1920.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "IMG_1018.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/f7cf3b57e57ef823de73181126aaaf4d7bc9c73b-1920x1772.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/f7cf3b57e57ef823de73181126aaaf4d7bc9c73b-1920x1772.webp?w=200&h=200&fit=crop&fm=webp"
+        }
+      ],
+      "notes": [
+        {
+          "name": "feelinLocal.md",
+          "body": "<strong>UNDER CONSTRUCTION :D</strong>"
+        }
+      ],
+      "inProgress": true
+    },
+    {
+      "path": "My Pictures/Adventures/s24Roadtrip",
+      "files": [
+        {
+          "name": "IMG_1495.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/e174169f3317be21c51a01234086ac5fe0281124-1920x1182.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/e174169f3317be21c51a01234086ac5fe0281124-1920x1182.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "IMG_1500.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/36ad9e814526cb0aab5de5b925a5edcd3f043fec-1920x1387.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/36ad9e814526cb0aab5de5b925a5edcd3f043fec-1920x1387.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "IMG_1509.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/52e0f0ce8a4d0fff5ff8a676734d99ccc6d97c28-1920x938.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/52e0f0ce8a4d0fff5ff8a676734d99ccc6d97c28-1920x938.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "IMG_1518.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/3ea72bfc74b4f2ee468cf7c0fe42b3ada74c976c-1920x1576.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/3ea72bfc74b4f2ee468cf7c0fe42b3ada74c976c-1920x1576.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "IMG_1533.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/18ed522986b3cb96d3a84340e6e6cbc159b6e0ab-1920x1440.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/18ed522986b3cb96d3a84340e6e6cbc159b6e0ab-1920x1440.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "IMG_1547.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/fe000de5458c6a36be394deee6aae1aafd5bfb9d-1920x1440.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/fe000de5458c6a36be394deee6aae1aafd5bfb9d-1920x1440.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "IMG_1553.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/25830c869d023b5f7a4f5cb2d9eec86cf31011b6-1920x1440.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/25830c869d023b5f7a4f5cb2d9eec86cf31011b6-1920x1440.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "IMG_1558.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/815d19d0e1363e9e22d610980a5f1683f70b8bd8-1920x1440.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/815d19d0e1363e9e22d610980a5f1683f70b8bd8-1920x1440.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "IMG_1571.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/4adfc8962febf14865da053ed7ecb9eb7e220677-1920x1440.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/4adfc8962febf14865da053ed7ecb9eb7e220677-1920x1440.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "IMG_1576.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/02fc8e1b14022217355bfe074c1dff668de1d38d-1920x1440.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/02fc8e1b14022217355bfe074c1dff668de1d38d-1920x1440.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "IMG_1589.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/87cbdfc0b212e6928c4ddeda82b76ac3979fe04d-1920x1898.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/87cbdfc0b212e6928c4ddeda82b76ac3979fe04d-1920x1898.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "IMG_1591.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/8d552af52ab35e1785188fe887c2e09b6e769d31-1920x1440.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/8d552af52ab35e1785188fe887c2e09b6e769d31-1920x1440.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "IMG_1601.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/a0b59c2cd958ec0ec6728d42b655e1371e3fe6d5-1440x1920.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/a0b59c2cd958ec0ec6728d42b655e1371e3fe6d5-1440x1920.webp?w=200&h=200&fit=crop&fm=webp"
+        }
+      ],
+      "notes": [
+        {
+          "name": "beautifulSW.txt",
+          "body": "This was most definitely the best road trip I have been on in my entirely life. \n\nIt was an incredible journey across the Southwest United States where we covered over 2,500 miles in just 9 days, camping out almost every night, showering at gas stations, cooking our own food, and visiting some of the most breathtaking national parks and landscapes.\n\nLocations:\n- Overland Park, Kansas (Origin)\n- Estes Park, Colorado (To pick up one of our friends from his job)\n- Pahranagat National Wildlife Refuge, Nevada (Where we had our first night of camping)\n- Las Vegas, Nevada\n- Grand Canyon, Arizona\n- Monument Valley, Arizona/Utah border\n- Arch Canyon, Utah \n- Santa Fe, New Mexico \n- Estes Park, Colorado (Dropping friend back off)\n\nThis was my very first time visiting the American Southwest and it was one I will never ever forget. \n\nBest memories:\n- The sunrises and sunsets at every location \n- Cooking bacon pancakes at the Grand Canyon\n- The first shower in a 4 days at a Love's gas station\n- Being an absolute doofus with my best friends in the middle of nowhere\n- The friendly dog at the campsite in Monument Valley\n- Finding natural cave in the cliff-face with a perfect outlook of the Valley\n\n"
+        }
+      ],
+      "inProgress": false
+    },
+    {
+      "path": "My Pictures/Adventures/seniorTrip23",
+      "files": [],
+      "notes": [],
+      "inProgress": true
+    },
+    {
+      "path": "My Pictures/Adventures/w24Roadtrip",
+      "files": [
+        {
+          "name": "img1.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/ad9c78b2e5946694a3ed9f340bcee8243bd764f4-1920x1595.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/ad9c78b2e5946694a3ed9f340bcee8243bd764f4-1920x1595.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "img10.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/d85a8984c6774f7652ef6840611296f00ab31cc3-1920x1440.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/d85a8984c6774f7652ef6840611296f00ab31cc3-1920x1440.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "img11.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/f968e974512201786a1bd7b5a525825400e18c77-640x480.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/f968e974512201786a1bd7b5a525825400e18c77-640x480.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "img12.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/347f7b0e2de1dafbfadd4ba4434ca5c1aff825fc-1872x1920.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/347f7b0e2de1dafbfadd4ba4434ca5c1aff825fc-1872x1920.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "img2.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/c905e33ee3bdcd51239773bca9a2d1ab6a14edb8-1920x1440.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/c905e33ee3bdcd51239773bca9a2d1ab6a14edb8-1920x1440.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "img3.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/4782a57612590ae1f64c40d245968deb8c7fded5-1920x1440.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/4782a57612590ae1f64c40d245968deb8c7fded5-1920x1440.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "img4.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/20bc096f869910adbc8ed1a0eedf1c33d14ef10d-1920x1440.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/20bc096f869910adbc8ed1a0eedf1c33d14ef10d-1920x1440.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "img5.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/f85a1158ce61c481a9cc97d92a48c5823f20021c-1920x1440.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/f85a1158ce61c481a9cc97d92a48c5823f20021c-1920x1440.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "img6.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/57c60d7938421eaa79adb18563d723f75b15ed0e-1920x1440.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/57c60d7938421eaa79adb18563d723f75b15ed0e-1920x1440.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "img7.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/25bd7d879c6c1f683da946c8d58c8dac1b090cde-1920x1440.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/25bd7d879c6c1f683da946c8d58c8dac1b090cde-1920x1440.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "img8.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/250cb25b2a493ed992ce6bd63173c9f655c84066-1920x1440.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/250cb25b2a493ed992ce6bd63173c9f655c84066-1920x1440.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "img9.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/6e4f711b62e5ac57028443958886ccccdbf7c237-1920x1440.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/6e4f711b62e5ac57028443958886ccccdbf7c237-1920x1440.webp?w=200&h=200&fit=crop&fm=webp"
+        }
+      ],
+      "notes": [
+        {
+          "name": "bigMess.md",
+          "body": "This trip was a total mess. \n\n3 of my friends and I had planned to drive from our home town in <a href=\"/assets/My Pictures/Adventures/w24Roadtrip/img1.JPG\" class=\"docviewer-link\">Kansas</a> to Breckenridge, CO to ski for a few days over the winter break of 2024. In theory, the trip was thoroughly thought out and well planned. However, a few days before we started getting notices for a major ice storm that was going to occur the morning we left. \n\nOf course, in our infinite wisdom, we figured that if we just left early enough in the morning we could beat out the storm and make it there right on time. Naturally this was not the case.\n\nAbout 2 to 2.5 hours into the drive, things started getting quite hairy. The ice rain was coming down much sooner and in much thicker layers than anticipated. We soon started seeing <a href=\"/assets/My Pictures/Adventures/w24Roadtrip/img2.JPG\" class=\"docviewer-link\">semi-trucks and cars flipped in ditches</a> and that is about the point where my buddy who took first driving shift passed the reigns over to me. \n\nWhen I began driving, I decided to stick behind a salt truck that had passed us as we worked our way down the highway at 15 mph. Soon, though, the ice truck began slippling off the road and I thought 'if the car meant to help other cars can't make it, I probably cant either', and pulled off the road behind it.\n\nWe had been sitting on the side of the highway for around 10 minutes deliberating on how we should proceed when my friend saw a fleet of Penske creeping up behind us and said, and I quote; \"How funny would it be if that moving truck hit us right now.\"\n\nSuprise suprise, <a href=\"/assets/My Pictures/Adventures/w24Roadtrip/img3.JPG\" class=\"docviewer-link\">it did</a>. And to add further insult to injury, we had decided to take my dads car on this car for comfortability's sake. \n\nLuckily, the car still functioned, but, at this point we knew there was no possibility of making progress backwards or forwards for the moment so we pulled off on an exit about half a mile up the road in <a href=\"/assets/My Pictures/Adventures/w24Roadtrip/img4.JPG\" class=\"docviewer-link\">Junction City, KS</a>. It was here, at a Motel 6, that we spent 4 days waiting for the snow to be cleared, subsiting off of the provided daily breakfast of canned biscuits and gravy, and some supplies we brought. Fortunately, we were on the way to go skiing so we managed to make <a href=\"/assets/My Pictures/Adventures/w24Roadtrip/img6.JPG\" class=\"docviewer-link\">the 2 mile walk</a> (which is no joke in 2-2.5 ft of snow) to the nearest Walmart to procure some essentials. \n\nWhen the snow was finally cleared and after a thorough inspection of the damage to the car by my dad over facetime, we chose to trudge onwards to Colorado - where, ultimately, we had a very good time. \n\nBe sure to check out the photos, not all were linked here!"
+        }
+      ],
+      "inProgress": false
+    },
+    {
+      "path": "My Pictures/Baking",
+      "files": [],
+      "notes": [],
+      "inProgress": false
+    },
+    {
+      "path": "My Pictures/Baking/culinarySchool",
+      "files": [
+        {
+          "name": "Apple Tart.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/88452223070a96e4a2efd1efa3d08f64be6917d5-1920x1440.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/88452223070a96e4a2efd1efa3d08f64be6917d5-1920x1440.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "Assorted Bread.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/496e3ca0d6296b1a35821d30bb997065752198af-1440x1920.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/496e3ca0d6296b1a35821d30bb997065752198af-1440x1920.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "Baklava.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/abdd30c1af90ec2606110370da9d500a691c25b5-1440x1920.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/abdd30c1af90ec2606110370da9d500a691c25b5-1440x1920.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "Creampuff_Eclair.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/291d1321c3a33d3a89f52405d63aa37ab758d5cb-1920x1440.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/291d1321c3a33d3a89f52405d63aa37ab758d5cb-1920x1440.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "Creme Brûlée Pie.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/621229d58cc84f8914ad5c2f4eed94372d31bc73-1440x1920.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/621229d58cc84f8914ad5c2f4eed94372d31bc73-1440x1920.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "croissants.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/c657e06979014a482bfefe1b2140285fae78e9e1-1920x1440.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/c657e06979014a482bfefe1b2140285fae78e9e1-1920x1440.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "Cupcakes.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/ea14d0f6cae7837f35617cb7eb672a9cd700d5d0-1920x1440.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/ea14d0f6cae7837f35617cb7eb672a9cd700d5d0-1920x1440.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "Danish.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/937df7a0713a16200d67a04b350b429e3bbbb10d-1440x1920.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/937df7a0713a16200d67a04b350b429e3bbbb10d-1440x1920.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "Donuts.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/d8c2783dd2577c050e9c2d34472f6f1169c4374f-1440x1920.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/d8c2783dd2577c050e9c2d34472f6f1169c4374f-1440x1920.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "Fruit Tarts.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/60643c9640a152e1402e19f75efa67f207a097ad-1440x1920.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/60643c9640a152e1402e19f75efa67f207a097ad-1440x1920.webp?w=200&h=200&fit=crop&fm=webp"
+        }
+      ],
+      "notes": [],
+      "inProgress": false
+    },
+    {
+      "path": "My Pictures/Baking/homemade",
+      "files": [
+        {
+          "name": "Alfajores.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/74cc5b45063b24fdb9253733c9980849cca2eb07-1920x1440.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/74cc5b45063b24fdb9253733c9980849cca2eb07-1920x1440.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "Apple Pie.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/7919be7b781052d8515ee120ea1fb57db4e893c8-1920x1440.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/7919be7b781052d8515ee120ea1fb57db4e893c8-1920x1440.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "Challah.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/afd7240715f61ab123f2c77d9385367f16d0c5b4-1081x852.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/afd7240715f61ab123f2c77d9385367f16d0c5b4-1081x852.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "Cream Puffs.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/d518f7467962bf6b92fcc593d8a73c17e3db9fd2-1082x1920.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/d518f7467962bf6b92fcc593d8a73c17e3db9fd2-1082x1920.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "Creme Brûlée.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/f1b7129fef13df307aaa12c592c9e23b25977348-910x940.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/f1b7129fef13df307aaa12c592c9e23b25977348-910x940.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "Lemon Meringue.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/37e5394b03680cdda23a6124bccac9f9d2e6c796-910x955.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/37e5394b03680cdda23a6124bccac9f9d2e6c796-910x955.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "Macaron.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/9deb6844d89961fe5228a1fb22890af798bf5ffb-1244x862.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/9deb6844d89961fe5228a1fb22890af798bf5ffb-1244x862.webp?w=200&h=200&fit=crop&fm=webp"
+        },
+        {
+          "name": "Pineapple Upside-down Cake.webp",
+          "url": "https://cdn.sanity.io/images/icxqx7f7/production/999b337ed419edb733bd3492be02f83d6d82c61c-1920x1484.webp?w=2048&fm=webp&q=80",
+          "thumb": "https://cdn.sanity.io/images/icxqx7f7/production/999b337ed419edb733bd3492be02f83d6d82c61c-1920x1484.webp?w=200&h=200&fit=crop&fm=webp"
+        }
+      ],
+      "notes": [],
+      "inProgress": false
+    }
+  ],
+  "documents": [
+    {
+      "title": "CompTIA Security+",
+      "folder": "Certifications",
+      "name": "secCert.pdf"
+    },
+    {
+      "title": "CompTIA A+",
+      "folder": "Certifications",
+      "name": "aCert.pdf"
+    },
+    {
+      "title": "BetaBreak Research Paper",
+      "folder": "Papers",
+      "name": "betabreak.pdf"
+    },
+    {
+      "title": "Quantum Computing and its Effect on Cryptography",
+      "folder": "Papers",
+      "name": "cyberResearchPaper.pdf"
+    }
+  ]
 }
