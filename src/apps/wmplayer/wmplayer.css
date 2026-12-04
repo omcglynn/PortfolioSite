@@ -129,7 +129,7 @@
 }
 .wmp-list-head h2 {
   margin: 0 0 2px;
-  font-size: 14px;
+  font-size: var(--xp-heading-3);
   color: #0c2a6b;
 }
 .wmp-list-head p {
@@ -223,7 +223,7 @@
 }
 .wmp-stage h2 {
   margin: 4px 0 0;
-  font-size: 14px;
+  font-size: var(--xp-heading-3);
   color: #fff;
 }
 .wmp-stage p {
@@ -306,7 +306,7 @@
 }
 .wmp-guide-card h2 {
   margin: 0 0 4px;
-  font-size: 16px;
+  font-size: var(--xp-heading-2);
   color: #0c2a6b;
 }
 .wmp-guide-card p {
@@ -373,7 +373,7 @@
 }
 .wmp-time {
   text-align: right;
-  font-family: 'Lucida Console', 'Courier New', monospace;
+  font-family: var(--xp-font-mono);
   color: #7cf06a;
 }
 .wmp-buttons {

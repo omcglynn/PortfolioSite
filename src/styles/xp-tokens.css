@@ -8,10 +8,17 @@
 :root {
   /* Type */
   --xp-font-ui: Tahoma, 'XP Tahoma', Verdana, sans-serif;
-  --xp-font-title: 'Trebuchet MS', Tahoma, 'XP Tahoma', sans-serif;
+  /* No 'XP Tahoma' here: the 8px bitmap only looks right at 11px, so larger text
+     falls back to the device's own sans on phones without Trebuchet or Tahoma. */
+  --xp-font-title: 'Trebuchet MS', Tahoma, Verdana, sans-serif;
   --xp-font-mono: 'Lucida Console', 'Courier New', monospace;
-  --xp-font-size: 11px;
-  --xp-title-size: 13px;
+  --xp-font-size: 11px; /* all chrome: menus, buttons, fields, status bars, task panes */
+  --xp-title-size: 13px; /* title bars, Trebuchet bold */
+  /* Reading panes (About, project windows): Tahoma body, Trebuchet bold headings. */
+  --xp-text-reading: 12px;
+  --xp-heading-1: 24px; /* page name */
+  --xp-heading-2: 16px; /* section headings, stat numbers */
+  --xp-heading-3: 13px; /* subheads */
 
   /* Core colors */
   --xp-face: #ece9d8;

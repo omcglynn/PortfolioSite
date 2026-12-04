@@ -382,7 +382,7 @@ button:disabled .nav-up {
   padding: 4px 6px;
   background: #fff;
   border: 1px solid #7f9db9;
-  font-family: 'Lucida Console', 'Courier New', monospace;
+  font-family: var(--xp-font-mono);
   font-size: 13px;
   line-height: 1.45;
   user-select: text;
@@ -398,27 +398,11 @@ button:disabled .nav-up {
 .notepad-page h3,
 .notepad-page h4 {
   margin: 4px 0;
-  font-size: 14px;
+  font-size: inherit; /* Notepad is plain text: headings are bold, not bigger */
 }
 
 .notepad-page a {
   color: var(--xp-link);
-}
-
-/* ---------- Contact ---------- */
-
-.contact-form {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  max-width: 440px;
-}
-
-.contact-form input,
-.contact-form textarea {
-  width: 100%;
-  font-family: var(--xp-font-ui);
-  font-size: 12px;
 }
 
 /* ---------- Message box ---------- */
@@ -471,7 +455,7 @@ button:disabled .nav-up {
   overflow: auto;
   background: #0000aa;
   color: #fff;
-  font-family: 'Lucida Console', 'Courier New', monospace;
+  font-family: var(--xp-font-mono);
   font-size: 15px;
   line-height: 1.4;
   cursor: none;
@@ -516,24 +500,6 @@ button:disabled .nav-up {
   .explorer-grid {
     grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
   }
-}
-
-/* ---------- Simple document page (Quest) ---------- */
-
-.doc {
-  min-height: 100%;
-  padding: 12px;
-  background: #fff;
-}
-
-.doc h1 {
-  margin: 0 0 6px;
-  font: bold 14px var(--xp-font-title);
-  color: #0a246a;
-}
-
-.doc p {
-  margin: 0 0 8px;
 }
 
 .docviewer-count {
