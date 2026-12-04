@@ -144,13 +144,13 @@
 .project-story {
   border-top: 1px solid #e2e8f4;
   padding-top: 8px;
-  font-size: 12px;
+  font-size: var(--xp-text-reading);
   line-height: 1.45;
 }
 
 .project-story h2 {
   margin: 0 0 4px;
-  font: bold 15px var(--xp-font-title);
+  font: bold var(--xp-heading-2) var(--xp-font-title);
   color: #1b3f8f;
 }
 
