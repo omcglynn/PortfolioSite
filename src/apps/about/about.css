@@ -26,13 +26,13 @@
 
 .tour-head h1 {
   margin: 0;
-  font: bold 24px var(--xp-font-title);
+  font: bold var(--xp-heading-1) var(--xp-font-title);
   text-shadow: 1px 1px #0f1089;
 }
 
 .tour-head p {
   margin: 2px 0 10px;
-  font: 13px var(--xp-font-title);
+  font: var(--xp-heading-3) var(--xp-font-title);
   color: #dbe8ff;
 }
 
@@ -80,7 +80,7 @@
   background: none;
   box-shadow: none;
   text-align: left;
-  font: bold 12px var(--xp-font-title);
+  font: bold var(--xp-heading-3) var(--xp-font-title);
   color: #1b3f8f;
 }
 
@@ -100,20 +100,20 @@
   min-width: 0;
   padding: 14px 18px;
   overflow-y: auto;
-  font-size: 12px;
+  font-size: var(--xp-text-reading);
   line-height: 1.45;
 }
 
 .tour-main h2 {
   margin: 0 0 6px;
-  font: bold 16px var(--xp-font-title);
+  font: bold var(--xp-heading-2) var(--xp-font-title);
   color: #1b3f8f;
 }
 
 .tour-main h3 {
   margin: 14px 0 6px;
   padding-bottom: 2px;
-  font: bold 12px var(--xp-font-title);
+  font: bold var(--xp-heading-3) var(--xp-font-title);
   color: #1b3f8f;
   border-bottom: 1px solid;
   border-image: var(--xp-category-rule) 1;
@@ -146,7 +146,7 @@
 
 .tour-stat b {
   display: block;
-  font: bold 20px var(--xp-font-title);
+  font: bold var(--xp-heading-2) var(--xp-font-title);
   color: #c05a00;
 }
 
@@ -188,7 +188,7 @@
 }
 
 .tour-job-head b {
-  font: bold 13px var(--xp-font-title);
+  font: bold var(--xp-heading-3) var(--xp-font-title);
   color: #1b3f8f;
 }
 
@@ -226,7 +226,7 @@
 }
 
 .tour-school b {
-  font: bold 13px var(--xp-font-title);
+  font: bold var(--xp-heading-3) var(--xp-font-title);
   color: #1b3f8f;
 }
 
@@ -245,7 +245,7 @@
   border: 0;
   background: none;
   box-shadow: none;
-  font: bold 12px var(--xp-font-ui);
+  font: bold var(--xp-text-reading) var(--xp-font-ui);
   color: var(--xp-link-pane);
   cursor: pointer;
 }
@@ -297,7 +297,7 @@
 }
 
 .tour-projects b {
-  font: bold 13px var(--xp-font-title);
+  font: bold var(--xp-heading-3) var(--xp-font-title);
   color: #1b3f8f;
 }
 

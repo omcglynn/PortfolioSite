@@ -48,14 +48,25 @@ body {
   cursor: default;
 }
 
+/* XP.css sets its Windows 98 fonts on these directly, so the --sans-serif swap above misses them. */
 button,
 input,
 select,
+option,
 textarea,
 label,
-legend {
+legend,
+.status-bar-field,
+ul.tree-view {
   font-family: var(--xp-font-ui);
   font-size: var(--xp-font-size);
+}
+
+pre,
+pre *,
+code,
+code * {
+  font-family: var(--xp-font-mono);
 }
 
 input,
