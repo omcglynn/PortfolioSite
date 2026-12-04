@@ -139,3 +139,12 @@
 .klaus-hint {
   margin-bottom: 2px;
 }
+
+/* Phones: wrap long lines between words instead of mid-word, so help text stays readable. */
+@media (max-width: 768px), (pointer: coarse) and (max-height: 500px) {
+  .cmd-line,
+  .klaus-input {
+    word-break: normal;
+    overflow-wrap: anywhere;
+  }
+}

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { projects, type Project, type Screenshot } from '../../content/projects';
 import { launch, openFile } from '../../lib/launch';
-import { useIsMobile } from '../../lib/useIsMobile';
+import { isMobileNow, useIsMobile } from '../../lib/useIsMobile';
 import { StatusBar } from '../../components/ui/StatusBar';
 import type { AppProps } from '../types';
 import './project.css';
@@ -9,6 +9,8 @@ import './project.css';
 const PROJECTS_PATH = 'C:\\Documents and Settings\\Owen\\My Projects';
 const srcOf = (s: Screenshot) => (typeof s === 'string' ? s : s.src);
 const fileName = (s: Screenshot) => decodeURIComponent(srcOf(s).split(/[?#]/)[0].split('/').pop() ?? srcOf(s));
+/** Sanity names uploads by content hash, which is noise in the status bar. */
+const statusName = (s: Screenshot) => (/^[0-9a-f]{20,}/.test(fileName(s)) ? 'Picture' : fileName(s));
 
 /** A screenshot, or a demo clip playing muted and looping in its place. */
 function Shot({ shot, alt, thumb }: { shot: Screenshot; alt: string; thumb?: boolean }) {
@@ -121,7 +123,12 @@ function Filmstrip({ project, index, setIndex }: { project: Project; index: numb
   const step = (d: number) => setIndex((index + d + shots.length) % shots.length);
   return (
     <>
-      <div className="filmstrip-preview" onDoubleClick={() => openFile(srcOf(shots[index]), fileName(shots[index]))}>
+      <div
+        className="filmstrip-preview"
+        onDoubleClick={() => openFile(srcOf(shots[index]), fileName(shots[index]))}
+        // Phones treat a double-tap as zoom, so a single tap opens the picture there.
+        onClick={(e) => isMobileNow() && e.detail === 1 && openFile(srcOf(shots[index]), fileName(shots[index]))}
+      >
         <Shot shot={shots[index]} alt={`${project.name} screenshot ${index + 1}`} />
       </div>
       {shots.length > 1 && (
@@ -207,7 +214,7 @@ export function ProjectViewer({ args }: AppProps) {
       </div>
       <StatusBar
         fields={[
-          shot ? `${fileName(shot)} (${index + 1} of ${project.screenshots.length})` : '0 pictures',
+          shot ? `${statusName(shot)} (${index + 1} of ${project.screenshots.length})` : '0 pictures',
           'My Projects',
         ]}
       />

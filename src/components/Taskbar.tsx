@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { useQuest } from '../store/quest';
 import { activeWindowId, useWindows } from '../store/windows';
 import { Clock } from './Clock';
@@ -16,6 +16,27 @@ export function Taskbar() {
   const press = useRef<{ id: string; x: number } | null>(null);
   /** Set after a drag so its trailing click doesn't minimize the window. */
   const dragged = useRef(false);
+  const navRef = useRef<HTMLElement>(null);
+  /** On phones, buttons that don't fit scroll sideways (and swiping scrolls instead of reordering). */
+  const [overflowing, setOverflowing] = useState(false);
+
+  useLayoutEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    const check = () => setOverflowing(nav.scrollWidth > nav.clientWidth + 1);
+    check();
+    const ro = new ResizeObserver(check);
+    ro.observe(nav);
+    return () => ro.disconnect();
+  }, [windows.length]);
+
+  // Keep the focused window's button in view when the strip scrolls.
+  useLayoutEffect(() => {
+    if (!overflowing || !active) return;
+    navRef.current
+      ?.querySelector<HTMLElement>(`[data-window-id="${CSS.escape(active)}"]`)
+      ?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }, [active, overflowing]);
 
   return (
     <>
@@ -32,7 +53,11 @@ export function Taskbar() {
           <img src="/assets/images/windows/start-button.png" alt="" />
           <span>start</span>
         </button>
-        <nav className="taskbar-tasks" aria-label="Open windows">
+        <nav
+          ref={navRef}
+          className={`taskbar-tasks${overflowing ? ' is-overflowing' : ''}`}
+          aria-label="Open windows"
+        >
           {windows.map((w) => (
             <button
               key={w.id}

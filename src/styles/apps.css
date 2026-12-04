@@ -341,12 +341,15 @@ button:disabled .nav-up {
   display: flex;
   flex-direction: column;
   align-items: center;
+  /* A page wider than the window starts at its left edge, so all of it can be scrolled to. */
+  align-items: safe center;
 }
 
 .docviewer-pages {
   display: flex;
   flex-direction: column;
   align-items: center;
+  align-items: safe center;
   gap: 10px;
 }
 
@@ -496,9 +499,33 @@ button:disabled .nav-up {
   opacity: 0.6;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 768px), (pointer: coarse) and (max-height: 500px) {
+  /* Wide enough for names like IMG_0163.webp to fit without breaking mid-word. */
   .explorer-grid {
-    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  }
+
+  .docviewer-toolbar {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .docviewer-toolbar > * {
+    flex: none;
+    white-space: nowrap;
+  }
+  .docviewer-label {
+    display: none;
+  }
+
+  /* A finger-sized close target on DocViewer tabs. */
+  .doc-tab {
+    padding-right: 0;
+  }
+  .doc-tab button,
+  .doc-tab button:not(:disabled):hover,
+  .doc-tab button:not(:disabled):active {
+    width: 28px;
+    height: 24px;
   }
 }
 

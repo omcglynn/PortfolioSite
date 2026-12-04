@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type TouchEvent } from 'react';
 import { useDocTabs, type DocTab } from '../../store/tabs';
 import { useQuest } from '../../store/quest';
 import { IMAGE_EXTS, VIDEO_EXTS, fileUrl, folderImages } from '../../lib/fileSystem';
@@ -25,10 +25,15 @@ function PdfPages({ url, zoom }: { url: string; zoom: number }) {
       pdfjs.GlobalWorkerOptions.workerSrc = worker.default;
       const pdf = await pdfjs.getDocument({ url }).promise;
       const ratio = window.devicePixelRatio || 1;
+      // Fit the page to the window's width (phones, narrow windows), but never past 125%.
+      const first = await pdf.getPage(1);
+      const avail = (container.parentElement?.clientWidth ?? 0) - 24;
+      const fit = avail > 0 ? avail / first.getViewport({ scale: 1 }).width : 1.25;
+      const scale = zoom * Math.min(1.25, fit);
       const canvases: HTMLCanvasElement[] = [];
       for (let n = 1; n <= pdf.numPages && !cancelled; n++) {
         const page = await pdf.getPage(n);
-        const viewport = page.getViewport({ scale: zoom * 1.25 });
+        const viewport = page.getViewport({ scale });
         const canvas = document.createElement('canvas');
         canvas.width = viewport.width * ratio;
         canvas.height = viewport.height * ratio;
@@ -96,6 +101,23 @@ export function DocViewer({ windowId }: AppProps) {
     return () => window.removeEventListener('keydown', onKey);
   });
 
+  // Swipe left or right on a photo to step through the folder, like the arrow keys.
+  const swipe = useRef<{ x: number; y: number } | null>(null);
+  const onTouchStart = (e: TouchEvent) => {
+    const t = e.touches[0];
+    swipe.current = e.touches.length === 1 && canStep && zoom === 1 ? { x: t.clientX, y: t.clientY } : null;
+  };
+  const onTouchEnd = (e: TouchEvent) => {
+    const start = swipe.current;
+    swipe.current = null;
+    // Leave pinch-zoomed pages alone: there the swipe is panning.
+    if (!start || (window.visualViewport?.scale ?? 1) > 1.05) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - start.x;
+    const dy = t.clientY - start.y;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+  };
+
   const download = () => {
     if (!tab) return;
     const a = document.createElement('a');
@@ -119,11 +141,11 @@ export function DocViewer({ windowId }: AppProps) {
         </button>
         {canStep && (
           <>
-            <button onClick={() => step(-1)} title="Previous Image (Left Arrow)">
-              <span className="nav-arrow is-back" aria-hidden /> Previous
+            <button onClick={() => step(-1)} title="Previous Image (Left Arrow)" aria-label="Previous Image">
+              <span className="nav-arrow is-back" aria-hidden /> <span className="docviewer-label">Previous</span>
             </button>
-            <button onClick={() => step(1)} title="Next Image (Right Arrow)">
-              Next <span className="nav-arrow is-forward" aria-hidden />
+            <button onClick={() => step(1)} title="Next Image (Right Arrow)" aria-label="Next Image">
+              <span className="docviewer-label">Next</span> <span className="nav-arrow is-forward" aria-hidden />
             </button>
             <span className="docviewer-count">
               {index + 1} of {siblings.length}
@@ -149,7 +171,7 @@ export function DocViewer({ windowId }: AppProps) {
           ))}
         </div>
       )}
-      <div className="docviewer-content">
+      <div className="docviewer-content" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
         {!tab && <p className="docviewer-empty">Open a document from My Documents to view it here.</p>}
         {tab?.ext === 'pdf' && <PdfPages url={tab.url} zoom={zoom} />}
         {tab && IMAGE_EXTS.includes(tab.ext) && (

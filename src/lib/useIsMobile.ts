@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react';
 
-const QUERY = '(max-width: 768px)';
+/** Phones in either orientation (keep in sync with the CSS phone blocks). */
+const QUERY = '(max-width: 768px), (pointer: coarse) and (max-height: 500px)';
 
 function subscribe(cb: () => void) {
   const mq = window.matchMedia(QUERY);

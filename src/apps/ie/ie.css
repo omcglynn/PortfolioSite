@@ -274,7 +274,7 @@
     background-position: 100px 0;
   }
 }
-@media (max-width: 768px) {
+@media (max-width: 768px), (pointer: coarse) and (max-height: 500px) {
   .ie-links,
   .ie-tool span:not(.ie-tool-arrow) {
     display: none;

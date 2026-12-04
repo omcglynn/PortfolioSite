@@ -341,7 +341,7 @@
   padding-left: 16px;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 768px), (pointer: coarse) and (max-height: 500px) {
   .tour-head {
     padding: 10px;
     gap: 10px;
@@ -369,13 +369,40 @@
     border-bottom: 1px solid #9cb6e6;
   }
 
+  .tour-nav button,
+  .tour-nav button:not(:disabled):hover,
+  .tour-nav button:not(:disabled):active {
+    flex: 1 0 auto;
+    padding: 7px 6px;
+    text-align: center;
+    white-space: nowrap;
+  }
+
   .tour-nav button {
-    flex: none;
     border-left: 0 !important;
     border-bottom: 3px solid transparent !important;
   }
 
   .tour-nav button.is-current {
     border-bottom-color: #f0a030 !important;
+  }
+}
+
+/* Narrow phones: stat tiles become rows (number, then caption) so long numbers fit. */
+@media (max-width: 480px) {
+  .tour-stats {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .tour-stat {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+  }
+
+  .tour-stat b {
+    flex: none;
   }
 }

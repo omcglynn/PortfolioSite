@@ -2,7 +2,14 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
+    <script>
+      // iOS zooms into any text field under 16px and stays zoomed. maximum-scale stops that
+      // there while pinch zoom still works (other browsers would lose pinch zoom, so iOS only).
+      if (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+        document.querySelector('meta[name=viewport]').content += ', maximum-scale=1';
+      }
+    </script>
     <title>Owen McGlynn - Portfolio</title>
     <meta name="description" content="Owen McGlynn's portfolio, built as a Windows XP desktop." />
     <link rel="icon" href="/assets/images/windows/start-button.png" />
