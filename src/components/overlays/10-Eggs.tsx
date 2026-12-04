@@ -71,8 +71,38 @@ export default function Eggs() {
         if (!useEggs.getState().bonziWalking) useEggs.getState().setBonziWalking(true);
       }
     };
+    // Phones: swipe the code on the empty desktop (up, up, down, down, left, right, left, right).
+    let swipePos = 0;
+    let start: { x: number; y: number } | null = null;
+    const touchStart = (e: TouchEvent) => {
+      const t = e.target as Element;
+      start =
+        e.touches.length === 1 && t.closest?.('.desktop-area') && !t.closest('.xp-window-frame, .xp-frameless')
+          ? { x: e.touches[0].clientX, y: e.touches[0].clientY }
+          : null;
+    };
+    const touchEnd = (e: TouchEvent) => {
+      if (!start) return;
+      const dx = e.changedTouches[0].clientX - start.x;
+      const dy = e.changedTouches[0].clientY - start.y;
+      start = null;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 30) return;
+      const dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'arrowright' : 'arrowleft') : dy > 0 ? 'arrowdown' : 'arrowup';
+      if (dir === KONAMI[swipePos]) swipePos++;
+      else swipePos = dir === 'arrowup' ? (swipePos === 2 ? 2 : 1) : 0;
+      if (swipePos === 8) {
+        swipePos = 0;
+        if (!useEggs.getState().bonziWalking) useEggs.getState().setBonziWalking(true);
+      }
+    };
     document.addEventListener('keydown', key);
-    return () => document.removeEventListener('keydown', key);
+    document.addEventListener('touchstart', touchStart, { passive: true });
+    document.addEventListener('touchend', touchEnd, { passive: true });
+    return () => {
+      document.removeEventListener('keydown', key);
+      document.removeEventListener('touchstart', touchStart);
+      document.removeEventListener('touchend', touchEnd);
+    };
   }, []);
 
   return (

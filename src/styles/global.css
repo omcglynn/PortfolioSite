@@ -788,11 +788,41 @@ button {
 
 /* ---------- Phones ---------- */
 
-@media (max-width: 768px) {
+@media (max-width: 768px), (pointer: coarse) and (max-height: 500px) {
   .taskbar-task {
     flex: 0 0 36px;
+    justify-content: center;
+    /* Dragging a button reorders the taskbar... */
+    touch-action: none;
   }
   .taskbar-task span {
     display: none;
+  }
+  /* ...unless there are more buttons than fit: then the strip scrolls sideways. */
+  .taskbar-tasks.is-overflowing {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .taskbar-tasks.is-overflowing::-webkit-scrollbar {
+    display: none;
+  }
+  .taskbar-tasks.is-overflowing .taskbar-task {
+    touch-action: pan-x;
+  }
+}
+
+/* Touch screens: no double-tap zoom or tap delay on the shell, no iOS long-press callout. */
+@media (pointer: coarse) {
+  body {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .desktop-area,
+  .taskbar,
+  .title-bar {
+    -webkit-touch-callout: none;
+  }
+  .xp-window-body {
+    -webkit-touch-callout: default;
   }
 }

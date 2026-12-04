@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useWindows } from '../store/windows';
 import { launch } from '../lib/launch';
+import { isMobileNow } from '../lib/useIsMobile';
 import { apps } from '../apps/registry';
 import { desktopShortcuts } from '../content/shortcuts';
 import { CELL_W, PAD_X, gridSize, layoutIcons } from '../lib/desktopLayout';
@@ -22,12 +23,13 @@ export function Desktop() {
   const wallpaper = useDesktop((s) => s.wallpaper);
   const onContextMenu = useDesktop((s) => s.onContextMenu);
   const deactivateAll = useWindows((s) => s.deactivateAll);
+  const longPress = useRef({ x: 0, y: 0, fired: false, timer: 0 });
 
   // Like the original site, every visit opens with the quest, contact form and
   // About window on top (restored and brought forward if they were already open).
   // They cascade down from the right edge so the desktop icons stay visible.
   useEffect(() => {
-    if (window.innerWidth <= 768) {
+    if (isMobileNow()) {
       launch('about');
       return;
     }
@@ -56,6 +58,32 @@ export function Desktop() {
           if (e.target !== e.currentTarget && !(e.target as Element).classList.contains('desktop-icons')) return;
           setSelected(null);
           deactivateAll();
+        }}
+        // Phones have no right click: a long press on empty desktop opens the same menu.
+        onTouchStart={(e) => {
+          clearTimeout(longPress.current.timer);
+          const target = e.target as Element;
+          if (e.touches.length !== 1 || (target !== e.currentTarget && !target.classList.contains('desktop-icons'))) return;
+          const { clientX, clientY } = e.touches[0];
+          longPress.current = {
+            x: clientX,
+            y: clientY,
+            fired: false,
+            timer: window.setTimeout(() => {
+              longPress.current.fired = true;
+              onContextMenu?.({ clientX, clientY });
+            }, 500),
+          };
+        }}
+        onTouchMove={(e) => {
+          const t = e.touches[0];
+          const lp = longPress.current;
+          if (Math.hypot(t.clientX - lp.x, t.clientY - lp.y) > 10) clearTimeout(lp.timer);
+        }}
+        onTouchEnd={(e) => {
+          clearTimeout(longPress.current.timer);
+          // Keep the lift from sending a click that would close the menu again.
+          if (longPress.current.fired) e.preventDefault();
         }}
         onContextMenu={(e) => {
           if ((e.target as Element).closest('.xp-window-frame, .xp-frameless')) return;

@@ -241,3 +241,29 @@
   font-size: 13px;
   font-weight: normal;
 }
+
+/* Phones: the 2004 homepage's two-column table stacks, so text wraps to the screen. */
+@media (max-width: 768px), (pointer: coarse) and (max-height: 500px) {
+  .web2004 {
+    padding: 0;
+  }
+  .web2004-page,
+  .web2004-page > tbody,
+  .web2004-page > tbody > tr,
+  .web2004-page > tbody > tr > td {
+    display: block;
+    width: auto;
+  }
+  .web2004-page {
+    border-width: 0;
+  }
+  .web2004-nav {
+    border-right: 0;
+    border-bottom: 1px dashed #99a;
+  }
+  .web2004-main p,
+  .web2004-main a,
+  .web2004-small {
+    overflow-wrap: anywhere;
+  }
+}

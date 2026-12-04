@@ -136,6 +136,24 @@ export default function Minesweeper({ windowId }: AppProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [level.id, isMobile, windowId]);
 
+  // Phones: blow the 16px board up to fill the screen, so cells are finger-sized.
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    const frame = root?.querySelector<HTMLElement>('.mine-frame');
+    if (!root || !frame) return;
+    frame.style.zoom = '';
+    if (!isMobile) return;
+    const fit = () => {
+      frame.style.zoom = '';
+      const room = Math.min((root.clientWidth - 12) / frame.offsetWidth, (root.clientHeight - 64) / frame.offsetHeight);
+      frame.style.zoom = String(Math.max(1, Math.min(3, Math.floor(room * 4) / 4)));
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(root);
+    return () => ro.disconnect();
+  }, [level.id, isMobile]);
+
   const chooseLevel = (l: Level) => {
     updatePrefs({ level: l.id });
     restart(l);
